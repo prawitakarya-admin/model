@@ -108,7 +108,7 @@ export function FixturesTab(): JSX.Element {
                     profile={handrail.profile}
                     code={handrail.code}
                   />
-                  <span className="truncate text-center font-mono text-[10.5px] font-semibold leading-none tracking-[-0.02em] text-[var(--ink)]">
+                  <span className="truncate text-center font-mono text-[11px] font-semibold leading-none tracking-[-0.02em] text-[var(--ink)]">
                     {handrail.code}
                   </span>
                 </button>

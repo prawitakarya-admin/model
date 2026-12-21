@@ -79,8 +79,19 @@ function buildDoorGeometries(
   };
 }
 
-export function DoorAssembly(): JSX.Element {
-  const doorOpen = useAppStore((s) => s.doorOpen);
+export function DoorAssembly(props?: { xrayOpacity?: number }): JSX.Element {
+  const xrayOpacity = props?.xrayOpacity ?? 1;
+  const cutaway = xrayOpacity < 1;
+  // Effective open state (Pass-2): ARD doors open after leveling (phase >
+  // 0.70), seismic after the controlled park (phase > 0.25); otherwise the
+  // Pass-1 global doorOpen. Boolean selector → re-renders only on the flip.
+  const doorOpen = useAppStore((s) =>
+    s.simMode === 'ard'
+      ? s.simPhase > 0.7
+      : s.simMode === 'seismic'
+        ? s.simPhase > 0.25
+        : s.doorOpen,
+  );
   const doorType = useAppStore((s) => s.config.doorType);
   const doorFinish = useAppStore((s) => s.config.doorFinish);
   const frontReturn = useAppStore((s) => s.config.frontReturn);
@@ -88,9 +99,28 @@ export function DoorAssembly(): JSX.Element {
   const { W, D, H, doorW, doorH } = dims;
   const invalidate = useThree((s) => s.invalidate);
 
-  const returnMat = getDoorMaterial(frontReturn);
+  const returnMatBase = getDoorMaterial(frontReturn);
   const doorMat = getDoorMaterial(doorFinish);
   const jambMat = getKickplateMaterial();
+
+  // X-Ray cutaway: front return panels go single-pass transparent (clone of
+  // the shared material — same texture objects, no texture churn). Jambs and
+  // sill stay solid so the opening reads as structure.
+  const returnMat = useMemo(() => {
+    if (!cutaway) return returnMatBase;
+    const c = returnMatBase.clone();
+    c.transparent = true;
+    c.opacity = xrayOpacity;
+    c.depthWrite = false;
+    c.side = THREE.DoubleSide;
+    return c;
+  }, [returnMatBase, cutaway, xrayOpacity]);
+  useEffect(
+    () => () => {
+      if (returnMat !== returnMatBase) returnMat.dispose();
+    },
+    [returnMat, returnMatBase],
+  );
 
   const geos = useMemo(
     () => buildDoorGeometries(W, D, H, doorW, doorH, doorType),
@@ -112,8 +142,15 @@ export function DoorAssembly(): JSX.Element {
     m2.clippingPlanes = doorType === 'SO-NARROW' ? [leftPlane] : [rightPlane];
     m2.clipShadows = true;
     m2.side = THREE.DoubleSide;
+    // X-Ray: leaves join the cutaway (local clones, safe to mutate). Fully
+    // opaque again when xrayOpacity === 1 / undefined.
+    for (const m of [m1, m2]) {
+      m.transparent = cutaway;
+      m.opacity = cutaway ? xrayOpacity : 1;
+      m.depthWrite = !cutaway;
+    }
     return { m1, m2 };
-  }, [doorMat, doorType, W]);
+  }, [doorMat, doorType, W, cutaway, xrayOpacity]);
   useEffect(
     () => () => {
       panelMats.m1.dispose();

@@ -1,0 +1,30 @@
+# Dual-caliper UCMP disc brake (unintended car movement protection)
+# Sculta Z-up -> glTF Y-up. Mapping: sculta(x,y,z) = world(X,-Z,Y); box(sx,sy,sz)=world(X,Z,Y).
+# Target world bbox ~0.30 x 0.44 x 0.36 m centered at origin. Disc axis = world X.
+
+# ---- steel: ventilated disc, hat, hub, shaft stub, brake pads ----
+_disc = cyl(0.18, 0.025, segs=40, axis=x)
+_vents = [cyl(0.016, 0.06, segs=12, axis=x, at=(0, 0.105 * cos(2 * pi * i / 8), 0.105 * sin(2 * pi * i / 8))) for i in range(8)]
+_disc = _disc | cut(_vents)
+_hat = cyl(0.075, 0.05, segs=24, axis=x)
+_hub = cyl(0.03, 0.09, segs=16, axis=x)
+_shaft = cyl(0.028, 0.30, segs=16, axis=x)
+# pads press on the disc faces (x=+/-) at top & bottom rim (world y=+/-0.18)
+_pads = union([box(0.010, 0.08, 0.05, at=(0.016, 0, 0.18)), box(0.010, 0.08, 0.05, at=(-0.016, 0, 0.18)), box(0.010, 0.08, 0.05, at=(0.016, 0, -0.18)), box(0.010, 0.08, 0.05, at=(-0.016, 0, -0.18))])
+
+steel = union([_disc, _hat, _hub, _shaft, _pads])
+  | mat("steel", color=(0.72, 0.74, 0.77), metallic=0.9, roughness=0.3)
+
+# ---- graphite: two C-calipers straddling the disc rim, bracket plate, arms ----
+# caliper slot is thin along X (disc passes through), opens radially toward disc center
+_cal_top = box(0.11, 0.10, 0.11, at=(0, 0, 0.175)) | cut(box(0.032, 0.12, 0.10, at=(0, 0, 0.15)))
+_cal_bot = box(0.11, 0.10, 0.11, at=(0, 0, -0.175)) | cut(box(0.032, 0.12, 0.10, at=(0, 0, -0.15)))
+_bracket = box(0.04, 0.16, 0.40, at=(-0.10, 0, 0))
+_arms = union([box(0.12, 0.06, 0.05, at=(-0.03, 0, 0.175)), box(0.12, 0.06, 0.05, at=(-0.03, 0, -0.175))])
+
+graphite = union([_cal_top, _cal_bot, _bracket, _arms])
+  | mat("graphite", color=(0.16, 0.17, 0.19), metallic=0.55, roughness=0.5)
+
+# ---- led: wear-indicator status dot on bracket face ----
+led = cyl(0.007, 0.006, segs=12, axis=x, at=(-0.121, -0.05, 0.12))
+  | mat("led", color=(0.78, 0.06, 0.18), metallic=0.1, roughness=0.4, emissive=(0.78, 0.06, 0.18), emissive_strength=2.2)

@@ -17,6 +17,7 @@ import { getCapacitySpec, getModelById, passengerModels } from '../data/catalog'
 import { localized, useT } from '../i18n/translations';
 import { useAppStore } from '../store/useAppStore';
 import { LocaleSwitch } from './LocaleSwitch';
+import { ModeSwitch } from './ModeSwitch';
 import { useUiStore } from './useUiStore';
 
 export function TopBar(): JSX.Element {
@@ -26,6 +27,7 @@ export function TopBar(): JSX.Element {
   const config = useAppStore((s) => s.config);
   const studioTheme = useAppStore((s) => s.studioTheme);
   const doorOpen = useAppStore((s) => s.doorOpen);
+  const productMode = useAppStore((s) => s.productMode);
 
   const setStudioTheme = useAppStore((s) => s.setStudioTheme);
   const toggleDoorOpen = useAppStore((s) => s.toggleDoorOpen);
@@ -129,7 +131,7 @@ export function TopBar(): JSX.Element {
 
   return (
     <header className="pointer-events-none absolute inset-x-3 top-3 z-40">
-      <div className="ui-panel topbar pointer-events-auto flex h-[52px] items-center gap-2 px-2.5">
+      <div className="ui-panel topbar pointer-events-auto flex h-[56px] items-center gap-2 px-2.5">
         {/* Brand lockup */}
         <div className="flex min-w-0 flex-1 items-center gap-2.5">
           <span className="brand-mark" aria-hidden="true">
@@ -137,7 +139,7 @@ export function TopBar(): JSX.Element {
             <span className="brand-seam" />
             <span className="brand-door" />
           </span>
-          <div className="min-w-0 leading-none">
+          <div className="min-w-0 leading-none topbar-brand-text">
             <h1 className="flex items-baseline gap-1.5 whitespace-nowrap font-semibold text-[var(--ink)]">
               <span className="text-[14px] tracking-[-0.025em]">
                 PT Prawita Karya
@@ -152,18 +154,21 @@ export function TopBar(): JSX.Element {
                 SJEC
               </span>
             </h1>
-            <p className="mt-1 truncate text-[10.5px] font-semibold uppercase leading-none tracking-[0.065em] text-[var(--muted)]">
+            <p className="topbar-brand-sub mt-1 text-[11px] font-semibold uppercase leading-none tracking-[0.042em] text-[var(--muted)]">
               {t('brand.subtitle')}
             </p>
           </div>
         </div>
 
-        {/* Model & capacity */}
+        {/* Product mode · model & capacity (elevator only) */}
         <div
           className="flex flex-none items-center gap-2"
           role="group"
           aria-label={t('topbar.controlsAria')}
         >
+          <ModeSwitch />
+
+          {productMode === 'elevator' ? (
           <div className="model-rail" role="group" aria-label={t('model.label')}>
             {passengerModels.map((item) => {
               const active = config.modelId === item.id;
@@ -193,7 +198,9 @@ export function TopBar(): JSX.Element {
               );
             })}
           </div>
+          ) : null}
 
+          {productMode === 'elevator' ? (
           <div ref={capacityRef} className="relative">
             <button
               ref={capacityTriggerRef}
@@ -309,10 +316,12 @@ export function TopBar(): JSX.Element {
               </div>
             ) : null}
           </div>
+          ) : null}
         </div>
 
         {/* Utility controls */}
         <div className="flex flex-1 items-center justify-end gap-1">
+          {productMode === 'elevator' ? (
           <button
             type="button"
             data-testid="door-toggle"
@@ -329,6 +338,7 @@ export function TopBar(): JSX.Element {
             )}
             <span className="hidden xl:inline">{doorStateLabel}</span>
           </button>
+          ) : null}
 
           <button
             type="button"

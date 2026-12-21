@@ -6,8 +6,13 @@ import type {
   CopCode,
   DisplayCode,
   DoorTypeCode,
+  EscalatorModelId,
   HandrailPlacement,
+  HotspotDef,
+  HotspotId,
   ModelId,
+  ProductMode,
+  StepWidthMm,
 } from '../types/sjec';
 
 export interface CapacitySpec {
@@ -137,9 +142,28 @@ export const CAMERA_PRESETS: CameraPresetMeta[] = [
   { id: 'cop-closeup', label_en: 'COP Close-Up', label_id: 'Detail COP' },
   { id: 'ceiling-detail', label_en: 'Ceiling Detail', label_id: 'Detail Plafon' },
   { id: 'door-lobby', label_en: 'Door & Lobby', label_id: 'Pintu & Lobi' },
+  { id: 'xray-full', label_en: 'X-Ray Full', label_id: 'X-Ray Penuh' },
+  { id: 'esc-hero', label_en: 'Escalator Hero', label_id: 'Hero Eskalator' },
+  { id: 'esc-truss', label_en: 'Truss X-Ray', label_id: 'Truss X-Ray' },
+  { id: 'esc-comb', label_en: 'Comb & Deck', label_id: 'Sisir & Dek' },
 ];
 
 export const HERO_CAMERA_PRESETS: CameraPresetId[] = CAMERA_PRESETS.map((p) => p.id);
+
+export const ELEVATOR_CAMERA_IDS: CameraPresetId[] = [
+  'hero-34',
+  'interior-wide',
+  'cop-closeup',
+  'ceiling-detail',
+  'door-lobby',
+  'xray-full',
+];
+
+export const ESCALATOR_CAMERA_IDS: CameraPresetId[] = ['esc-hero', 'esc-truss', 'esc-comb'];
+
+export function getCameraPresetMeta(id: CameraPresetId): CameraPresetMeta | undefined {
+  return CAMERA_PRESETS.find((p) => p.id === id);
+}
 
 export function getModelById(modelId: ModelId): PassengerModelSpec {
   return passengerModels.find((m) => m.id === modelId) ?? passengerModels[0];
@@ -240,6 +264,60 @@ export function getButtonFinish(code: ButtonCode): NamedFinish | undefined {
 
 export function getDoorFinish(code: DoorTypeCode): NamedFinish | undefined {
   return doors.find((d) => d.code === code);
+}
+
+/* ───────────────────────── Pass 2 additive catalog (escalators + compliance hotspots) ───────────────────────── */
+
+export interface EscalatorModelSpec {
+  id: EscalatorModelId;
+  name: string;
+  series_en: string;
+  series_id: string;
+  duty_en: string;
+  duty_id: string;
+  angle_deg: number;
+  aa_mm: number;
+  bb_mm: number;
+  cc_factor: number;
+  step_widths_mm: StepWidthMm[];
+  outer_glass_mm: number[];
+  rise_default_mm: number;
+  rise_min_mm: number;
+  rise_max_mm: number;
+  rated_rise_max_m?: number;
+  speed_ms: number;
+  controller: string;
+  standard_refs: string;
+}
+
+export const escalatorModels = catalogJson.pass2_escalator_models as EscalatorModelSpec[];
+export const hotspots = catalogJson.pass2_hotspots as HotspotDef[];
+export const ESCALATOR_STEP_WIDTHS: StepWidthMm[] = [600, 800, 1000];
+
+export function getEscalatorModel(modelId: EscalatorModelId): EscalatorModelSpec {
+  return escalatorModels.find((m) => m.id === modelId) ?? escalatorModels[0];
+}
+
+/** Exact SJEC SJEC-O-ELCP-20231121 formula: L = A + H * cc_factor + B (mm). */
+export function computeEscalatorLengthMm(modelId: EscalatorModelId, riseMm: number): number {
+  const m = getEscalatorModel(modelId);
+  return Math.round(m.aa_mm + riseMm * m.cc_factor + m.bb_mm);
+}
+
+/** Slim-glass outer balustrade width for a 600 / 800 / 1000 mm step width: 837 / 1037 / 1237 mm. */
+export function outerWidthForStepWidth(stepWidthMm: StepWidthMm): number {
+  const m = escalatorModels[0];
+  const idx = m.step_widths_mm.indexOf(stepWidthMm);
+  if (idx >= 0 && m.outer_glass_mm[idx] != null) return m.outer_glass_mm[idx];
+  return stepWidthMm === 600 ? 837 : stepWidthMm === 800 ? 1037 : 1237;
+}
+
+export function getHotspotById(id: HotspotId): HotspotDef | undefined {
+  return hotspots.find((h) => h.id === id);
+}
+
+export function getHotspotsByProduct(product: ProductMode): HotspotDef[] {
+  return hotspots.filter((h) => h.product === product);
 }
 
 export type { CabinConfig };

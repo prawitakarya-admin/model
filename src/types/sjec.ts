@@ -11,7 +11,62 @@ export type CameraPresetId =
   | 'interior-wide'
   | 'cop-closeup'
   | 'ceiling-detail'
-  | 'door-lobby';
+  | 'door-lobby'
+  | 'xray-full'
+  | 'esc-hero'
+  | 'esc-truss'
+  | 'esc-comb';
+
+/* ───────────────────────── Pass 2 additive contracts (backwards-compatible) ───────────────────────── */
+
+export type ProductMode = 'elevator' | 'escalator';
+export type EscalatorModelId = 'FES-302' | 'FES-352' | 'FEH302';
+export type StepWidthMm = 600 | 800 | 1000;
+export type BalustradeType = 'slim-glass' | 'inclined-ss';
+export type SimMode = 'idle' | 'ard' | 'seismic';
+
+export interface EscalatorConfig {
+  modelId: EscalatorModelId;
+  riseMm: number;
+  stepWidthMm: StepWidthMm;
+  balustrade: BalustradeType;
+  skirtLed: boolean;
+  combLed: boolean;
+  running: boolean;
+}
+
+export type ElevatorHotspotId =
+  | 'ecom-controller'
+  | 'pm-traction'
+  | 'ucmp-brake'
+  | 'ard-rescue'
+  | 'seismic-sensor'
+  | 'ir-curtain'
+  | 'overspeed-governor'
+  | 'fireman-return';
+
+export type EscalatorHotspotId =
+  | 'skirt-brushes'
+  | 'comb-switch'
+  | 'anti-climb'
+  | 'handrail-monitor'
+  | 'step-chain-guard'
+  | 'econ-aux-brake';
+
+export type HotspotId = ElevatorHotspotId | EscalatorHotspotId;
+
+export interface HotspotDef {
+  id: HotspotId;
+  product: ProductMode;
+  /** Nominal anchor in world meters (Y-up). Elevator: fixed hoistway frame around cabin at origin. Escalator: FES-302 @ H=4500mm nominal; live anchors come from escalatorMath. */
+  anchor: [number, number, number];
+  codeRef: string;
+  title: { en: string; id: string };
+  summary: { en: string; id: string };
+  oemEdge: { en: string; id: string };
+}
+
+export type MechSource = 'sculta-glb' | 'procedural-r3f';
 
 export interface CabinConfig {
   presetId: string | null;
@@ -42,6 +97,12 @@ export interface SceneMetrics {
   carWidthM: number;
   carDepthM: number;
   carHeightM: number;
+  mechSource?: MechSource;
+  productMode?: ProductMode;
+  simMode?: SimMode;
+  simPhase?: number;
+  escalatorRunning?: boolean;
+  hotspotCount?: number;
 }
 
 export interface SjecDebugBridge {
@@ -52,6 +113,11 @@ export interface SjecDebugBridge {
   setLocale: (locale: Locale) => void;
   setStudioTheme: (theme: StudioTheme) => void;
   forceRender: () => void;
+  setProductMode: (mode: ProductMode) => void;
+  setXrayMode: (on: boolean) => void;
+  setSimMode: (mode: SimMode) => void;
+  selectHotspot: (id: HotspotId | null) => void;
+  setEscalatorConfig: (partial: Partial<EscalatorConfig>) => void;
 }
 
 declare global {

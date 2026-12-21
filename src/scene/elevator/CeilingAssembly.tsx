@@ -31,10 +31,12 @@ function downlight(parts: THREE.BufferGeometry[], trims: THREE.BufferGeometry[],
   trims.push(translate(trim, x, y - 0.004, z));
 }
 
-/** Square recessed LED unit (SC-503 "4 Square LEDs"). */
+/** Square recessed LED unit (SC-503 "4 Square LEDs"). Dark anodized trim plate
+ *  with the emissive square set below it so a shadow reveal reads as recessed.
+ *  Four units sit at the ceiling corners (±W/2-0.2, ±D/2-0.2). */
 function squareLed(p: CeilingParts, x: number, z: number, y: number): void {
-  p.trim.push(translate(boxGeo(0.1, 0.02, 0.1, 0.5), x, y, z));
-  p.led.push(translate(boxGeo(0.062, 0.016, 0.062, 0.5), x, y - 0.006, z));
+  p.trim.push(translate(boxGeo(0.1, 0.022, 0.1, 0.5), x, y, z));
+  p.led.push(translate(boxGeo(0.062, 0.016, 0.062, 0.5), x, y - 0.009, z));
 }
 
 function buildCeiling(code: string, W: number, D: number, H: number, recess: number): CeilingParts {

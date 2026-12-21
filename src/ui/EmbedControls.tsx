@@ -8,11 +8,13 @@ import {
 import { localized, useT } from '../i18n/translations';
 import { useAppStore } from '../store/useAppStore';
 import { LocaleSwitch } from './LocaleSwitch';
+import { ModeSwitch } from './ModeSwitch';
 
 /**
  * Compact replacement for the TopBar when the showcase is embedded (`?embed=1`).
- * Keeps model, capacity, door, theme and language controls reachable inside the
- * dock so embedded visitors are never stuck on one configuration.
+ * Keeps product mode, model, capacity, door, theme and language controls reachable
+ * inside the dock so embedded visitors are never stuck on one configuration.
+ * Escalator mode trims the strip to mode + theme + locale (no elevator hardware).
  */
 export function EmbedControls(): JSX.Element {
   const t = useT();
@@ -21,11 +23,13 @@ export function EmbedControls(): JSX.Element {
   const config = useAppStore((s) => s.config);
   const studioTheme = useAppStore((s) => s.studioTheme);
   const doorOpen = useAppStore((s) => s.doorOpen);
+  const productMode = useAppStore((s) => s.productMode);
   const setModel = useAppStore((s) => s.setModel);
   const setCapacity = useAppStore((s) => s.setCapacity);
   const toggleDoorOpen = useAppStore((s) => s.toggleDoorOpen);
   const setStudioTheme = useAppStore((s) => s.setStudioTheme);
 
+  const isElevator = productMode === 'elevator';
   const model = getModelById(config.modelId);
   const capacity = getCapacitySpec(config.modelId, config.capacityId);
   const series = localized(locale, model.series_en, model.series_id);
@@ -46,48 +50,25 @@ export function EmbedControls(): JSX.Element {
       data-testid="embed-controls"
     >
       <div className="flex items-center gap-1.5">
-        <div
-          className="model-rail min-w-0 flex-1"
-          role="group"
-          aria-label={t('model.label')}
-        >
-          {passengerModels.map((item) => {
-            const active = config.modelId === item.id;
-            const label = t(
-              item.id === 'sjec-m300' ? 'model.m300' : 'model.m670',
-            );
-            const itemSeries = localized(locale, item.series_en, item.series_id);
-            return (
-              <button
-                key={item.id}
-                type="button"
-                data-testid={`model-${item.id}`}
-                aria-pressed={active}
-                title={`${label} — ${itemSeries}`}
-                onClick={() => setModel(item.id)}
-                className="model-btn min-w-0 flex-1 truncate"
-              >
-                {label}
-              </button>
-            );
-          })}
-        </div>
+        <ModeSwitch compact />
 
-        <button
-          type="button"
-          data-testid="door-toggle"
-          aria-label={doorStateLabel}
-          aria-pressed={doorOpen}
-          title={doorActionLabel}
-          onClick={toggleDoorOpen}
-          className="control-btn is-state icon-btn flex-none"
-        >
-          {doorOpen ? (
-            <DoorOpen size={16} strokeWidth={1.9} aria-hidden="true" />
-          ) : (
-            <DoorClosed size={16} strokeWidth={1.9} aria-hidden="true" />
-          )}
-        </button>
+        {isElevator ? (
+          <button
+            type="button"
+            data-testid="door-toggle"
+            aria-label={doorStateLabel}
+            aria-pressed={doorOpen}
+            title={doorActionLabel}
+            onClick={toggleDoorOpen}
+            className="control-btn is-state icon-btn flex-none"
+          >
+            {doorOpen ? (
+              <DoorOpen size={16} strokeWidth={1.9} aria-hidden="true" />
+            ) : (
+              <DoorClosed size={16} strokeWidth={1.9} aria-hidden="true" />
+            )}
+          </button>
+        ) : null}
 
         <button
           type="button"
@@ -102,30 +83,69 @@ export function EmbedControls(): JSX.Element {
         >
           <ThemeIcon size={16} strokeWidth={1.9} aria-hidden="true" />
         </button>
+
+        {!isElevator ? <LocaleSwitch className="flex-none" /> : null}
       </div>
 
-      <div className="mt-2 flex items-center gap-1.5">
-        <select
-          data-testid="embed-capacity"
-          aria-label={t('capacity.selectAria')}
-          title={`${t('capacity.label')} — ${t('model.label')}: ${series}`}
-          value={capacity.id}
-          onChange={(event) => setCapacity(event.target.value)}
-          className="embed-select"
-        >
-          {model.capacities.map((spec) => (
-            <option key={spec.id} value={spec.id}>
-              {t('capacity.optionShort', {
-                kg: spec.load_kg,
-                w: spec.car_w_mm,
-                d: spec.car_d_mm,
+      {isElevator ? (
+        <>
+          <div className="mt-2 flex items-center gap-1.5">
+            <div
+              className="model-rail min-w-0 flex-1"
+              role="group"
+              aria-label={t('model.label')}
+            >
+              {passengerModels.map((item) => {
+                const active = config.modelId === item.id;
+                const label = t(
+                  item.id === 'sjec-m300' ? 'model.m300' : 'model.m670',
+                );
+                const itemSeries = localized(
+                  locale,
+                  item.series_en,
+                  item.series_id,
+                );
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    data-testid={`model-${item.id}`}
+                    aria-pressed={active}
+                    title={`${label} — ${itemSeries}`}
+                    onClick={() => setModel(item.id)}
+                    className="model-btn min-w-0 flex-1 truncate"
+                  >
+                    {label}
+                  </button>
+                );
               })}
-            </option>
-          ))}
-        </select>
+            </div>
 
-        <LocaleSwitch className="flex-none" />
-      </div>
+            <LocaleSwitch className="flex-none" />
+          </div>
+
+          <div className="mt-2 flex items-center gap-1.5">
+            <select
+              data-testid="embed-capacity"
+              aria-label={t('capacity.selectAria')}
+              title={`${t('capacity.label')} — ${t('model.label')}: ${series}`}
+              value={capacity.id}
+              onChange={(event) => setCapacity(event.target.value)}
+              className="embed-select"
+            >
+              {model.capacities.map((spec) => (
+                <option key={spec.id} value={spec.id}>
+                  {t('capacity.optionShort', {
+                    kg: spec.load_kg,
+                    w: spec.car_w_mm,
+                    d: spec.car_d_mm,
+                  })}
+                </option>
+              ))}
+            </select>
+          </div>
+        </>
+      ) : null}
     </div>
   );
 }

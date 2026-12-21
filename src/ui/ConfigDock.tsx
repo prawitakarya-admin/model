@@ -17,7 +17,9 @@ import type { TranslationKey } from '../i18n/translations';
 import { localized, useT } from '../i18n/translations';
 import { useAppStore } from '../store/useAppStore';
 import { EmbedControls } from './EmbedControls';
+import { HotspotDrawer } from './HotspotDrawer';
 import { CeilingFloorTab } from './tabs/CeilingFloorTab';
+import { EscalatorTab } from './tabs/EscalatorTab';
 import { FixturesTab } from './tabs/FixturesTab';
 import { PresetsTab } from './tabs/PresetsTab';
 import { SpecsTab } from './tabs/SpecsTab';
@@ -55,6 +57,9 @@ export function ConfigDock(): JSX.Element {
   const config = useAppStore((s) => s.config);
   const embedMode = useAppStore((s) => s.embedMode);
   const applyPreset = useAppStore((s) => s.applyPreset);
+  const productMode = useAppStore((s) => s.productMode);
+  const activeHotspot = useAppStore((s) => s.activeHotspot);
+  const escalatorModelId = useAppStore((s) => s.escalatorConfig.modelId);
 
   const dockOpen = useUiStore((s) => s.dockOpen);
   const activeTab = useUiStore((s) => s.activeTab);
@@ -71,14 +76,42 @@ export function ConfigDock(): JSX.Element {
     }
   }, [activeTab]);
 
+  // Fresh scroll position whenever the dock swaps product or hotspot context.
+  useEffect(() => {
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+  }, [productMode, activeHotspot]);
+
+  // A hotspot selected from the 3D scene must always land in an open dock.
+  useEffect(() => {
+    if (activeHotspot !== null) setDockOpen(true);
+  }, [activeHotspot, setDockOpen]);
+
   useEffect(() => {
     if (config.presetId) useUiStore.getState().setLastPresetId(config.presetId);
   }, [config.presetId]);
+
+  const isHotspot = activeHotspot !== null;
+  const isEscalator = productMode === 'escalator';
+  const showElevatorTabs = !isHotspot && !isEscalator;
 
   const model = getModelById(config.modelId);
   const modelShort =
     config.modelId === 'sjec-m300' ? t('model.m300') : t('model.m670');
   const series = localized(locale, model.series_en, model.series_id);
+  const eyebrowModel = isEscalator ? escalatorModelId : modelShort;
+  const eyebrowTitle = isEscalator
+    ? escalatorModelId
+    : `${modelShort} — ${series}`;
+  const dockTitle = isHotspot
+    ? t('dock.hotspotTitle')
+    : isEscalator
+      ? t('esc.tabTitle')
+      : t('dock.title');
+  const panelId = isHotspot
+    ? 'dock-panel-hotspot'
+    : isEscalator
+      ? 'dock-panel-escalator'
+      : `dock-panel-${activeTab}`;
 
   const handleTabKeyDown = (
     event: React.KeyboardEvent<HTMLButtonElement>,
@@ -125,27 +158,27 @@ export function ConfigDock(): JSX.Element {
     <aside
       className="config-dock ui-panel animate-dock-in pointer-events-auto flex flex-col"
       data-testid="config-dock"
-      aria-label={t('dock.title')}
+      aria-label={dockTitle}
     >
       <header className="flex items-start gap-2 px-3 pb-2.5 pt-3">
         <div className="min-w-0 flex-1">
           <p
             className="ui-eyebrow truncate"
-            title={`${modelShort} — ${series}`}
+            title={eyebrowTitle}
           >
-            SJEC · {modelShort}
+            SJEC · {eyebrowModel}
           </p>
           <div className="mt-1 flex min-w-0 items-center gap-2">
             <h2 className="truncate text-[15px] font-semibold leading-tight tracking-[-0.02em] text-[var(--ink)]">
-              {t('dock.title')}
+              {dockTitle}
             </h2>
-            {config.presetId ? (
+            {showElevatorTabs && config.presetId ? (
               <span className="series-pill flex-none">
                 <span>{config.presetId}</span>
               </span>
             ) : null}
           </div>
-          {!config.presetId ? (
+          {showElevatorTabs && !config.presetId ? (
             <button
               type="button"
               data-testid="revert-preset"
@@ -172,6 +205,7 @@ export function ConfigDock(): JSX.Element {
 
       {embedMode ? <EmbedControls /> : null}
 
+      {showElevatorTabs ? (
       <div
         className="dock-tabs"
         role="tablist"
@@ -207,23 +241,37 @@ export function ConfigDock(): JSX.Element {
           );
         })}
       </div>
+      ) : null}
 
       <div className="relative min-h-0 flex-1">
         <div
           ref={scrollRef}
-          id={`dock-panel-${activeTab}`}
-          role="tabpanel"
-          aria-labelledby={`dock-tab-${activeTab}`}
+          id={panelId}
+          role={showElevatorTabs ? 'tabpanel' : 'region'}
+          aria-labelledby={
+            showElevatorTabs ? `dock-tab-${activeTab}` : undefined
+          }
+          aria-label={showElevatorTabs ? undefined : dockTitle}
           tabIndex={0}
           className="config-dock-scroll h-full overflow-y-auto px-3 pb-5 pt-3.5"
         >
-          <div key={activeTab} className="animate-tab-in">
-            {activeTab === 'presets' ? <PresetsTab /> : null}
-            {activeTab === 'walls' ? <WallsTab /> : null}
-            {activeTab === 'ceiling-floor' ? <CeilingFloorTab /> : null}
-            {activeTab === 'fixtures' ? <FixturesTab /> : null}
-            {activeTab === 'specs' ? <SpecsTab /> : null}
-          </div>
+          {isHotspot ? (
+            <div key={`hotspot-${activeHotspot}`} className="animate-tab-in">
+              <HotspotDrawer />
+            </div>
+          ) : isEscalator ? (
+            <div key="escalator" className="animate-tab-in">
+              <EscalatorTab />
+            </div>
+          ) : (
+            <div key={activeTab} className="animate-tab-in">
+              {activeTab === 'presets' ? <PresetsTab /> : null}
+              {activeTab === 'walls' ? <WallsTab /> : null}
+              {activeTab === 'ceiling-floor' ? <CeilingFloorTab /> : null}
+              {activeTab === 'fixtures' ? <FixturesTab /> : null}
+              {activeTab === 'specs' ? <SpecsTab /> : null}
+            </div>
+          )}
         </div>
         <div className="dock-edge-fade dock-edge-fade--top" aria-hidden="true" />
         <div

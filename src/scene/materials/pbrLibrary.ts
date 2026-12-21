@@ -36,14 +36,28 @@ function paintTexture(size: number, seed: number, srgb: boolean, painter: Painte
 /* Procedural finish painters                                          */
 /* ------------------------------------------------------------------ */
 
-/** Fine horizontal anisotropic brushed micro-streaks (albedo, 1024 to kill moire). */
+/** Fine horizontal anisotropic brushed micro-streaks (albedo, 1024 to kill moire).
+ *  Broad directional sheen bands under the micro-streaks read as real brushed
+ *  grain (anisotropic highlight) rather than uniform noise — calm, not sparkly. */
 function paintHairlineAlbedo(ctx: CanvasRenderingContext2D, s: number, rnd: () => number): void {
   ctx.fillStyle = '#c9cdd3';
   ctx.fillRect(0, 0, s, s);
-  for (let i = 0; i < 5200; i++) {
+  // wide directional sheen bands (brushed anisotropy, low alpha = premium)
+  for (let i = 0; i < 8; i++) {
     const y = rnd() * s;
-    const l = 186 + Math.floor(rnd() * 52);
-    ctx.strokeStyle = `rgba(${l},${l + 2},${l + 6},${0.08 + rnd() * 0.12})`;
+    const h = s * (0.05 + rnd() * 0.11);
+    const a = 0.028 + rnd() * 0.04;
+    const g = ctx.createLinearGradient(0, y - h, 0, y + h);
+    g.addColorStop(0, 'rgba(240,244,250,0)');
+    g.addColorStop(0.5, `rgba(240,244,250,${a})`);
+    g.addColorStop(1, 'rgba(240,244,250,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, y - h, s, h * 2);
+  }
+  for (let i = 0; i < 5600; i++) {
+    const y = rnd() * s;
+    const l = 184 + Math.floor(rnd() * 56);
+    ctx.strokeStyle = `rgba(${l},${l + 2},${l + 6},${0.07 + rnd() * 0.13})`;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(0, y);
@@ -55,9 +69,21 @@ function paintHairlineAlbedo(ctx: CanvasRenderingContext2D, s: number, rnd: () =
 function paintHairlineRough(ctx: CanvasRenderingContext2D, s: number, rnd: () => number): void {
   ctx.fillStyle = '#4a4a4a'; // ~0.29
   ctx.fillRect(0, 0, s, s);
-  for (let i = 0; i < 4200; i++) {
+  // directional polish bands: smoother along the brush → anisotropic streak highlight
+  for (let i = 0; i < 6; i++) {
     const y = rnd() * s;
-    const v = Math.floor((0.24 + rnd() * 0.1) * 255);
+    const h = s * (0.04 + rnd() * 0.09);
+    const v = Math.floor((0.2 + rnd() * 0.05) * 255);
+    const g = ctx.createLinearGradient(0, y - h, 0, y + h);
+    g.addColorStop(0, 'rgba(74,74,74,0)');
+    g.addColorStop(0.5, `rgba(${v},${v},${v},0.3)`);
+    g.addColorStop(1, 'rgba(74,74,74,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, y - h, s, h * 2);
+  }
+  for (let i = 0; i < 4600; i++) {
+    const y = rnd() * s;
+    const v = Math.floor((0.23 + rnd() * 0.12) * 255);
     ctx.strokeStyle = `rgba(${v},${v},${v},0.35)`;
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -481,13 +507,11 @@ function acquireTex(key: string, build: () => TexSet): TexSet {
 function releaseTex(key: string): void {
   const e = texCache.get(key);
   if (!e) return;
-  e.refs--;
-  if (e.refs <= 0) {
-    e.set.map?.dispose();
-    e.set.roughnessMap?.dispose();
-    e.set.bumpMap?.dispose();
-    texCache.delete(key);
-  }
+  e.refs = Math.max(0, e.refs - 1);
+  // Disposal is deferred to sweepTexCache: a texture must NEVER be freed while
+  // any live material still references it (e.g. cutaway clones that share these
+  // maps outside this cache). Disposing an in-use texture forces a re-upload
+  // that permanently inflates gl.info.memory.textures.
 }
 
 interface FinishEntry {
@@ -520,25 +544,69 @@ export function liveMaterialSet(): Set<THREE.Material> {
   return live;
 }
 
+/** Every texture referenced by a live mesh material (incl. cutaway clones that
+ *  share finish maps but live outside this cache). A texSet may only be freed
+ *  when none of its maps appear here. */
+function liveTextureSet(): Set<THREE.Texture> {
+  const live = new Set<THREE.Texture>();
+  if (!sceneRef) return live;
+  sceneRef.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    for (const m of mats) {
+      if (!m) continue;
+      const sm = m as THREE.MeshStandardMaterial;
+      for (const t of [sm.map, sm.roughnessMap, sm.bumpMap, sm.normalMap, sm.metalnessMap, sm.aoMap, sm.emissiveMap]) {
+        if (t) live.add(t);
+      }
+    }
+  });
+  return live;
+}
+
+/** Free texSets that are unreferenced by the cache AND by any live material. */
+function sweepTexCache(liveTex: Set<THREE.Texture>): void {
+  for (const [k, e] of [...texCache]) {
+    if (e.refs > 0) continue;
+    const inUse =
+      (e.set.map && liveTex.has(e.set.map)) ||
+      (e.set.roughnessMap && liveTex.has(e.set.roughnessMap)) ||
+      (e.set.bumpMap && liveTex.has(e.set.bumpMap));
+    if (inUse) continue;
+    e.set.map?.dispose();
+    e.set.roughnessMap?.dispose();
+    e.set.bumpMap?.dispose();
+    texCache.delete(k);
+  }
+}
+
 /** Evict stale entries that are no longer mounted, so preset/locale/custom
  *  finish churn releases GPU textures promptly (never orphans live materials,
- *  which would re-upload disposed textures outside cache tracking). */
+ *  which would re-upload disposed textures outside cache tracking).
+ *  Runs post-commit (per-frame), never during React render: the live sets are
+ *  only stable once the reconciler has committed. Texture disposal is guarded
+ *  by liveTextureSet so shared maps (cutaway clones) are never freed in use. */
+const STALE_MS = 250;
 function sweepFinishCache(): void {
   const now = performance.now();
   const live = liveMaterialSet();
   for (const [k, e] of [...finishCache]) {
-    if (now - e.lastUsed > 350 && !live.has(e.material)) {
+    if (now - e.lastUsed > STALE_MS && !live.has(e.material)) {
       finishCache.delete(k);
       e.material.dispose();
       releaseTex(e.texKey);
     }
   }
   while (finishCache.size > FINISH_CACHE_MAX) {
+    // oldest non-live entry past the stale window (never evict mounted materials)
     let oldestKey: string | null = null;
+    let oldestAge = STALE_MS;
     for (const [k, e] of finishCache) {
-      if (now - e.lastUsed > 350 && !live.has(e.material)) {
+      const age = now - e.lastUsed;
+      if (age > oldestAge && !live.has(e.material)) {
+        oldestAge = age;
         oldestKey = k;
-        break;
       }
     }
     if (!oldestKey) break;
@@ -549,6 +617,9 @@ function sweepFinishCache(): void {
       releaseTex(oldest.texKey);
     }
   }
+  // Deferred disposal: free any texSet that is unreferenced by the cache AND
+  // not used by a currently mounted material (prevents both leaks and orphaning).
+  sweepTexCache(liveTextureSet());
 }
 
 /** Per-frame cache sweep (demand frameloop): releases stale unmounted finishes. */
@@ -635,7 +706,7 @@ function buildMetalEntry(kind: MetalKind, gold: boolean, tint: string | null): F
   switch (kind) {
     case 'hairline-ss':
       params.bumpScale = 0.008;
-      params.envMapIntensity = 1.05;
+      params.envMapIntensity = 1.12;
       break;
     case 'mirror-ss':
       params.color = new THREE.Color('#e9ebef');
@@ -905,10 +976,12 @@ export function getContactBlobTexture(): THREE.CanvasTexture {
 }
 
 export const sharedMaterials = {
-  /** Matte charcoal reveal channels / shadow gaps / sill grooves. */
-  reveal: new THREE.MeshStandardMaterial({ color: '#14171c', roughness: 0.85, metalness: 0.2 }),
-  /** Extruded aluminum sill. */
-  aluminum: new THREE.MeshStandardMaterial({ color: '#c8cdd4', roughness: 0.42, metalness: 0.9, envMapIntensity: 1.1 }),
+  /** Matte charcoal reveal channels / shadow gaps / sill grooves. Deepened so
+   *  wall reveals read as genuine shadow depth, not a painted stripe. */
+  reveal: new THREE.MeshStandardMaterial({ color: '#0c0f14', roughness: 0.92, metalness: 0.08 }),
+  /** Extruded aluminum sill — a touch more polish so architectural bevels catch
+   *  a crisp (but never blown) edge highlight. */
+  aluminum: new THREE.MeshStandardMaterial({ color: '#c8cdd4', roughness: 0.38, metalness: 0.9, envMapIntensity: 1.25 }),
   /** Warm acrylic ceiling diffuser — unlit so luminance is deterministic
    *  (micro-louvered canvas map, tone-mapped, never clips). */
   diffuser: new THREE.MeshBasicMaterial({

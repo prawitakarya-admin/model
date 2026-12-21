@@ -1,11 +1,11 @@
 {
  "tscExit": 0,
  "buildExit": 0,
- "jsGzipKB": 377.19,
- "threeGzipKB": 270.73,
- "appGzipKB": 106.02,
- "runtimeGzipKB": 0.44,
- "cssGzipKB": 12.73,
- "fontsBundled": "Inter Variable + JetBrains Mono Variable woff2 subsets (latin 48.36 + 40.40 KB etc.) emitted by Vite",
- "note": "Cycle 2: tsc --noEmit exit 0; vite build exit 0; initial non-lazy JS = index 106.02 + vendor-three 270.73 + rolldown-runtime 0.44 = 377.19 KB gz (<= 750 KB), CSS 12.73 KB gz"
+ "jsGzipKB": 423.1,
+ "threeGzipKB": 297.7,
+ "appGzipKB": 125.0,
+ "runtimeGzipKB": 0.4,
+ "cssGzipKB": 14.2,
+ "fontsBundled": "Inter Variable + JetBrains Mono Variable woff2 subsets emitted by Vite (latin 48.4 + 40.4 KB etc.)",
+ "note": "Pass 2: V1 re-ran tsc --noEmit exit 0; dist/ from Lead build (Pass 2, 17:26): index JS 125.0 + vendor-three 297.7 + rolldown-runtime 0.4 = 423.1 KB gz (<=750), CSS 14.2 KB gz, 5 mech GLBs copied to dist/models/mech; Lead reported approx 433 KB JS gz / 14.6 KB CSS gz (gzip level differs)."
 }

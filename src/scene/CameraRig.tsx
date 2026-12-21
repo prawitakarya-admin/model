@@ -5,11 +5,12 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import { useAppStore } from '../store/useAppStore';
-import type { CabinConfig, CameraPresetId } from '../types/sjec';
+import type { CabinConfig, CameraPresetId, EscalatorConfig } from '../types/sjec';
 import { sceneCommands } from './commands';
 import { easeInOutCubic, useCabinDims } from './hooks';
 import type { CabinDims } from './hooks';
 import { getCopPlacement } from './placement';
+import { computeEscalatorLayout } from './escalator/escalatorMath';
 
 interface CamDest {
   pos: THREE.Vector3;
@@ -17,7 +18,105 @@ interface CamDest {
   fov: number;
 }
 
-function computePreset(preset: CameraPresetId, dims: CabinDims, config: CabinConfig, doorOpen: boolean): CamDest {
+/* ------------------------------------------------------------------ */
+/* Framing helpers (validated numerically at 1366x768 & 1024x768)      */
+/* ------------------------------------------------------------------ */
+
+// Free-canvas bias: the ConfigDock owns the right edge, so subjects are
+// framed slightly left of centre. Narrow viewports pull the camera back.
+const REF_ASPECT = 1366 / 768;
+function aspectPull(aspect: number): number {
+  return Math.max(1, Math.min(1.8, REF_ASPECT / aspect));
+}
+function pullBack(pos: THREE.Vector3, target: THREE.Vector3, s: number): THREE.Vector3 {
+  return target.clone().add(pos.clone().sub(target).multiplyScalar(s));
+}
+
+/** Minimal escalator envelope derived from the frozen Q4 layout. */
+interface EscFrame {
+  L: number;
+  H: number;
+  Wo: number;
+  botZ: number;
+  topZ: number;
+}
+function escFrame(config: EscalatorConfig): EscFrame {
+  const layout = computeEscalatorLayout(config);
+  return {
+    L: layout.trussLengthM,
+    H: layout.topY,
+    Wo: layout.outerWidthM,
+    botZ: layout.bottomEdgeZ,
+    topZ: layout.topEdgeZ,
+  };
+}
+
+/**
+ * ceiling-detail — steep up-look framing the FULL ceiling rectangle and all
+ * four SC-503 square recessed LEDs inside y 76..560px, biased into the free
+ * canvas left of the ConfigDock. FOV widens adaptively for deep plates so the
+ * whole plate stays in band across every capacity. Camera sits low in the
+ * right-rear of the cabin; the slight rear tilt keeps the polar angle stable.
+ */
+function ceilingDetail(dims: CabinDims, aspect: number): CamDest {
+  const { W, D, H } = dims;
+  const eyeY = 0.66;
+  const h = H - eyeY;
+  const tanVfit = (D / 2 + 0.12) / (h * 0.44);
+  const fov = Math.max(86, Math.min(104, (2 * Math.atan(tanVfit) * 180) / Math.PI));
+  const tanV = Math.tan((fov * Math.PI) / 360);
+  const tanH = tanV * aspect;
+  const px = Math.min(0.27 * h * tanH, W / 2 - 0.15);
+  const pz = Math.max(-0.15 * h * tanV, -(D / 2 - 0.15));
+  const pos = new THREE.Vector3(px, eyeY, pz);
+  const target = new THREE.Vector3(px - 0.06, H + 1.0, pz - 0.22);
+  return { pos, target, fov };
+}
+
+/** xray-full — tight 3/4 framing the whole fixed hoistway (contract §4). */
+function xrayFull(): CamDest {
+  const target = new THREE.Vector3(0.78, 1.3, 0);
+  const dir = new THREE.Vector3(0.72, 0.34, 0.84).normalize();
+  const pos = target.clone().add(dir.multiplyScalar(6.5));
+  return { pos, target, fov: 50 };
+}
+
+/** esc-hero — elevated 3/4 framing the full escalator length + rise. */
+function escHero(f: EscFrame, aspect: number): CamDest {
+  const target = new THREE.Vector3(0.85, f.H * 0.47, 0);
+  const dist = 1.2 * f.L + 0.62 * f.H + 1.3;
+  const dir = new THREE.Vector3(0.78, 0.5, 0.85).normalize();
+  let pos = target.clone().add(dir.multiplyScalar(dist));
+  pos = pullBack(pos, target, aspectPull(aspect));
+  return { pos, target, fov: 45 };
+}
+
+/** esc-truss — low, side-dominant 3/4 revealing the truss / internals. */
+function escTruss(f: EscFrame, aspect: number): CamDest {
+  const target = new THREE.Vector3(0.8, f.H * 0.4, 0);
+  const dist = 1.35 * f.L + 0.7 * f.H + 1.3;
+  const dir = new THREE.Vector3(0.95, 0.2, 0.55).normalize();
+  let pos = target.clone().add(dir.multiplyScalar(dist));
+  pos = pullBack(pos, target, aspectPull(aspect));
+  return { pos, target, fov: 50 };
+}
+
+/** esc-comb — close-up of the lower comb / deck / balustrade entry (+Z). */
+function escComb(f: EscFrame, aspect: number): CamDest {
+  const target = new THREE.Vector3(0.12, 0.3, f.botZ - 0.55);
+  let pos = new THREE.Vector3(0.95, 1.05, f.botZ + 1.9);
+  pos = pullBack(pos, target, aspectPull(aspect));
+  return { pos, target, fov: 45 };
+}
+
+function computePreset(
+  preset: CameraPresetId,
+  dims: CabinDims,
+  config: CabinConfig,
+  doorOpen: boolean,
+  escConfig: EscalatorConfig,
+  aspect: number,
+): CamDest {
   const { D, H } = dims;
   switch (preset) {
     case 'interior-wide': {
@@ -47,21 +146,22 @@ function computePreset(preset: CameraPresetId, dims: CabinDims, config: CabinCon
         .add(new THREE.Vector3(cop.normal[0] * 1.08, 0.02, cop.normal[2] * 1.08));
       return { pos, target, fov: 57 };
     }
-    case 'ceiling-detail': {
-      // cabin centre, steep up-look: all 4 fixture corners inside y 76..560,
-      // biased into the free canvas left of the ConfigDock
-      return {
-        pos: new THREE.Vector3(0, 0.94, 0),
-        target: new THREE.Vector3(0.45, H + 1.19, -1.0),
-        fov: 90,
-      };
-    }
+    case 'ceiling-detail':
+      return ceilingDetail(dims, aspect);
     case 'door-lobby':
       return {
         pos: new THREE.Vector3(0, 1.22, 3.35),
         target: new THREE.Vector3(0, 1.15, 0.4),
         fov: 50,
       };
+    case 'xray-full':
+      return xrayFull();
+    case 'esc-hero':
+      return escHero(escFrame(escConfig), aspect);
+    case 'esc-truss':
+      return escTruss(escFrame(escConfig), aspect);
+    case 'esc-comb':
+      return escComb(escFrame(escConfig), aspect);
     case 'hero-34':
     default:
       // target biased toward free-canvas centre (ConfigDock owns the right third)
@@ -88,16 +188,20 @@ export function CameraRig(): JSX.Element {
   const controlsRef = useRef<OrbitControlsImpl>(null);
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const invalidate = useThree((s) => s.invalidate);
+  const size = useThree((s) => s.size);
   const preset = useAppStore((s) => s.cameraPreset);
   const nonce = useAppStore((s) => s.cameraNonce);
   const doorOpen = useAppStore((s) => s.doorOpen);
   const copCode = useAppStore((s) => s.config.cop);
+  const productMode = useAppStore((s) => s.productMode);
+  const escalatorConfig = useAppStore((s) => s.escalatorConfig);
   const dims = useCabinDims();
   const anim = useRef<CamAnim | null>(null);
+  const aspect = size.width / Math.max(1, size.height);
 
   const dest = useMemo(
-    () => computePreset(preset, dims, useAppStore.getState().config, doorOpen),
-    [preset, dims, copCode, doorOpen],
+    () => computePreset(preset, dims, useAppStore.getState().config, doorOpen, escalatorConfig, aspect),
+    [preset, dims, copCode, doorOpen, escalatorConfig, aspect, productMode],
   );
 
   useEffect(() => {
@@ -154,7 +258,10 @@ export function CameraRig(): JSX.Element {
 
   // ceiling-detail looks steeply upward from below the target: relax the polar
   // bound for that preset only; every other preset keeps the executive bounds.
-  const maxPolar = preset === 'ceiling-detail' ? Math.PI * 0.97 : Math.PI * 0.52;
+  const maxPolar = preset === 'ceiling-detail' ? Math.PI * 0.995 : Math.PI * 0.52;
+  // escalator / xray presets frame large subjects from far outside the cabin.
+  const farPreset = preset === 'xray-full' || preset === 'esc-hero' || preset === 'esc-truss' || preset === 'esc-comb';
+  const maxDistance = farPreset ? 90 : 6.2;
 
   return (
     <OrbitControls
@@ -163,7 +270,7 @@ export function CameraRig(): JSX.Element {
       enableDamping
       dampingFactor={0.08}
       minDistance={0.65}
-      maxDistance={6.2}
+      maxDistance={maxDistance}
       maxPolarAngle={maxPolar}
       enablePan={false}
       onChange={() => invalidate()}

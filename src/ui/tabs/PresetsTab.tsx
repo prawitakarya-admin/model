@@ -118,7 +118,7 @@ export function PresetsTab(): JSX.Element {
                     <span className="series-pill">
                       <span>{seriesLabel}</span>
                     </span>
-                    <span className="ui-mono flex-none whitespace-nowrap text-[10.5px] font-semibold tracking-[0.01em] text-[var(--muted)]">
+                    <span className="ui-mono flex-none whitespace-nowrap text-[11px] font-semibold tracking-[0.01em] text-[var(--muted)]">
                       {preset.id}
                     </span>
                   </span>

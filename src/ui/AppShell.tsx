@@ -22,6 +22,7 @@ export function AppShell({
   const studioTheme = useAppStore((s) => s.studioTheme);
   const presentationMode = useAppStore((s) => s.presentationMode);
   const embedMode = useAppStore((s) => s.embedMode);
+  const productMode = useAppStore((s) => s.productMode);
   const setPresentationMode = useAppStore((s) => s.setPresentationMode);
 
   const dockOpen = useUiStore((s) => s.dockOpen);
@@ -43,6 +44,7 @@ export function AppShell({
       data-locale={locale}
       data-embed={embedMode ? 'true' : 'false'}
       data-presentation={presentationMode ? 'true' : 'false'}
+      data-product={productMode}
       data-dock-open={!presentationMode && dockOpen ? 'true' : 'false'}
       lang={locale}
     >

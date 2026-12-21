@@ -783,5 +783,281 @@
       "upper_radius_mm": 1500,
       "rise_max_m": 15
     }
-  }
+  },
+  "pass2_escalator_models": [
+    {
+      "id": "FES-302",
+      "name": "FES-302",
+      "series_en": "Commercial Escalator · 30°",
+      "series_id": "Eskalator Komersial · 30°",
+      "duty_en": "Commercial / retail / office podium",
+      "duty_id": "Komersial / ritel / podium perkantoran",
+      "angle_deg": 30,
+      "aa_mm": 2195,
+      "bb_mm": 2449,
+      "cc_factor": 1.732,
+      "step_widths_mm": [600, 800, 1000],
+      "outer_glass_mm": [837, 1037, 1237],
+      "rise_default_mm": 4500,
+      "rise_min_mm": 3000,
+      "rise_max_mm": 9000,
+      "speed_ms": 0.5,
+      "controller": "E-CON",
+      "standard_refs": "EN 115-1 · SNI 03-6573:2001 · Permenaker 6/2017"
+    },
+    {
+      "id": "FES-352",
+      "name": "FES-352",
+      "series_en": "Commercial Escalator · 35°",
+      "series_id": "Eskalator Komersial · 35°",
+      "duty_en": "Compact-footprint retail & transit mezzanine",
+      "duty_id": "Ritel & mezanim transit berjejak ringkas",
+      "angle_deg": 35,
+      "aa_mm": 2229,
+      "bb_mm": 2510,
+      "cc_factor": 1.428,
+      "step_widths_mm": [600, 800, 1000],
+      "outer_glass_mm": [837, 1037, 1237],
+      "rise_default_mm": 4500,
+      "rise_min_mm": 3000,
+      "rise_max_mm": 9000,
+      "speed_ms": 0.5,
+      "controller": "E-CON",
+      "standard_refs": "EN 115-1 · SNI 03-6573:2001 · Permenaker 6/2017"
+    },
+    {
+      "id": "FEH302",
+      "name": "FEH302",
+      "series_en": "Heavy-Duty Transit Escalator · 30°",
+      "series_id": "Eskalator Transit Tugas Berat · 30°",
+      "duty_en": "High-traffic transit, stations & airports",
+      "duty_id": "Transit padat, stasiun & bandara",
+      "angle_deg": 30,
+      "aa_mm": 2255,
+      "bb_mm": 2625,
+      "cc_factor": 1.732,
+      "upper_radius_mm": 1500,
+      "step_widths_mm": [600, 800, 1000],
+      "outer_glass_mm": [837, 1037, 1237],
+      "rise_default_mm": 4500,
+      "rise_min_mm": 3000,
+      "rise_max_mm": 9000,
+      "rated_rise_max_m": 15,
+      "speed_ms": 0.5,
+      "controller": "E-CON",
+      "standard_refs": "EN 115-1 · SNI 03-6573:2001 · Permenaker 6/2017"
+    }
+  ],
+  "pass2_hotspots": [
+    {
+      "id": "ecom-controller",
+      "product": "elevator",
+      "anchor": [1.2, 1.25, -0.45],
+      "codeRef": "E-COM · EN 81-20 §5.12 · Permenaker 6/2017 Pasal 27–33",
+      "title": { "en": "E-COM All-in-One VVVF Controller", "id": "Kontroler VVVF All-in-One E-COM" },
+      "summary": {
+        "en": "Integrated VVVF drive and logic board computes N-curve direct landing with zero creep. Permenaker 6/2017 Pasal 7–52 technical safety stays active under Permenaker 11/2026 (only Pasal 1 angka 22, 77, 85, 88 were revoked).",
+        "id": "Inverter VVVF dan board logika terpadu menghitung pendaratan langsung kurva-N tanpa merayap. Keselamatan teknis Permenaker 6/2017 Pasal 7–52 tetap berlaku di bawah Permenaker 11/2026 (hanya Pasal 1 angka 22, 77, 85, 88 yang dicabut)."
+      },
+      "oemEdge": {
+        "en": "In-house SMT line and 140 m test tower validate every board before dispatch.",
+        "id": "Lini SMT internal dan menara uji 140 m memvalidasi tiap board sebelum kirim."
+      }
+    },
+    {
+      "id": "pm-traction",
+      "product": "elevator",
+      "anchor": [0, 3.02, -0.35],
+      "codeRef": "PM Gearless · EN 81-20 §5.10 · Permenaker 6/2017",
+      "title": { "en": "PM Synchronous Gearless Traction Machine", "id": "Mesin Traksi Gearless PM Sinkron" },
+      "summary": {
+        "en": "Oil-free permanent-magnet motor with 2:1 roping cuts energy 30–60% versus geared drives with low noise and vibration.",
+        "id": "Motor magnet permanen bebas oli dengan roping 2:1 menghemat energi 30–60% dibanding penggerak geared dengan kebisingan rendah."
+      },
+      "oemEdge": {
+        "en": "SJEC's 140 m test tower certifies drives up to 10.0 m/s; M300 ships at 1.0–2.5 m/s.",
+        "id": "Menara uji SJEC 140 m mensertifikasi penggerak hingga 10,0 m/s; M300 tersedia 1,0–2,5 m/s."
+      }
+    },
+    {
+      "id": "ucmp-brake",
+      "product": "elevator",
+      "anchor": [0.52, 2.98, -0.35],
+      "codeRef": "EN 81-20 §5.6.2.2.1 · Permenaker 6/2017 Pasal 36",
+      "title": { "en": "Dual-Caliper Brake & UCMP Protection", "id": "Rem Kaliper Ganda & Proteksi UCMP" },
+      "summary": {
+        "en": "Two independent brake calipers hold the sheave; unintended car movement protection stops the car before it leaves the door zone.",
+        "id": "Dua kaliper rem independen menahan sheave; proteksi pergerakan tak disengaja (UCMP) menghentikan kereta sebelum keluar zona pintu."
+      },
+      "oemEdge": {
+        "en": "Redundant coils self-test every run cycle; EN 81-20/50 certified (TÜV SÜD).",
+        "id": "Koil redundan diuji otomatis setiap siklus; tersertifikasi EN 81-20/50 (TÜV SÜD)."
+      }
+    },
+    {
+      "id": "ard-rescue",
+      "product": "elevator",
+      "anchor": [1.2, 2.05, -0.45],
+      "codeRef": "EN 81-20 §5.9.2 · SNI 03-6574:2001",
+      "title": { "en": "Standard ARD — Automatic Rescue Device", "id": "ARD Standar — Penyelamat Otomatis" },
+      "summary": {
+        "en": "On mains blackout, battery power levels the car to the nearest landing and opens the doors; cabin emergency LED follows SNI 03-6574.",
+        "id": "Saat listrik padam, baterai menurunkan kereta ke lantai terdekat dan membuka pintu; LED darurat kabin mengikuti SNI 03-6574."
+      },
+      "oemEdge": {
+        "en": "Standard on M300 and M670; auto-return closes doors and parks after 8 seconds.",
+        "id": "Standar pada M300 dan M670; pintu menutup otomatis dan parkir setelah 8 detik."
+      }
+    },
+    {
+      "id": "seismic-sensor",
+      "product": "elevator",
+      "anchor": [-1.2, 1.62, -0.78],
+      "codeRef": "EN 81-77:2022 · SNI 1726:2019 · Permenaker 6/2017",
+      "title": { "en": "EN 81-77:2022 Seismic Detection & Park", "id": "Deteksi & Parkir Seismik EN 81-77:2022" },
+      "summary": {
+        "en": "Dual P-wave and S-wave monitoring triggers early recall, parks the car at the nearest landing with doors open and locks the counterweight.",
+        "id": "Pemantauan gelombang-P dan gelombang-S memicu pemanggilan dini, memarkir kereta di lantai terdekat dengan pintu terbuka, dan mengunci beban penyeimbang."
+      },
+      "oemEdge": {
+        "en": "Full EN 81-77:2022 coverage across seismic zones; TKE EOX is limited to Zones 0–2.",
+        "id": "Cakupan penuh EN 81-77:2022 di semua zona gempa; TKE EOX terbatas pada Zona 0–2."
+      }
+    },
+    {
+      "id": "ir-curtain",
+      "product": "elevator",
+      "anchor": [0.47, 1.15, 0.78],
+      "codeRef": "EN 81-20 §5.5.2.1.2 · EN 81-70",
+      "title": { "en": "2D/3D Infrared Light Curtain", "id": "Tirai Cahaya Inframerah 2D/3D" },
+      "summary": {
+        "en": "Multi-beam infrared curtain spans the full door height and reopens the doors on any obstruction; EN 81-70 accessibility compliant.",
+        "id": "Tirai inframerah multi-berkas melindungi seluruh tinggi pintu dan membuka kembali pintu saat terhalang; sesuai aksesibilitas EN 81-70."
+      },
+      "oemEdge": {
+        "en": "3D multi-beam option resists sunlight interference in glass lobbies.",
+        "id": "Opsi multi-berkas 3D tahan gangguan cahaya matahari di lobi kaca."
+      }
+    },
+    {
+      "id": "overspeed-governor",
+      "product": "elevator",
+      "anchor": [-0.92, 2.92, -0.45],
+      "codeRef": "EN 81-20 §5.6.2.2.2 · Permenaker 6/2017 Pasal 37",
+      "title": { "en": "Overspeed Governor & Progressive Safety Gear", "id": "Governor Kecepatan Lebih & Safety Gear Progresif" },
+      "summary": {
+        "en": "Trips at calibrated overspeed or free-fall and drives progressive safety gear onto the guide rails to stop the car safely.",
+        "id": "Terpicu pada kecepatan berlebih atau jatuh bebas terkalibrasi, lalu menggerakkan safety gear progresif ke rel pemandu untuk menghentikan kereta."
+      },
+      "oemEdge": {
+        "en": "Calibrated and sealed at the 140 m test tower; testable without removing the car.",
+        "id": "Dikalibrasi dan disegel di menara uji 140 m; dapat diuji tanpa melepas kereta."
+      }
+    },
+    {
+      "id": "fireman-return",
+      "product": "elevator",
+      "anchor": [-0.62, 1.42, 0.74],
+      "codeRef": "SNI 03-6574:2001 · Permenaker 6/2017 · EN 81-73",
+      "title": { "en": "Fireman Return — Phase I & II", "id": "Mode Petugas Pemadam — Fase I & II" },
+      "summary": {
+        "en": "Phase I recalls the car to the designated evacuation floor on fire alarm; Phase II gives firefighter key control inside the car.",
+        "id": "Fase I memanggil kereta ke lantai evakuasi saat alarm kebakaran; Fase II memberi kendali kunci petugas di dalam kereta."
+      },
+      "oemEdge": {
+        "en": "Integrated in the E-COM board with SNI 03-6574 / EN 81-73 logic; no extra relay panel.",
+        "id": "Terintegrasi di board E-COM dengan logika SNI 03-6574 / EN 81-73; tanpa panel relay tambahan."
+      }
+    },
+    {
+      "id": "skirt-brushes",
+      "product": "escalator",
+      "anchor": [0.58, 0.82, 2.78],
+      "codeRef": "EN 115-1 §5.3.4 · Permenaker 6/2017",
+      "title": { "en": "Skirt Deflector Brushes & Skirt Panels", "id": "Sikat Deflektor Skirt & Panel Skirt" },
+      "summary": {
+        "en": "Continuous deflector brushes along the skirt reduce entrapment between step and skirt; low-friction skirt panels ease contact.",
+        "id": "Sikat deflektor menerus di sepanjang skirt mengurangi risiko terjepit antara anak tangga dan skirt; panel skirt friksi rendah meminimalkan gesekan."
+      },
+      "oemEdge": {
+        "en": "Curved skirt profile with anti-climb lip and optional skirt LED on every FES/FEH unit.",
+        "id": "Profil skirt melengkung dengan bibir anti-climb dan LED skirt opsional di setiap unit FES/FEH."
+      }
+    },
+    {
+      "id": "comb-switch",
+      "product": "escalator",
+      "anchor": [0.32, 0.06, 5.9],
+      "codeRef": "EN 115-1 §5.3.3 · §5.11.2 · Permenaker 6/2017",
+      "title": { "en": "Comb Plates & Comb-Line Safety Switch", "id": "Piring Sisir & Saklar Garis Sisir" },
+      "summary": {
+        "en": "Yellow demarcated comb plates mesh with the cleats; comb-line switches stop the steps if an obstruction enters the comb.",
+        "id": "Piring sisir bertanda kuning bertaut dengan pijakan; saklar garis sisir menghentikan anak tangga bila ada benda tersangkut."
+      },
+      "oemEdge": {
+        "en": "Dual break-safe switch contacts monitored by the E-CON controller.",
+        "id": "Kontak saklar break-safe ganda dipantau oleh kontroler E-CON."
+      }
+    },
+    {
+      "id": "anti-climb",
+      "product": "escalator",
+      "anchor": [0.66, 0.66, 5.3],
+      "codeRef": "EN 115-1 §5.5.3 · SNI 03-6573:2001",
+      "title": { "en": "Anti-Climb & Anti-Slide Balustrade Guards", "id": "Pelindung Anti-Panjat & Anti-Gelincir Balustrade" },
+      "summary": {
+        "en": "Outer-deck guards prevent climbing and sliding over the balustrade; slim-glass outer width is 837–1237 mm for tight retrofits.",
+        "id": "Pelindung dek luar mencegah memanjat dan tergelincir di atas balustrade; lebar luar kaca ramping 837–1237 mm untuk retrofit sempit."
+      },
+      "oemEdge": {
+        "en": "Slim-glass and inclined brushed-SS balustrades share one truss platform.",
+        "id": "Balustrade kaca ramping dan SS brushed miring memakai satu platform truss."
+      }
+    },
+    {
+      "id": "handrail-monitor",
+      "product": "escalator",
+      "anchor": [-0.66, 5.32, -5.98],
+      "codeRef": "EN 115-1 §5.7 · §5.12",
+      "title": { "en": "Handrail Drive & Speed Monitor", "id": "Penggerak Handrail & Pemantau Kecepatan" },
+      "summary": {
+        "en": "Handrail speed is matched to step speed; entry and exit monitors stop the unit if a hand or object is drawn into the newel.",
+        "id": "Kecepatan handrail disinkronkan dengan anak tangga; pemantau ujung atas-bawah menghentikan unit bila tangan atau benda tertarik ke ujung."
+      },
+      "oemEdge": {
+        "en": "Continuous handrail loop with tension carriage and slip detection.",
+        "id": "Loop handrail menerus dengan tension carriage dan deteksi selip."
+      }
+    },
+    {
+      "id": "step-chain-guard",
+      "product": "escalator",
+      "anchor": [-0.5, 2.05, 0.1],
+      "codeRef": "EN 115-1 §5.4 · Permenaker 6/2017 Pasal 42–48",
+      "title": { "en": "Step Chain, Drive Chain & Guards", "id": "Rantai Anak Tangga, Rantai Penggerak & Pelindung" },
+      "summary": {
+        "en": "Heavy steel step chain runs on a tension carriage; guards enclose chain and sprockets while an anti-reversal device blocks reverse travel.",
+        "id": "Rantai anak tangga baja berjalan di tension carriage; pelindung menutup rantai dan sproket serta perangkat anti-balik menahan laju mundur."
+      },
+      "oemEdge": {
+        "en": "FEH302 uses up-rated chain and heavier truss chords for transit duty.",
+        "id": "FEH302 memakai rantai kelas atas dan batang truss lebih tebal untuk layanan transit."
+      }
+    },
+    {
+      "id": "econ-aux-brake",
+      "product": "escalator",
+      "anchor": [0, 3.72, -5.2],
+      "codeRef": "EN 115-1 §5.12 · Permenaker 6/2017",
+      "title": { "en": "E-CON Controller & Auxiliary Brake", "id": "Kontroler E-CON & Rem Auxiliary" },
+      "summary": {
+        "en": "Two independent brakes stop a fully loaded escalator within the allowed distance on power loss; auto-start/stop trims standby energy.",
+        "id": "Dua rem independen menghentikan eskalator bermuatan penuh dalam jarak yang diizinkan saat listrik padam; auto-start/stop menghemat energi siaga."
+      },
+      "oemEdge": {
+        "en": "E-CON dual controller with auxiliary main-shaft brake; X-Ray reveals drive chain and brake.",
+        "id": "Kontroler ganda E-CON dengan rem poros utama auxiliary; X-Ray menampilkan rantai penggerak dan rem."
+      }
+    }
+  ]
 }

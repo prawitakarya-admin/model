@@ -1,6 +1,6 @@
 {
- "startedAt": "2026-12-21T08:34:17.132Z",
- "url": "http://127.0.0.1:5174/",
+ "startedAt": "2026-12-21T11:32:46.072Z",
+ "url": "http://127.0.0.1:5180/",
  "spawned": false,
  "screenshots": [
   {
@@ -8,11 +8,11 @@
    "viewport": "1366x768",
    "w": 1366,
    "h": 768,
-   "meanLuma": 186.84,
-   "stdLuma": 72.65,
-   "stdRGB": 71.94,
+   "meanLuma": 181.88,
+   "stdLuma": 73.17,
+   "stdRGB": 72.51,
    "lumaBins": 28,
-   "hash": "8c7a9d",
+   "hash": "a0bd88fd",
    "fullLuma": null,
    "state": {
     "theme": "Gallery Light",
@@ -30,13 +30,19 @@
    },
    "metrics": {
     "drawCalls": 24,
-    "triangles": 1248,
+    "triangles": 1256,
     "textures": 19,
-    "geometries": 30,
+    "geometries": 31,
     "dpr": 1,
     "carWidthM": 1.6,
     "carDepthM": 1.4,
-    "carHeightM": 2.3
+    "carHeightM": 2.3,
+    "mechSource": "sculta-glb",
+    "productMode": "elevator",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 8
    },
    "layout": {
     "scroll": {
@@ -64,11 +70,11 @@
    "viewport": "1366x768",
    "w": 1366,
    "h": 768,
-   "meanLuma": 31.39,
-   "stdLuma": 33.53,
-   "stdRGB": 33.23,
-   "lumaBins": 27,
-   "hash": "cd9cf104",
+   "meanLuma": 33.58,
+   "stdLuma": 34.71,
+   "stdRGB": 34.53,
+   "lumaBins": 28,
+   "hash": "dd0cb3a6",
    "fullLuma": null,
    "state": {
     "theme": "Boardroom Dark",
@@ -86,13 +92,19 @@
    },
    "metrics": {
     "drawCalls": 24,
-    "triangles": 3872,
-    "textures": 23,
-    "geometries": 31,
+    "triangles": 3880,
+    "textures": 18,
+    "geometries": 32,
     "dpr": 1,
     "carWidthM": 1.6,
     "carDepthM": 1.4,
-    "carHeightM": 2.3
+    "carHeightM": 2.3,
+    "mechSource": "sculta-glb",
+    "productMode": "elevator",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 8
    },
    "layout": {
     "scroll": {
@@ -120,11 +132,11 @@
    "viewport": "1366x768",
    "w": 1366,
    "h": 768,
-   "meanLuma": 120.96,
-   "stdLuma": 51.36,
-   "stdRGB": 55.34,
-   "lumaBins": 28,
-   "hash": "833a1784",
+   "meanLuma": 111.01,
+   "stdLuma": 52.11,
+   "stdRGB": 55.47,
+   "lumaBins": 29,
+   "hash": "cfca985a",
    "fullLuma": null,
    "state": {
     "theme": "Gallery Light",
@@ -142,13 +154,19 @@
    },
    "metrics": {
     "drawCalls": 23,
-    "triangles": 956,
+    "triangles": 964,
     "textures": 15,
-    "geometries": 30,
+    "geometries": 31,
     "dpr": 1,
     "carWidthM": 1.6,
     "carDepthM": 1.4,
-    "carHeightM": 2.3
+    "carHeightM": 2.3,
+    "mechSource": "sculta-glb",
+    "productMode": "elevator",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 8
    },
    "layout": {
     "scroll": {
@@ -176,11 +194,11 @@
    "viewport": "1366x768",
    "w": 1366,
    "h": 768,
-   "meanLuma": 132.94,
-   "stdLuma": 64.28,
-   "stdRGB": 65.58,
+   "meanLuma": 127.73,
+   "stdLuma": 59.04,
+   "stdRGB": 60.53,
    "lumaBins": 30,
-   "hash": "c129c210",
+   "hash": "604121fa",
    "fullLuma": null,
    "state": {
     "theme": "Gallery Light",
@@ -198,13 +216,19 @@
    },
    "metrics": {
     "drawCalls": 22,
-    "triangles": 3572,
+    "triangles": 3580,
     "textures": 18,
-    "geometries": 31,
+    "geometries": 32,
     "dpr": 1,
     "carWidthM": 1.6,
     "carDepthM": 1.4,
-    "carHeightM": 2.3
+    "carHeightM": 2.3,
+    "mechSource": "sculta-glb",
+    "productMode": "elevator",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 8
    },
    "layout": {
     "scroll": {
@@ -232,11 +256,11 @@
    "viewport": "1366x768",
    "w": 1366,
    "h": 768,
-   "meanLuma": 120.1,
-   "stdLuma": 88.62,
-   "stdRGB": 87.46,
+   "meanLuma": 136.06,
+   "stdLuma": 76.49,
+   "stdRGB": 76,
    "lumaBins": 32,
-   "hash": "d571b015",
+   "hash": "7304da09",
    "fullLuma": null,
    "state": {
     "theme": "Galeri Terang",
@@ -253,14 +277,20 @@
     "cd400": null
    },
    "metrics": {
-    "drawCalls": 21,
-    "triangles": 2468,
+    "drawCalls": 23,
+    "triangles": 924,
     "textures": 18,
-    "geometries": 30,
+    "geometries": 31,
     "dpr": 1,
     "carWidthM": 1.6,
     "carDepthM": 1.4,
-    "carHeightM": 2.3
+    "carHeightM": 2.3,
+    "mechSource": "sculta-glb",
+    "productMode": "elevator",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 8
    },
    "layout": {
     "scroll": {
@@ -288,11 +318,11 @@
    "viewport": "1024x768",
    "w": 1024,
    "h": 768,
-   "meanLuma": 170.86,
-   "stdLuma": 77.48,
-   "stdRGB": 76.72,
+   "meanLuma": 166.13,
+   "stdLuma": 77.65,
+   "stdRGB": 76.94,
    "lumaBins": 28,
-   "hash": "6543502",
+   "hash": "595158ef",
    "fullLuma": null,
    "state": {
     "theme": "Gallery Light",
@@ -310,13 +340,19 @@
    },
    "metrics": {
     "drawCalls": 24,
-    "triangles": 1248,
+    "triangles": 1256,
     "textures": 19,
-    "geometries": 30,
+    "geometries": 31,
     "dpr": 1,
     "carWidthM": 1.6,
     "carDepthM": 1.4,
-    "carHeightM": 2.3
+    "carHeightM": 2.3,
+    "mechSource": "sculta-glb",
+    "productMode": "elevator",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 8
    },
    "layout": {
     "scroll": {
@@ -340,55 +376,1341 @@
    }
   }
  ],
+ "screenshotsP2": [
+  {
+   "file": "01-hero-light-elevator.png",
+   "viewport": "1366x768",
+   "w": 1366,
+   "h": 768,
+   "meanLuma": 181.88,
+   "stdLuma": 73.17,
+   "stdRGB": 72.51,
+   "lumaBins": 28,
+   "hash": "e57098fe",
+   "state": {
+    "theme": "Gallery Light",
+    "door": "Doors Open",
+    "doorPressed": "true",
+    "localeIsID": false,
+    "activePreset": [
+     "preset-JC-002"
+    ],
+    "activeCam": [
+     "cam-hero-34"
+    ],
+    "spec": "M300 · 1000 kg · 1600×1400 mm · JC-002",
+    "cd400": null
+   },
+   "p2": {
+    "productMode": "elevator",
+    "xrayPressed": "false",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 8,
+    "drawerOpen": false,
+    "drawerTitle": null,
+    "drawerCounter": null,
+    "drawer": "none",
+    "escTab": false,
+    "activeCam": [
+     "cam-hero-34"
+    ],
+    "activePreset": [
+     "preset-JC-002"
+    ],
+    "badge": "M300 · 1000 kg · 1600×1400 mm · JC-002",
+    "runText": null
+   },
+   "metrics": {
+    "drawCalls": 24,
+    "triangles": 1256,
+    "textures": 19,
+    "geometries": 31,
+    "dpr": 1,
+    "carWidthM": 1.6,
+    "carDepthM": 1.4,
+    "carHeightM": 2.3,
+    "mechSource": "sculta-glb",
+    "productMode": "elevator",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 8
+   },
+   "layout": {
+    "scroll": {
+     "sw": 1366,
+     "sh": 768,
+     "iw": 1366,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    },
+    "rects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1342,
+      "h": 56,
+      "right": 1354,
+      "bottom": 68
+     },
+     "dock": {
+      "x": 1034,
+      "y": 76,
+      "w": 320,
+      "h": 680,
+      "right": 1354,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 670,
+      "w": 741.5,
+      "h": 86,
+      "right": 753.5,
+      "bottom": 756
+     }
+    }
+   },
+   "camBar": {
+    "bar": {
+     "x": 12,
+     "y": 710,
+     "w": 741.5,
+     "h": 46,
+     "left": 12,
+     "right": 753.5,
+     "bottom": 756
+    },
+    "sw": 739,
+    "cw": 739,
+    "contentLeft": 12,
+    "contentRight": 748.5,
+    "dockLeft": 1034,
+    "vw": 1366,
+    "vh": 768
+   },
+   "verify": {
+    "ok": true
+   }
+  },
+  {
+   "file": "02-hero-dark-luxury.png",
+   "viewport": "1366x768",
+   "w": 1366,
+   "h": 768,
+   "meanLuma": 33.58,
+   "stdLuma": 34.71,
+   "stdRGB": 34.53,
+   "lumaBins": 28,
+   "hash": "4f441194",
+   "state": {
+    "theme": "Boardroom Dark",
+    "door": "Doors Open",
+    "doorPressed": "true",
+    "localeIsID": false,
+    "activePreset": [
+     "preset-JR-104"
+    ],
+    "activeCam": [
+     "cam-hero-34"
+    ],
+    "spec": "M300 · 1000 kg · 1600×1400 mm · JR-104",
+    "cd400": null
+   },
+   "p2": {
+    "productMode": "elevator",
+    "xrayPressed": "false",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 8,
+    "drawerOpen": false,
+    "drawerTitle": null,
+    "drawerCounter": null,
+    "drawer": "none",
+    "escTab": false,
+    "activeCam": [
+     "cam-hero-34"
+    ],
+    "activePreset": [
+     "preset-JR-104"
+    ],
+    "badge": "M300 · 1000 kg · 1600×1400 mm · JR-104",
+    "runText": null
+   },
+   "metrics": {
+    "drawCalls": 24,
+    "triangles": 3880,
+    "textures": 18,
+    "geometries": 32,
+    "dpr": 1,
+    "carWidthM": 1.6,
+    "carDepthM": 1.4,
+    "carHeightM": 2.3,
+    "mechSource": "sculta-glb",
+    "productMode": "elevator",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 8
+   },
+   "layout": {
+    "scroll": {
+     "sw": 1366,
+     "sh": 768,
+     "iw": 1366,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    },
+    "rects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1342,
+      "h": 56,
+      "right": 1354,
+      "bottom": 68
+     },
+     "dock": {
+      "x": 1034,
+      "y": 76,
+      "w": 320,
+      "h": 680,
+      "right": 1354,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 670,
+      "w": 741.5,
+      "h": 86,
+      "right": 753.5,
+      "bottom": 756
+     }
+    }
+   },
+   "camBar": {
+    "bar": {
+     "x": 12,
+     "y": 710,
+     "w": 741.5,
+     "h": 46,
+     "left": 12,
+     "right": 753.5,
+     "bottom": 756
+    },
+    "sw": 739,
+    "cw": 739,
+    "contentLeft": 12,
+    "contentRight": 748.5,
+    "dockLeft": 1034,
+    "vw": 1366,
+    "vh": 768
+   },
+   "verify": {
+    "ok": true
+   }
+  },
+  {
+   "file": "03-interior-jh001.png",
+   "viewport": "1366x768",
+   "w": 1366,
+   "h": 768,
+   "meanLuma": 110.86,
+   "stdLuma": 51.96,
+   "stdRGB": 55.33,
+   "lumaBins": 29,
+   "hash": "9df583dc",
+   "state": {
+    "theme": "Gallery Light",
+    "door": "Doors Open",
+    "doorPressed": "true",
+    "localeIsID": false,
+    "activePreset": [
+     "preset-JH-001"
+    ],
+    "activeCam": [
+     "cam-interior-wide"
+    ],
+    "spec": "M300 · 1000 kg · 1600×1400 mm · JH-001",
+    "cd400": null
+   },
+   "p2": {
+    "productMode": "elevator",
+    "xrayPressed": "false",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 8,
+    "drawerOpen": false,
+    "drawerTitle": null,
+    "drawerCounter": null,
+    "drawer": "none",
+    "escTab": false,
+    "activeCam": [
+     "cam-interior-wide"
+    ],
+    "activePreset": [
+     "preset-JH-001"
+    ],
+    "badge": "M300 · 1000 kg · 1600×1400 mm · JH-001",
+    "runText": null
+   },
+   "metrics": {
+    "drawCalls": 23,
+    "triangles": 964,
+    "textures": 15,
+    "geometries": 30,
+    "dpr": 1,
+    "carWidthM": 1.6,
+    "carDepthM": 1.4,
+    "carHeightM": 2.3,
+    "mechSource": "sculta-glb",
+    "productMode": "elevator",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 8
+   },
+   "layout": {
+    "scroll": {
+     "sw": 1366,
+     "sh": 768,
+     "iw": 1366,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    },
+    "rects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1342,
+      "h": 56,
+      "right": 1354,
+      "bottom": 68
+     },
+     "dock": {
+      "x": 1034,
+      "y": 76,
+      "w": 320,
+      "h": 680,
+      "right": 1354,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 670,
+      "w": 741.5,
+      "h": 86,
+      "right": 753.5,
+      "bottom": 756
+     }
+    }
+   },
+   "camBar": {
+    "bar": {
+     "x": 12,
+     "y": 710,
+     "w": 741.5,
+     "h": 46,
+     "left": 12,
+     "right": 753.5,
+     "bottom": 756
+    },
+    "sw": 739,
+    "cw": 739,
+    "contentLeft": 12,
+    "contentRight": 748.5,
+    "dockLeft": 1034,
+    "vw": 1366,
+    "vh": 768
+   },
+   "verify": {
+    "ok": true
+   }
+  },
+  {
+   "file": "04-cop-closeup.png",
+   "viewport": "1366x768",
+   "w": 1366,
+   "h": 768,
+   "meanLuma": 127.48,
+   "stdLuma": 58.97,
+   "stdRGB": 60.45,
+   "lumaBins": 30,
+   "hash": "6038aeb5",
+   "state": {
+    "theme": "Gallery Light",
+    "door": "Doors Open",
+    "doorPressed": "true",
+    "localeIsID": false,
+    "activePreset": [
+     "preset-JR-104"
+    ],
+    "activeCam": [
+     "cam-cop-closeup"
+    ],
+    "spec": "M300 · 1000 kg · 1600×1400 mm · JR-104",
+    "cd400": null
+   },
+   "p2": {
+    "productMode": "elevator",
+    "xrayPressed": "false",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 8,
+    "drawerOpen": false,
+    "drawerTitle": null,
+    "drawerCounter": null,
+    "drawer": "none",
+    "escTab": false,
+    "activeCam": [
+     "cam-cop-closeup"
+    ],
+    "activePreset": [
+     "preset-JR-104"
+    ],
+    "badge": "M300 · 1000 kg · 1600×1400 mm · JR-104",
+    "runText": null
+   },
+   "metrics": {
+    "drawCalls": 22,
+    "triangles": 3580,
+    "textures": 18,
+    "geometries": 29,
+    "dpr": 1,
+    "carWidthM": 1.6,
+    "carDepthM": 1.4,
+    "carHeightM": 2.3,
+    "mechSource": "sculta-glb",
+    "productMode": "elevator",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 8
+   },
+   "layout": {
+    "scroll": {
+     "sw": 1366,
+     "sh": 768,
+     "iw": 1366,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    },
+    "rects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1342,
+      "h": 56,
+      "right": 1354,
+      "bottom": 68
+     },
+     "dock": {
+      "x": 1034,
+      "y": 76,
+      "w": 320,
+      "h": 680,
+      "right": 1354,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 670,
+      "w": 741.5,
+      "h": 86,
+      "right": 753.5,
+      "bottom": 756
+     }
+    }
+   },
+   "camBar": {
+    "bar": {
+     "x": 12,
+     "y": 710,
+     "w": 741.5,
+     "h": 46,
+     "left": 12,
+     "right": 753.5,
+     "bottom": 756
+    },
+    "sw": 739,
+    "cw": 739,
+    "contentLeft": 12,
+    "contentRight": 748.5,
+    "dockLeft": 1034,
+    "vw": 1366,
+    "vh": 768
+   },
+   "verify": {
+    "ok": true
+   }
+  },
+  {
+   "file": "05-ceiling-sc503.png",
+   "viewport": "1366x768",
+   "w": 1366,
+   "h": 768,
+   "meanLuma": 135.79,
+   "stdLuma": 76.3,
+   "stdRGB": 75.81,
+   "lumaBins": 32,
+   "hash": "ee303872",
+   "state": {
+    "theme": "Gallery Light",
+    "door": "Doors Open",
+    "doorPressed": "true",
+    "localeIsID": false,
+    "activePreset": [
+     "preset-JC-103"
+    ],
+    "activeCam": [
+     "cam-ceiling-detail"
+    ],
+    "spec": "M300 · 1000 kg · 1600×1400 mm · JC-103",
+    "cd400": null
+   },
+   "p2": {
+    "productMode": "elevator",
+    "xrayPressed": "false",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 8,
+    "drawerOpen": false,
+    "drawerTitle": null,
+    "drawerCounter": null,
+    "drawer": "none",
+    "escTab": false,
+    "activeCam": [
+     "cam-ceiling-detail"
+    ],
+    "activePreset": [
+     "preset-JC-103"
+    ],
+    "badge": "M300 · 1000 kg · 1600×1400 mm · JC-103",
+    "runText": null
+   },
+   "metrics": {
+    "drawCalls": 23,
+    "triangles": 924,
+    "textures": 18,
+    "geometries": 30,
+    "dpr": 1,
+    "carWidthM": 1.6,
+    "carDepthM": 1.4,
+    "carHeightM": 2.3,
+    "mechSource": "sculta-glb",
+    "productMode": "elevator",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 8
+   },
+   "layout": {
+    "scroll": {
+     "sw": 1366,
+     "sh": 768,
+     "iw": 1366,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    },
+    "rects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1342,
+      "h": 56,
+      "right": 1354,
+      "bottom": 68
+     },
+     "dock": {
+      "x": 1034,
+      "y": 76,
+      "w": 320,
+      "h": 680,
+      "right": 1354,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 670,
+      "w": 741.5,
+      "h": 86,
+      "right": 753.5,
+      "bottom": 756
+     }
+    }
+   },
+   "camBar": {
+    "bar": {
+     "x": 12,
+     "y": 710,
+     "w": 741.5,
+     "h": 46,
+     "left": 12,
+     "right": 753.5,
+     "bottom": 756
+    },
+    "sw": 739,
+    "cw": 739,
+    "contentLeft": 12,
+    "contentRight": 748.5,
+    "dockLeft": 1034,
+    "vw": 1366,
+    "vh": 768
+   },
+   "verify": {
+    "ok": true
+   }
+  },
+  {
+   "file": "06-elevator-xray-hotspot-drawer.png",
+   "viewport": "1366x768",
+   "w": 1366,
+   "h": 768,
+   "meanLuma": 201.04,
+   "stdLuma": 51.05,
+   "stdRGB": 50.64,
+   "lumaBins": 28,
+   "hash": "ca37f25a",
+   "state": {
+    "theme": "Gallery Light",
+    "door": "Doors Open",
+    "doorPressed": "true",
+    "localeIsID": false,
+    "activePreset": [],
+    "activeCam": [
+     "cam-xray-full"
+    ],
+    "spec": "M300 · 1000 kg · 1600×1400 mm · JC-002",
+    "cd400": null
+   },
+   "p2": {
+    "productMode": "elevator",
+    "xrayPressed": "true",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 8,
+    "drawerOpen": true,
+    "drawerTitle": "PM Synchronous Gearless Traction Machine",
+    "drawerCounter": "2/8",
+    "drawer": "inDock",
+    "escTab": false,
+    "activeCam": [
+     "cam-xray-full"
+    ],
+    "activePreset": [],
+    "badge": "M300 · 1000 kg · 1600×1400 mm · JC-002",
+    "runText": null
+   },
+   "metrics": {
+    "drawCalls": 42,
+    "triangles": 17554,
+    "textures": 19,
+    "geometries": 39,
+    "dpr": 1,
+    "carWidthM": 1.6,
+    "carDepthM": 1.4,
+    "carHeightM": 2.3,
+    "mechSource": "sculta-glb",
+    "productMode": "elevator",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 8
+   },
+   "layout": {
+    "scroll": {
+     "sw": 1366,
+     "sh": 768,
+     "iw": 1366,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    },
+    "rects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1342,
+      "h": 56,
+      "right": 1354,
+      "bottom": 68
+     },
+     "dock": {
+      "x": 1034,
+      "y": 76,
+      "w": 320,
+      "h": 680,
+      "right": 1354,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 668,
+      "w": 575.4,
+      "h": 88,
+      "right": 587.4,
+      "bottom": 756
+     }
+    }
+   },
+   "camBar": {
+    "bar": {
+     "x": 12,
+     "y": 708,
+     "w": 575.4,
+     "h": 48,
+     "left": 12,
+     "right": 587.4,
+     "bottom": 756
+    },
+    "sw": 573,
+    "cw": 573,
+    "contentLeft": 12,
+    "contentRight": 582.4,
+    "dockLeft": 1034,
+    "vw": 1366,
+    "vh": 768
+   },
+   "verify": {
+    "ok": true
+   }
+  },
+  {
+   "file": "07-ard-mid-sim.png",
+   "viewport": "1366x768",
+   "w": 1366,
+   "h": 768,
+   "meanLuma": 201.54,
+   "stdLuma": 50.68,
+   "stdRGB": 50.3,
+   "lumaBins": 28,
+   "hash": "df01cfd9",
+   "state": {
+    "theme": "Gallery Light",
+    "door": "Doors Open",
+    "doorPressed": "true",
+    "localeIsID": false,
+    "activePreset": [
+     "preset-JC-002"
+    ],
+    "activeCam": [
+     "cam-xray-full"
+    ],
+    "spec": "M300 · 1000 kg · 1600×1400 mm · JC-002",
+    "cd400": null
+   },
+   "p2": {
+    "productMode": "elevator",
+    "xrayPressed": "true",
+    "simMode": "ard",
+    "simPhase": 1,
+    "escalatorRunning": false,
+    "hotspotCount": 8,
+    "drawerOpen": false,
+    "drawerTitle": null,
+    "drawerCounter": null,
+    "drawer": "none",
+    "escTab": false,
+    "activeCam": [
+     "cam-xray-full"
+    ],
+    "activePreset": [
+     "preset-JC-002"
+    ],
+    "badge": "M300 · 1000 kg · 1600×1400 mm · JC-002",
+    "runText": null
+   },
+   "captureT": 8.98,
+   "capturePhaseAtTrigger": 0.72,
+   "metrics": {
+    "drawCalls": 45,
+    "triangles": 17410,
+    "textures": 19,
+    "geometries": 43,
+    "dpr": 1,
+    "carWidthM": 1.6,
+    "carDepthM": 1.4,
+    "carHeightM": 2.3,
+    "mechSource": "sculta-glb",
+    "productMode": "elevator",
+    "simMode": "ard",
+    "simPhase": 1,
+    "escalatorRunning": false,
+    "hotspotCount": 8
+   },
+   "layout": {
+    "scroll": {
+     "sw": 1366,
+     "sh": 768,
+     "iw": 1366,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    },
+    "rects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1342,
+      "h": 56,
+      "right": 1354,
+      "bottom": 68
+     },
+     "dock": {
+      "x": 1034,
+      "y": 76,
+      "w": 320,
+      "h": 680,
+      "right": 1354,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 668,
+      "w": 597.6,
+      "h": 88,
+      "right": 609.6,
+      "bottom": 756
+     }
+    }
+   },
+   "camBar": {
+    "bar": {
+     "x": 12,
+     "y": 708,
+     "w": 597.6,
+     "h": 48,
+     "left": 12,
+     "right": 609.6,
+     "bottom": 756
+    },
+    "sw": 596,
+    "cw": 596,
+    "contentLeft": 12,
+    "contentRight": 604.6,
+    "dockLeft": 1034,
+    "vw": 1366,
+    "vh": 768
+   },
+   "verify": {
+    "ok": true,
+    "triggerPhase": 0.72,
+    "triggerT": 8.98
+   }
+  },
+  {
+   "file": "08-seismic-mid-sim.png",
+   "viewport": "1366x768",
+   "w": 1366,
+   "h": 768,
+   "meanLuma": 200.72,
+   "stdLuma": 51.45,
+   "stdRGB": 51.06,
+   "lumaBins": 28,
+   "hash": "5ce795de",
+   "state": {
+    "theme": "Gallery Light",
+    "door": "Doors Open",
+    "doorPressed": "true",
+    "localeIsID": false,
+    "activePreset": [
+     "preset-JC-002"
+    ],
+    "activeCam": [
+     "cam-xray-full"
+    ],
+    "spec": "M300 · 1000 kg · 1600×1400 mm · JC-002",
+    "cd400": null
+   },
+   "p2": {
+    "productMode": "elevator",
+    "xrayPressed": "true",
+    "simMode": "seismic",
+    "simPhase": 1,
+    "escalatorRunning": false,
+    "hotspotCount": 8,
+    "drawerOpen": false,
+    "drawerTitle": null,
+    "drawerCounter": null,
+    "drawer": "none",
+    "escTab": false,
+    "activeCam": [
+     "cam-xray-full"
+    ],
+    "activePreset": [
+     "preset-JC-002"
+    ],
+    "badge": "M300 · 1000 kg · 1600×1400 mm · JC-002",
+    "runText": null
+   },
+   "captureT": 6.48,
+   "capturePhaseAtTrigger": 0.73,
+   "metrics": {
+    "drawCalls": 46,
+    "triangles": 17942,
+    "textures": 19,
+    "geometries": 44,
+    "dpr": 1,
+    "carWidthM": 1.6,
+    "carDepthM": 1.4,
+    "carHeightM": 2.3,
+    "mechSource": "sculta-glb",
+    "productMode": "elevator",
+    "simMode": "seismic",
+    "simPhase": 1,
+    "escalatorRunning": false,
+    "hotspotCount": 8
+   },
+   "layout": {
+    "scroll": {
+     "sw": 1366,
+     "sh": 768,
+     "iw": 1366,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    },
+    "rects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1342,
+      "h": 56,
+      "right": 1354,
+      "bottom": 68
+     },
+     "dock": {
+      "x": 1034,
+      "y": 76,
+      "w": 320,
+      "h": 680,
+      "right": 1354,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 668,
+      "w": 597.6,
+      "h": 88,
+      "right": 609.6,
+      "bottom": 756
+     }
+    }
+   },
+   "camBar": {
+    "bar": {
+     "x": 12,
+     "y": 708,
+     "w": 597.6,
+     "h": 48,
+     "left": 12,
+     "right": 609.6,
+     "bottom": 756
+    },
+    "sw": 596,
+    "cw": 596,
+    "contentLeft": 12,
+    "contentRight": 604.6,
+    "dockLeft": 1034,
+    "vw": 1366,
+    "vh": 768
+   },
+   "verify": {
+    "ok": true,
+    "triggerPhase": 0.73,
+    "triggerT": 6.48
+   }
+  },
+  {
+   "file": "09-escalator-hero.png",
+   "viewport": "1366x768",
+   "w": 1366,
+   "h": 768,
+   "meanLuma": 216.38,
+   "stdLuma": 40.75,
+   "stdRGB": 40.88,
+   "lumaBins": 31,
+   "hash": "7e94b0f1",
+   "state": {
+    "theme": "Gallery Light",
+    "door": null,
+    "localeIsID": false,
+    "activePreset": [],
+    "activeCam": [
+     "cam-esc-hero"
+    ],
+    "spec": "FES-302 · H 4,500 mm · L 12,438 mm",
+    "cd400": null
+   },
+   "p2": {
+    "productMode": "escalator",
+    "xrayPressed": "false",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 6,
+    "drawerOpen": false,
+    "drawerTitle": null,
+    "drawerCounter": null,
+    "drawer": "none",
+    "escTab": true,
+    "activeCam": [
+     "cam-esc-hero"
+    ],
+    "activePreset": [],
+    "badge": "FES-302 · H 4,500 mm · L 12,438 mm",
+    "runText": "Run"
+   },
+   "metrics": {
+    "drawCalls": 18,
+    "triangles": 19036,
+    "textures": 9,
+    "geometries": 25,
+    "dpr": 1,
+    "carWidthM": 1.6,
+    "carDepthM": 1.4,
+    "carHeightM": 2.3,
+    "mechSource": "sculta-glb",
+    "productMode": "escalator",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 6
+   },
+   "layout": {
+    "scroll": {
+     "sw": 1366,
+     "sh": 768,
+     "iw": 1366,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    },
+    "rects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1342,
+      "h": 56,
+      "right": 1354,
+      "bottom": 68
+     },
+     "dock": {
+      "x": 1034,
+      "y": 76,
+      "w": 320,
+      "h": 680,
+      "right": 1354,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 670,
+      "w": 509.1,
+      "h": 86,
+      "right": 521.1,
+      "bottom": 756
+     }
+    }
+   },
+   "camBar": {
+    "bar": {
+     "x": 12,
+     "y": 710,
+     "w": 509.1,
+     "h": 46,
+     "left": 12,
+     "right": 521.1,
+     "bottom": 756
+    },
+    "sw": 507,
+    "cw": 507,
+    "contentLeft": 12,
+    "contentRight": 516.1,
+    "dockLeft": 1034,
+    "vw": 1366,
+    "vh": 768
+   },
+   "verify": {
+    "ok": true
+   }
+  },
+  {
+   "file": "10-ipad-1024x768-escalator-xray.png",
+   "viewport": "1024x768",
+   "w": 1024,
+   "h": 768,
+   "meanLuma": 221.27,
+   "stdLuma": 33.23,
+   "stdRGB": 33.46,
+   "lumaBins": 28,
+   "hash": "64a75067",
+   "state": {
+    "theme": "Gallery Light",
+    "door": null,
+    "localeIsID": false,
+    "activePreset": [],
+    "activeCam": [
+     "cam-esc-hero"
+    ],
+    "spec": "FES-302 · H 4,500 mm · L 12,438 mm",
+    "cd400": null
+   },
+   "p2": {
+    "productMode": "escalator",
+    "xrayPressed": "true",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 6,
+    "drawerOpen": false,
+    "drawerTitle": null,
+    "drawerCounter": null,
+    "drawer": "none",
+    "escTab": true,
+    "activeCam": [
+     "cam-esc-hero"
+    ],
+    "activePreset": [],
+    "badge": "FES-302 · H 4,500 mm · L 12,438 mm",
+    "runText": "Run"
+   },
+   "metrics": {
+    "drawCalls": 22,
+    "triangles": 22120,
+    "textures": 9,
+    "geometries": 27,
+    "dpr": 1,
+    "carWidthM": 1.6,
+    "carDepthM": 1.4,
+    "carHeightM": 2.3,
+    "mechSource": "sculta-glb",
+    "productMode": "escalator",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 6
+   },
+   "layout": {
+    "scroll": {
+     "sw": 1024,
+     "sh": 768,
+     "iw": 1024,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    },
+    "rects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1000,
+      "h": 56,
+      "right": 1012,
+      "bottom": 68
+     },
+     "dock": {
+      "x": 708,
+      "y": 76,
+      "w": 304,
+      "h": 680,
+      "right": 1012,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 670,
+      "w": 264,
+      "h": 86,
+      "right": 276,
+      "bottom": 756
+     }
+    }
+   },
+   "camBar": {
+    "bar": {
+     "x": 12,
+     "y": 710,
+     "w": 264,
+     "h": 46,
+     "left": 12,
+     "right": 276,
+     "bottom": 756
+    },
+    "sw": 262,
+    "cw": 262,
+    "contentLeft": 12,
+    "contentRight": 271,
+    "dockLeft": 708,
+    "vw": 1024,
+    "vh": 768
+   },
+   "verify": {
+    "ok": true
+   }
+  }
+ ],
  "cameras": {
   "hero-34": {
    "w": 1366,
    "h": 768,
-   "meanLuma": 178.51,
-   "stdLuma": 73.96,
-   "stdRGB": 73.21,
+   "meanLuma": 173.13,
+   "stdLuma": 74.49,
+   "stdRGB": 73.79,
    "lumaBins": 28,
-   "hash": "6c8e696f",
+   "hash": "745e28eb",
    "pressed": "true"
   },
   "interior-wide": {
    "w": 1366,
    "h": 768,
-   "meanLuma": 140.02,
-   "stdLuma": 62.8,
-   "stdRGB": 62.06,
+   "meanLuma": 132.58,
+   "stdLuma": 59.14,
+   "stdRGB": 58.49,
    "lumaBins": 28,
-   "hash": "165034cd",
+   "hash": "44c57e44",
    "pressed": "true"
   },
   "cop-closeup": {
    "w": 1366,
    "h": 768,
-   "meanLuma": 140.92,
-   "stdLuma": 64.54,
-   "stdRGB": 64.11,
-   "lumaBins": 32,
-   "hash": "21365e5f",
+   "meanLuma": 135.83,
+   "stdLuma": 60.39,
+   "stdRGB": 60.06,
+   "lumaBins": 31,
+   "hash": "1337964b",
    "pressed": "true"
   },
   "ceiling-detail": {
    "w": 1366,
    "h": 768,
-   "meanLuma": 131.87,
-   "stdLuma": 77.96,
-   "stdRGB": 76.91,
+   "meanLuma": 144.05,
+   "stdLuma": 73.24,
+   "stdRGB": 72.73,
    "lumaBins": 32,
-   "hash": "c9e1400f",
+   "hash": "9a89bda1",
    "pressed": "true"
   },
   "door-lobby": {
    "w": 1366,
    "h": 768,
-   "meanLuma": 198.76,
-   "stdLuma": 48.19,
-   "stdRGB": 47.76,
-   "lumaBins": 28,
-   "hash": "6fc5976e",
+   "meanLuma": 191.06,
+   "stdLuma": 50.24,
+   "stdRGB": 49.83,
+   "lumaBins": 29,
+   "hash": "f72f02b8",
    "pressed": "true"
   }
  },
@@ -397,41 +1719,53 @@
    "jc": {
     "w": 1366,
     "h": 768,
-    "meanLuma": 174.59,
-    "stdLuma": 77.97,
-    "stdRGB": 77.28,
+    "meanLuma": 170.33,
+    "stdLuma": 78.45,
+    "stdRGB": 77.79,
     "lumaBins": 27,
-    "hash": "88c76456"
+    "hash": "ccf68986"
    },
    "jr": {
     "w": 1366,
     "h": 768,
-    "meanLuma": 171.64,
-    "stdLuma": 80.99,
-    "stdRGB": 81.75,
+    "meanLuma": 168.08,
+    "stdLuma": 80.68,
+    "stdRGB": 81.52,
     "lumaBins": 27,
-    "hash": "556b5ade"
+    "hash": "40015fd5"
    },
-   "meanAbsDiff": 6.48,
+   "meanAbsDiff": 5.72,
    "metricsJC": {
     "drawCalls": 24,
-    "triangles": 1248,
+    "triangles": 1256,
     "textures": 19,
-    "geometries": 30,
-    "dpr": 1,
-    "carWidthM": 1.6,
-    "carDepthM": 1.4,
-    "carHeightM": 2.3
-   },
-   "metricsJR": {
-    "drawCalls": 24,
-    "triangles": 3872,
-    "textures": 18,
     "geometries": 31,
     "dpr": 1,
     "carWidthM": 1.6,
     "carDepthM": 1.4,
-    "carHeightM": 2.3
+    "carHeightM": 2.3,
+    "mechSource": "sculta-glb",
+    "productMode": "elevator",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 8
+   },
+   "metricsJR": {
+    "drawCalls": 24,
+    "triangles": 3880,
+    "textures": 18,
+    "geometries": 32,
+    "dpr": 1,
+    "carWidthM": 1.6,
+    "carDepthM": 1.4,
+    "carHeightM": 2.3,
+    "mechSource": "sculta-glb",
+    "productMode": "elevator",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 8
    }
   },
   "textureCycle": {
@@ -440,105 +1774,105 @@
      "preset": "JC-002",
      "textures": 19,
      "drawCalls": 24,
-     "triangles": 1248
+     "triangles": 1256
     },
     {
      "round": 1,
      "preset": "JC-103",
      "textures": 18,
      "drawCalls": 24,
-     "triangles": 2528
+     "triangles": 936
     },
     {
      "round": 1,
      "preset": "JR-001",
      "textures": 14,
      "drawCalls": 23,
-     "triangles": 1200
+     "triangles": 1208
     },
     {
      "round": 1,
      "preset": "JC-003B",
      "textures": 16,
      "drawCalls": 23,
-     "triangles": 1772
+     "triangles": 1780
     },
     {
      "round": 1,
      "preset": "JC-102",
      "textures": 19,
      "drawCalls": 23,
-     "triangles": 2876
+     "triangles": 2884
     },
     {
      "round": 1,
      "preset": "JH-001",
      "textures": 15,
      "drawCalls": 24,
-     "triangles": 968
+     "triangles": 976
     },
     {
      "round": 1,
      "preset": "JR-104",
      "textures": 18,
      "drawCalls": 24,
-     "triangles": 3872
+     "triangles": 3880
     },
     {
      "round": 1,
      "preset": "JC-002",
      "textures": 19,
      "drawCalls": 24,
-     "triangles": 1248
+     "triangles": 1256
     },
     {
      "round": 2,
      "preset": "JC-103",
      "textures": 18,
      "drawCalls": 24,
-     "triangles": 2528
+     "triangles": 936
     },
     {
      "round": 2,
      "preset": "JR-001",
      "textures": 14,
      "drawCalls": 23,
-     "triangles": 1200
+     "triangles": 1208
     },
     {
      "round": 2,
      "preset": "JC-003B",
      "textures": 16,
      "drawCalls": 23,
-     "triangles": 1772
+     "triangles": 1780
     },
     {
      "round": 2,
      "preset": "JC-102",
      "textures": 19,
      "drawCalls": 23,
-     "triangles": 2876
+     "triangles": 2884
     },
     {
      "round": 2,
      "preset": "JH-001",
      "textures": 15,
      "drawCalls": 24,
-     "triangles": 968
+     "triangles": 976
     },
     {
      "round": 2,
      "preset": "JR-104",
      "textures": 18,
      "drawCalls": 24,
-     "triangles": 3872
+     "triangles": 3880
     },
     {
      "round": 2,
      "preset": "JC-002",
      "textures": 19,
      "drawCalls": 24,
-     "triangles": 1248
+     "triangles": 1256
     }
    ],
    "peak1": 19,
@@ -552,71 +1886,107 @@
     "step": "theme-dark",
     "textures": 19,
     "drawCalls": 24,
-    "geometries": 30
+    "geometries": 31
    },
    {
     "step": "locale-id",
-    "textures": 24,
+    "textures": 19,
     "drawCalls": 24,
-    "geometries": 30
+    "geometries": 31
    },
    {
     "step": "theme-light",
-    "textures": 24,
+    "textures": 19,
     "drawCalls": 24,
-    "geometries": 30
+    "geometries": 31
    },
    {
     "step": "custom-wall-FM088",
-    "textures": 26,
+    "textures": 18,
     "drawCalls": 24,
-    "geometries": 30
+    "geometries": 31
    },
    {
     "step": "custom-wall-TI-GOLD",
-    "textures": 29,
+    "textures": 20,
     "drawCalls": 24,
-    "geometries": 30
+    "geometries": 31
    },
    {
     "step": "resize-1024",
-    "textures": 29,
+    "textures": 20,
     "drawCalls": 24,
-    "geometries": 30
+    "geometries": 31
    },
    {
     "step": "resize-1366",
-    "textures": 29,
+    "textures": 20,
     "drawCalls": 24,
-    "geometries": 30
+    "geometries": 31
    },
    {
     "step": "revert-preset",
-    "textures": 28,
+    "textures": 19,
     "drawCalls": 24,
-    "geometries": 30
+    "geometries": 31
+   },
+   {
+    "step": "xray-on",
+    "textures": 19,
+    "drawCalls": 40,
+    "geometries": 38
+   },
+   {
+    "step": "sim-ard",
+    "textures": 19,
+    "drawCalls": 45,
+    "geometries": 43
+   },
+   {
+    "step": "sim-idle",
+    "textures": 19,
+    "drawCalls": 40,
+    "geometries": 38
+   },
+   {
+    "step": "xray-off",
+    "textures": 19,
+    "drawCalls": 24,
+    "geometries": 38
    }
   ],
   "modelSwitch": {
    "m670": {
     "drawCalls": 24,
-    "triangles": 1248,
-    "textures": 28,
-    "geometries": 30,
+    "triangles": 1256,
+    "textures": 19,
+    "geometries": 38,
     "dpr": 1,
     "carWidthM": 1.6,
     "carDepthM": 1.4,
-    "carHeightM": 2.35
+    "carHeightM": 2.35,
+    "mechSource": "sculta-glb",
+    "productMode": "elevator",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 8
    },
    "m670bed": {
     "drawCalls": 24,
-    "triangles": 1248,
-    "textures": 27,
-    "geometries": 30,
+    "triangles": 1256,
+    "textures": 19,
+    "geometries": 38,
     "dpr": 1,
     "carWidthM": 1.4,
     "carDepthM": 2.4,
-    "carHeightM": 2.4
+    "carHeightM": 2.4,
+    "mechSource": "sculta-glb",
+    "productMode": "elevator",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 8
    },
    "capOpts": [
     {
@@ -641,29 +2011,41 @@
   "modelBack": {
    "metrics": {
     "drawCalls": 24,
-    "triangles": 1248,
-    "textures": 27,
-    "geometries": 30,
+    "triangles": 1256,
+    "textures": 19,
+    "geometries": 38,
     "dpr": 1,
     "carWidthM": 2,
     "carDepthM": 1.5,
-    "carHeightM": 2.4
+    "carHeightM": 2.4,
+    "mechSource": "sculta-glb",
+    "productMode": "elevator",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 8
    },
    "spec": "M300 · 1600 kg · 2000×1500 mm · JC-002"
   },
   "cd400": {
    "cdBefore": "false",
    "cdAfter": "true",
-   "meanAbsDiff": 0.25,
+   "meanAbsDiff": 0.23,
    "metrics": {
     "drawCalls": 26,
-    "triangles": 1262,
-    "textures": 28,
-    "geometries": 32,
+    "triangles": 1270,
+    "textures": 20,
+    "geometries": 40,
     "dpr": 1,
     "carWidthM": 2,
     "carDepthM": 1.5,
-    "carHeightM": 2.4
+    "carHeightM": 2.4,
+    "mechSource": "sculta-glb",
+    "productMode": "elevator",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 8
    },
    "errorsAdded": 0,
    "restored": "false"
@@ -672,7 +2054,7 @@
    "openLabel": "Doors Open",
    "closedLabel": "Doors Closed",
    "reopenedLabel": "Doors Open",
-   "meanAbsDiffClose": 7.83,
+   "meanAbsDiffClose": 6.93,
    "meanAbsDiffReopenVsOpen": 0,
    "closedPressed": "false",
    "reopenedPressed": "true"
@@ -704,17 +2086,17 @@
     "camBar": {
      "x": 12,
      "y": 670,
-     "w": 492.5,
+     "w": 741.5,
      "h": 86,
-     "right": 504.5,
+     "right": 753.5,
      "bottom": 756
     }
    },
    "camBarInPresentation": {
     "rect": {
-     "x": 18,
-     "y": 714,
-     "w": 92.890625,
+     "x": 17,
+     "y": 715,
+     "w": 86.921875,
      "h": 36
     },
     "visible": true
@@ -724,14 +2106,14 @@
      "x": 12,
      "y": 12,
      "w": 1342,
-     "h": 52,
+     "h": 56,
      "right": 1354,
-     "bottom": 64
+     "bottom": 68
     },
     "dock": {
-     "x": 1014,
+     "x": 1034,
      "y": 76,
-     "w": 340,
+     "w": 320,
      "h": 680,
      "right": 1354,
      "bottom": 756
@@ -739,9 +2121,9 @@
     "camBar": {
      "x": 12,
      "y": 670,
-     "w": 492.5,
+     "w": 741.5,
      "h": 86,
-     "right": 504.5,
+     "right": 753.5,
      "bottom": 756
     }
    }
@@ -750,25 +2132,25 @@
    "light": {
     "w": 1366,
     "h": 768,
-    "meanLuma": 164.32,
-    "stdLuma": 77.56,
-    "stdRGB": 76.85,
+    "meanLuma": 159.48,
+    "stdLuma": 77.97,
+    "stdRGB": 77.3,
     "lumaBins": 27,
-    "hash": "fd0eb4b6"
+    "hash": "cabf88f0"
    },
    "dark": {
     "w": 1366,
     "h": 768,
-    "meanLuma": 34.84,
-    "stdLuma": 38.98,
-    "stdRGB": 38.84,
+    "meanLuma": 32.82,
+    "stdLuma": 37.21,
+    "stdRGB": 37.07,
     "lumaBins": 27,
-    "hash": "ca9f923f"
+    "hash": "796adb7"
    },
    "darkLabel": "Boardroom Dark",
-   "meanAbsDiff": 130.77,
-   "lightLuma": 164.32,
-   "darkLuma": 34.84
+   "meanAbsDiff": 128.16,
+   "lightLuma": 159.48,
+   "darkLuma": 32.82
   },
   "newUI": {
    "fonts": {
@@ -822,7 +2204,7 @@
     }
    ],
    "wallCustom": {
-    "meanAbsDiff": 3.02,
+    "meanAbsDiff": 4.58,
     "revert": "Revert to JC-002",
     "mismatch": "Front HS-002 → FM088 · Doors HS-002 → FM088",
     "pressed": [
@@ -848,7 +2230,7 @@
      ],
      "mismatch": "Front HS-002 → TI-DARK · Doors HS-002 → TI-DARK"
     },
-    "revertDiff": 0,
+    "revertDiff": 2.54,
     "mismatch2": {
      "text": "Front HS-001 → TI-DARK · Doors HS-002 → TI-DARK",
      "revert": true
@@ -896,14 +2278,14 @@
       "x": 12,
       "y": 12,
       "w": 1342,
-      "h": 52,
+      "h": 56,
       "right": 1354,
-      "bottom": 64
+      "bottom": 68
      },
      "dock": {
-      "x": 1014,
+      "x": 1034,
       "y": 76,
-      "w": 340,
+      "w": 320,
       "h": 680,
       "right": 1354,
       "bottom": 756
@@ -911,9 +2293,9 @@
      "camBar": {
       "x": 12,
       "y": 670,
-      "w": 492.5,
+      "w": 741.5,
       "h": 86,
-      "right": 504.5,
+      "right": 753.5,
       "bottom": 756
      }
     }
@@ -998,13 +2380,19 @@
      "label": "1600 kg 2000×1500 mm",
      "m": {
       "drawCalls": 24,
-      "triangles": 1248,
-      "textures": 24,
-      "geometries": 30,
+      "triangles": 1256,
+      "textures": 19,
+      "geometries": 31,
       "dpr": 1,
       "carWidthM": 2,
       "carDepthM": 1.5,
-      "carHeightM": 2.4
+      "carHeightM": 2.4,
+      "mechSource": "sculta-glb",
+      "productMode": "elevator",
+      "simMode": "idle",
+      "simPhase": 0,
+      "escalatorRunning": false,
+      "hotspotCount": 8
      },
      "spec": "M300 · 1600 kg · 2000×1500 mm · JC-002"
     },
@@ -1020,7 +2408,7 @@
     "cdBefore": "false",
     "cdAfter": "true",
     "cdBack": "false",
-    "meanAbsDiff": 0.24
+    "meanAbsDiff": 0.22
    }
   },
   "embed": {
@@ -1035,9 +2423,9 @@
    },
    "topbar": null,
    "dock": {
-    "x": 1014,
+    "x": 1034,
     "y": 12,
-    "w": 340,
+    "w": 320,
     "h": 744,
     "right": 1354,
     "bottom": 756
@@ -1045,14 +2433,14 @@
    "camBar": {
     "x": 12,
     "y": 670,
-    "w": 492.5,
+    "w": 741.5,
     "h": 86,
-    "right": 504.5,
+    "right": 753.5,
     "bottom": 756
    },
-   "luma": 188.59,
-   "stdRGB": 72.45,
-   "presetDiff": 6.48,
+   "luma": 182.6,
+   "stdRGB": 74.69,
+   "presetDiff": 6.28,
    "capAfterM670": [
     "m670-1000",
     "m670-1350",
@@ -1062,14 +2450,20 @@
    "embBed": {
     "v": "m670-1600-bed",
     "m": {
-     "drawCalls": 24,
-     "triangles": 4032,
-     "textures": 18,
-     "geometries": 31,
+     "drawCalls": 25,
+     "triangles": 4052,
+     "textures": 19,
+     "geometries": 32,
      "dpr": 1,
      "carWidthM": 1.4,
      "carDepthM": 2.4,
-     "carHeightM": 2.4
+     "carHeightM": 2.4,
+     "mechSource": "sculta-glb",
+     "productMode": "elevator",
+     "simMode": "idle",
+     "simPhase": 0,
+     "escalatorRunning": false,
+     "hotspotCount": 8
     },
     "spec": "M670 · 1600 kg · 1400×2400 mm · JR-104"
    },
@@ -1082,42 +2476,2414 @@
      "m300-1600"
     ],
     "m": {
-     "drawCalls": 25,
-     "triangles": 4044,
+     "drawCalls": 24,
+     "triangles": 4040,
      "textures": 18,
-     "geometries": 31,
+     "geometries": 32,
      "dpr": 1,
      "carWidthM": 2,
      "carDepthM": 1.5,
-     "carHeightM": 2.4
+     "carHeightM": 2.4,
+     "mechSource": "sculta-glb",
+     "productMode": "elevator",
+     "simMode": "idle",
+     "simPhase": 0,
+     "escalatorRunning": false,
+     "hotspotCount": 8
     }
    },
-   "themeDiff": 127.74,
-   "camDiff": 104.08,
-   "doorDiff": 5.6,
+   "themeDiff": 125.09,
+   "camDiff": 100.01,
+   "doorDiff": 5.42,
    "embDoorBefore": "true",
    "embDoorAfter": "false",
-   "textStart": "SJEC · M300 MRL\n\nCabin Configurator\nJR-104\nM300 MRL\nM670 Mini-MR\n630 kg · 1100×1"
+   "textStart": "SJEC · M300 MRL\n\nCabin Configurator\nJR-104\nElevator\nEscalator\nM300 MRL\nM670 Mini"
+  },
+  "embedP2": {
+   "em1366": {
+    "a": {
+     "modeSwitch": true,
+     "btnCount": 2,
+     "btnHeights": [
+      28,
+      28
+     ],
+     "btnIds": [
+      "mode-elevator",
+      "mode-escalator"
+     ],
+     "swRect": {
+      "w": 214,
+      "h": 34
+     },
+     "topbar": false
+    },
+    "esc": {
+     "escTab": true,
+     "runText": "Run",
+     "xray": true,
+     "modeSwitch": true,
+     "modelBtns": false,
+     "capacity": false,
+     "productMode": "escalator",
+     "hotspotCount": 6,
+     "readoutText": "01 ESCALATOR MODEL FES-302 FES-352 FEH302 Commercial / retail / office podium 02 RISE H H "
+    },
+    "xDiff": 1.61,
+    "back": {
+     "escTab": false,
+     "modelBtns": true,
+     "capacity": true,
+     "productMode": "elevator",
+     "topbar": false
+    },
+    "audit": {
+     "viewport": {
+      "w": 1366,
+      "h": 768
+     },
+     "scroll": {
+      "sw": 1366,
+      "sh": 768,
+      "iw": 1366,
+      "ih": 768,
+      "overflowX": false,
+      "overflowY": false
+     },
+     "rects": {
+      "topbar": null,
+      "dock": {
+       "x": 1034,
+       "y": 12,
+       "w": 320,
+       "h": 744,
+       "right": 1354,
+       "bottom": 756
+      },
+      "camBar": {
+       "x": 12,
+       "y": 670,
+       "w": 509.1,
+       "h": 86,
+       "right": 521.1,
+       "bottom": 756
+      }
+     },
+     "overlaps": {
+      "topbar_dock": 0,
+      "topbar_camBar": 0,
+      "dock_camBar": 0
+     },
+     "inViewport": {
+      "topbar": null,
+      "dock": true,
+      "camBar": true
+     },
+     "dockScroll": {
+      "sh": 742,
+      "ch": 742,
+      "sw": 318,
+      "cw": 318
+     },
+     "clipped": []
+    },
+    "cam": {
+     "bar": {
+      "x": 12,
+      "y": 710,
+      "w": 509.1,
+      "h": 46,
+      "left": 12,
+      "right": 521.1,
+      "bottom": 756
+     },
+     "sw": 507,
+     "cw": 507,
+     "contentLeft": 12,
+     "contentRight": 516.1,
+     "dockLeft": 1034,
+     "vw": 1366,
+     "vh": 768
+    }
+   },
+   "em1024": {
+    "a": {
+     "modeSwitch": true,
+     "btnCount": 2,
+     "btnIds": [
+      "mode-elevator",
+      "mode-escalator"
+     ],
+     "btnHeights": [
+      28,
+      28
+     ],
+     "swRect": {
+      "x": 721,
+      "y": 82.8,
+      "w": 198,
+      "h": 34
+     },
+     "overflowX": false,
+     "topbar": false,
+     "model": true,
+     "capacity": true,
+     "theme": true,
+     "door": true,
+     "locale": true
+    },
+    "esc": {
+     "escTab": true,
+     "runText": "Run",
+     "xray": true,
+     "productMode": "escalator",
+     "hotspotCount": 6,
+     "readoutText": "01 ESCALATOR MODEL FES-302 FES-352 FEH302 Commercial / retail / office podium 02 RISE H H "
+    },
+    "audit": {
+     "scroll": {
+      "sw": 1024,
+      "sh": 768,
+      "iw": 1024,
+      "ih": 768,
+      "overflowX": false,
+      "overflowY": false
+     },
+     "overlaps": {
+      "topbar_dock": 0,
+      "topbar_camBar": 0,
+      "dock_camBar": 0
+     },
+     "dock": {
+      "x": 708,
+      "y": 12,
+      "w": 304,
+      "h": 744,
+      "right": 1012,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 670,
+      "w": 264,
+      "h": 86,
+      "right": 276,
+      "bottom": 756
+     }
+    },
+    "cam": {
+     "bar": {
+      "x": 12,
+      "y": 710,
+      "w": 264,
+      "h": 46,
+      "left": 12,
+      "right": 276,
+      "bottom": 756
+     },
+     "sw": 262,
+     "cw": 262,
+     "contentLeft": 12,
+     "contentRight": 271,
+     "dockLeft": 708,
+     "vw": 1024,
+     "vh": 768
+    },
+    "luma": 223.2,
+    "stdRGB": 34.16
+   }
+  },
+  "pass2": {
+   "glbs": {
+    "files": [
+     {
+      "id": "pm-traction",
+      "exists": true,
+      "bytes": 102676
+     },
+     {
+      "id": "ucmp-brake",
+      "exists": true,
+      "bytes": 45024
+     },
+     {
+      "id": "governor",
+      "exists": true,
+      "bytes": 79492
+     },
+     {
+      "id": "ecom-cabinet",
+      "exists": true,
+      "bytes": 13872
+     },
+     {
+      "id": "seismic-sensor",
+      "exists": true,
+      "bytes": 15380
+     }
+    ],
+    "total": 256444
+   },
+   "i18n": {
+    "enCount": 201,
+    "idCount": 201,
+    "missingId": [],
+    "extraId": [],
+    "missingFrozen": [],
+    "frozenCount": 47
+   },
+   "hotspotCatalog": {
+    "total": 14,
+    "elevator": [
+     "ecom-controller",
+     "pm-traction",
+     "ucmp-brake",
+     "ard-rescue",
+     "seismic-sensor",
+     "ir-curtain",
+     "overspeed-governor",
+     "fireman-return"
+    ],
+    "escalator": [
+     "skirt-brushes",
+     "comb-switch",
+     "anti-climb",
+     "handrail-monitor",
+     "step-chain-guard",
+     "econ-aux-brake"
+    ]
+   },
+   "idle": {
+    "drawCalls": 24,
+    "triangles": 1256,
+    "textures": 19,
+    "geometries": 31,
+    "dpr": 1,
+    "carWidthM": 1.6,
+    "carDepthM": 1.4,
+    "carHeightM": 2.3,
+    "mechSource": "sculta-glb",
+    "productMode": "elevator",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 8
+   },
+   "xrayHotspot": {
+    "xrayBefore": {
+     "pressed": "false"
+    },
+    "xrayUi": {
+     "pressed": "true",
+     "toolbarInsideCamBar": true,
+     "toolbarCount": 1,
+     "xrayLabel": "Toggle X-Ray mechanical view",
+     "simPills": [
+      {
+       "tid": "sim-ard",
+       "text": "ARD Blackout"
+      },
+      {
+       "tid": "sim-seismic",
+       "text": "Seismic EN 81-77"
+      }
+     ],
+     "progNow": "0"
+    },
+    "dXray": 17.04,
+    "pinPt": {
+     "x": 759.6,
+     "y": 387.5
+    },
+    "hsOpen": {
+     "drawer": true,
+     "inDock": true,
+     "tabpanels": 0,
+     "escTabs": 0,
+     "tablists": 0,
+     "panelRole": "region",
+     "dockLabel": "Engineering Hotspot",
+     "title": "E-COM All-in-One VVVF Controller",
+     "counter": "1/8",
+     "text": "ENGINEERING HOTSPOT 1 / 8 E-COM All-in-One VVVF Controller STANDARD REFERENCE E-COM · EN 81-20 §5.12 · Permenaker 6/2017 Pasal 27–33 Integrated VVVF drive and logic board computes N-curve direct landing with zero creep. Permenaker 6/2017 Pasal 7–52 technical s",
+     "oemEdge": true,
+     "standard": true
+    },
+    "hsNext": {
+     "title": "PM Synchronous Gearless Traction Machine",
+     "counter": "2/8"
+    },
+    "hsPrev": {
+     "title": "E-COM All-in-One VVVF Controller",
+     "counter": "1/8"
+    },
+    "hsClosed": {
+     "drawer": false,
+     "tablist": true,
+     "tabpanels": 1,
+     "tabs": 5,
+     "tabpanelInDock": true
+    },
+    "hsEsc0": {
+     "drawer": true,
+     "title": "Standard ARD — Automatic Rescue Device",
+     "counter": "4/8"
+    },
+    "hsEsc1": {
+     "drawer": false,
+     "tablist": true,
+     "xray": "true",
+     "simMode": "idle"
+    },
+    "dHot": 0.02,
+    "mXray": {
+     "drawCalls": 40,
+     "triangles": 17394,
+     "textures": 19,
+     "geometries": 38,
+     "dpr": 1,
+     "carWidthM": 1.6,
+     "carDepthM": 1.4,
+     "carHeightM": 2.3,
+     "mechSource": "sculta-glb",
+     "productMode": "elevator",
+     "simMode": "idle",
+     "simPhase": 0,
+     "escalatorRunning": false,
+     "hotspotCount": 8
+    },
+    "mHot": {
+     "drawCalls": 42,
+     "triangles": 17554,
+     "textures": 19,
+     "geometries": 39,
+     "dpr": 1,
+     "carWidthM": 1.6,
+     "carDepthM": 1.4,
+     "carHeightM": 2.3,
+     "mechSource": "sculta-glb",
+     "productMode": "elevator",
+     "simMode": "idle",
+     "simPhase": 0,
+     "escalatorRunning": false,
+     "hotspotCount": 8
+    }
+   },
+   "ard": {
+    "clickMs": 119,
+    "samples": [
+     {
+      "t": 0.13,
+      "phase": 0,
+      "pct": 0
+     },
+     {
+      "t": 0.89,
+      "phase": 0,
+      "pct": 0
+     },
+     {
+      "t": 1.53,
+      "phase": 0,
+      "pct": 0
+     },
+     {
+      "t": 2.07,
+      "phase": 0,
+      "pct": 0
+     },
+     {
+      "t": 2.48,
+      "phase": 0,
+      "pct": 0
+     },
+     {
+      "t": 2.63,
+      "phase": 0,
+      "pct": 0
+     }
+    ],
+    "near25": {
+     "t": 2.48,
+     "pct": 0,
+     "phase": 0,
+     "mode": "ard"
+    },
+    "monotonic": true,
+    "midPhase": 0.349,
+    "midT": 2.91,
+    "midRec": {
+     "state": "elevator-ard-active",
+     "cap": 50,
+     "drawCalls": 45,
+     "triangles": 17410,
+     "textures": 19,
+     "geometries": 44,
+     "simMode": "ard",
+     "simPhase": 0.349,
+     "productMode": "elevator"
+    },
+    "midDiff": 1.62,
+    "midLuma": 200.97,
+    "final": {
+     "t": 9.97,
+     "phase": 1,
+     "mode": "ard",
+     "dc": 45,
+     "tris": 17410,
+     "tx": 19
+    },
+    "after": {
+     "simMode": "idle",
+     "simPhase": 0,
+     "dc": 40,
+     "tris": 17394,
+     "tx": 19
+    },
+    "afterDom": {
+     "xray": "true",
+     "ardPressed": "false",
+     "seiPressed": "false",
+     "progress": "0"
+    }
+   },
+   "seismic": {
+    "clickMs": 2044,
+    "samples": [
+     {
+      "t": 2.06,
+      "phase": 0.07,
+      "pct": 7
+     },
+     {
+      "t": 2.45,
+      "phase": 0.07,
+      "pct": 7
+     },
+     {
+      "t": 2.69,
+      "phase": 0.07,
+      "pct": 7
+     },
+     {
+      "t": 3.2,
+      "phase": 0.07,
+      "pct": 7
+     },
+     {
+      "t": 3.72,
+      "phase": 0.07,
+      "pct": 7
+     },
+     {
+      "t": 4.24,
+      "phase": 0.07,
+      "pct": 7
+     },
+     {
+      "t": 4.81,
+      "phase": 0.36,
+      "pct": 36
+     },
+     {
+      "t": 5.45,
+      "phase": 0.36,
+      "pct": 36
+     },
+     {
+      "t": 6.32,
+      "phase": 0.59,
+      "pct": 59
+     },
+     {
+      "t": 6.95,
+      "phase": 0.59,
+      "pct": 59
+     },
+     {
+      "t": 7.54,
+      "phase": 0.59,
+      "pct": 59
+     }
+    ],
+    "near25": {
+     "t": 2.45,
+     "pct": 7,
+     "phase": 0.07,
+     "mode": "seismic"
+    },
+    "monotonic": true,
+    "midPhase": 0.772,
+    "midT": 7.73,
+    "midRec": {
+     "state": "elevator-seismic-active",
+     "cap": 50,
+     "drawCalls": 46,
+     "triangles": 17942,
+     "textures": 19,
+     "geometries": 45,
+     "simMode": "seismic",
+     "simPhase": 0.772,
+     "productMode": "elevator"
+    },
+    "midDiff": 1.23,
+    "midLuma": 200.74,
+    "final": {
+     "t": 11.97,
+     "phase": 1,
+     "mode": "seismic",
+     "dc": 46,
+     "tris": 17942,
+     "tx": 19
+    },
+    "after": {
+     "simMode": "idle",
+     "simPhase": 0,
+     "dc": 40,
+     "tris": 17394,
+     "tx": 19
+    },
+    "afterDom": {
+     "xray": "true",
+     "ardPressed": "false",
+     "seiPressed": "false",
+     "progress": "0"
+    },
+    "xrayOffBefore": "false",
+    "forced": {
+     "xray": "true",
+     "simMode": "ard",
+     "phase": 0
+    },
+    "forcedAfter": {
+     "simMode": "idle",
+     "phase": 0,
+     "xray": "true"
+    }
+   },
+   "escalatorDefault": {
+    "hasEscTab": true,
+    "tabInDock": true,
+    "tablist": false,
+    "tabpanels": 0,
+    "drawer": false,
+    "readouts": {
+     "truss length l": "12,438 mm",
+     "outer width": "1,237 mm",
+     "incline angle": "30°",
+     "step count": "≈ 12"
+    },
+    "badge": "FES-302 · H 4,500 mm · L 12,438 mm",
+    "tabText": "01 ESCALATOR MODEL FES-302 FES-352 FEH302 Commercial / retail / office podium 02 RISE H H = 4.50 m 3.0 m 9.0 m TRUSS LENGTH L 12,438 mm 12.44 m OUTER WIDTH 1,237 mm 1.24 m INCLINE ANGLE 30° SNI 03-6573 STEP COUNT ≈ 12 400 mm / step L = 2195 + 1.732 × H + 2449 (mm) 03 STEP WIDTH 600 mm 800 mm 1000 mm 04 BALUSTRADE Slim Glass Inclined SS Skirt LED Comb LED 05 STEP MOTION Run Paused Paused on load — press Run to animate.",
+    "pressed": {
+     "fes302": "true",
+     "fes352": "false",
+     "feh302": "false",
+     "step600": "false",
+     "step800": "false",
+     "step1000": "true",
+     "balSlim": "true",
+     "balSs": "false",
+     "runToolbar": "false",
+     "runDock": "false",
+     "xray": "false"
+    },
+    "runText": "Run",
+    "runAria": "Start or pause step motion",
+    "dockRunText": "Run",
+    "ledSkirt": "true",
+    "ledComb": "true",
+    "camBtns": [
+     {
+      "id": "cam-esc-hero",
+      "pressed": "true",
+      "label": "Escalator Hero",
+      "aria": "Escalator Hero"
+     },
+     {
+      "id": "cam-esc-truss",
+      "pressed": "false",
+      "label": "Truss X-Ray",
+      "aria": "Truss X-Ray"
+     },
+     {
+      "id": "cam-esc-comb",
+      "pressed": "false",
+      "label": "Comb & Deck",
+      "aria": "Comb & Deck"
+     }
+    ],
+    "topbarModelRail": false,
+    "topbarDoor": false,
+    "productMode": "escalator",
+    "running": false,
+    "hotspotCount": 6
+   },
+   "hotspotCounts": {
+    "catalogTotal": 14,
+    "catalogElevator": 8,
+    "catalogEscalator": 6,
+    "metricElevator": 8,
+    "metricEscalator": 6
+   },
+   "escalatorMotion": {
+    "runText": "Pause",
+    "dockRunText": "Pause",
+    "pausedText": "Run",
+    "dRun": 0.13,
+    "dRunVsPaused": 0.6,
+    "dStop": 0.34,
+    "runLuma": 215.93,
+    "runStd": 41.47
+   },
+   "escalatorConfig": {
+    "seq": [
+     {
+      "step": "FES-302@4500",
+      "length": "12,438 mm",
+      "outer": "1,237 mm",
+      "angle": "30°",
+      "steps": "≈ 12",
+      "badge": "FES-302 · H 4,500 mm · L 12,438 mm",
+      "pressed": {
+       "fes302": "true",
+       "fes352": "false",
+       "feh302": "false",
+       "step600": "false",
+       "step800": "false",
+       "step1000": "true",
+       "balSlim": "true",
+       "balSs": "false",
+       "runToolbar": "false",
+       "runDock": "false",
+       "xray": "false"
+      }
+     },
+     {
+      "step": "FES-352@4500",
+      "length": "11,165 mm",
+      "outer": "1,237 mm",
+      "angle": "35°",
+      "steps": "≈ 12",
+      "badge": "FES-352 · H 4,500 mm · L 11,165 mm",
+      "pressed": {
+       "fes302": "false",
+       "fes352": "true",
+       "feh302": "false",
+       "step600": "false",
+       "step800": "false",
+       "step1000": "true",
+       "balSlim": "true",
+       "balSs": "false",
+       "runToolbar": "false",
+       "runDock": "false",
+       "xray": "false"
+      }
+     },
+     {
+      "step": "FES-352@6000",
+      "length": "13,307 mm",
+      "outer": "1,237 mm",
+      "angle": "35°",
+      "steps": "≈ 15",
+      "badge": "FES-352 · H 6,000 mm · L 13,307 mm",
+      "pressed": {
+       "fes302": "false",
+       "fes352": "true",
+       "feh302": "false",
+       "step600": "false",
+       "step800": "false",
+       "step1000": "true",
+       "balSlim": "true",
+       "balSs": "false",
+       "runToolbar": "false",
+       "runDock": "false",
+       "xray": "false"
+      }
+     },
+     {
+      "step": "FEH302@6000",
+      "length": "15,272 mm",
+      "outer": "1,237 mm",
+      "angle": "30°",
+      "steps": "≈ 15",
+      "badge": "FEH302 · H 6,000 mm · L 15,272 mm",
+      "pressed": {
+       "fes302": "false",
+       "fes352": "false",
+       "feh302": "true",
+       "step600": "false",
+       "step800": "false",
+       "step1000": "true",
+       "balSlim": "true",
+       "balSs": "false",
+       "runToolbar": "false",
+       "runDock": "false",
+       "xray": "false"
+      }
+     },
+     {
+      "step": "FEH302@4500",
+      "length": "12,674 mm",
+      "outer": "1,237 mm",
+      "angle": "30°",
+      "steps": "≈ 12",
+      "badge": "FEH302 · H 4,500 mm · L 12,674 mm",
+      "pressed": {
+       "fes302": "false",
+       "fes352": "false",
+       "feh302": "true",
+       "step600": "false",
+       "step800": "false",
+       "step1000": "true",
+       "balSlim": "true",
+       "balSs": "false",
+       "runToolbar": "false",
+       "runDock": "false",
+       "xray": "false"
+      }
+     },
+     {
+      "step": "FES-302@4500 W600",
+      "length": "12,438 mm",
+      "outer": "837 mm",
+      "angle": "30°",
+      "steps": "≈ 12",
+      "badge": "FES-302 · H 4,500 mm · L 12,438 mm",
+      "pressed": {
+       "fes302": "true",
+       "fes352": "false",
+       "feh302": "false",
+       "step600": "true",
+       "step800": "false",
+       "step1000": "false",
+       "balSlim": "true",
+       "balSs": "false",
+       "runToolbar": "false",
+       "runDock": "false",
+       "xray": "false"
+      }
+     },
+     {
+      "step": "FES-302@4500 W800",
+      "length": "12,438 mm",
+      "outer": "1,037 mm",
+      "angle": "30°",
+      "steps": "≈ 12",
+      "badge": "FES-302 · H 4,500 mm · L 12,438 mm",
+      "pressed": {
+       "fes302": "true",
+       "fes352": "false",
+       "feh302": "false",
+       "step600": "false",
+       "step800": "true",
+       "step1000": "false",
+       "balSlim": "true",
+       "balSs": "false",
+       "runToolbar": "false",
+       "runDock": "false",
+       "xray": "false"
+      }
+     },
+     {
+      "step": "FES-302@4500 W1000",
+      "length": "12,438 mm",
+      "outer": "1,237 mm",
+      "angle": "30°",
+      "steps": "≈ 12",
+      "badge": "FES-302 · H 4,500 mm · L 12,438 mm",
+      "pressed": {
+       "fes302": "true",
+       "fes352": "false",
+       "feh302": "false",
+       "step600": "false",
+       "step800": "false",
+       "step1000": "true",
+       "balSlim": "true",
+       "balSs": "false",
+       "runToolbar": "false",
+       "runDock": "false",
+       "xray": "false"
+      }
+     }
+    ],
+    "dModel": 4.07,
+    "dWidth": 3.72,
+    "dWidth2": 2.11
+   },
+   "escalatorUiControls": {
+    "dBal": 2.57,
+    "dLedSkirt": 0.06,
+    "dLedComb": 0.06,
+    "balPressed": "true",
+    "ledSkirt": "false",
+    "ledComb": "false"
+   },
+   "escalatorXray": {
+    "mEscX": {
+     "drawCalls": 22,
+     "triangles": 22120,
+     "textures": 9,
+     "geometries": 33,
+     "dpr": 1,
+     "carWidthM": 1.6,
+     "carDepthM": 1.4,
+     "carHeightM": 2.3,
+     "mechSource": "sculta-glb",
+     "productMode": "escalator",
+     "simMode": "idle",
+     "simPhase": 0,
+     "escalatorRunning": false,
+     "hotspotCount": 6
+    },
+    "dEscX": 1.61,
+    "escXOk": true,
+    "escHs": {
+     "drawer": true,
+     "inDock": true,
+     "escTab": false,
+     "tabpanels": 0,
+     "tablists": 0,
+     "text": "ENGINEERING HOTSPOT 2 / 6 Comb Plates & Comb-Line Safety Switch STANDARD REFERENCE EN 115-1 §5.3.3 · §5.11.2 · Permenaker 6/2017 Yellow demarcated comb plates mesh with the cleats; comb-line switches stop the steps if an",
+     "counter": "2/6"
+    },
+    "escHsNext": {
+     "title": "Anti-Climb & Anti-Slide Balustrade Guards",
+     "counter": "3/6"
+    },
+    "escHsClosed": {
+     "drawer": false,
+     "escTab": true,
+     "tablists": 0
+    },
+    "mEscHot": {
+     "drawCalls": 24,
+     "triangles": 22280,
+     "textures": 9,
+     "geometries": 33,
+     "dpr": 1,
+     "carWidthM": 1.6,
+     "carDepthM": 1.4,
+     "carHeightM": 2.3,
+     "mechSource": "sculta-glb",
+     "productMode": "escalator",
+     "simMode": "idle",
+     "simPhase": 0,
+     "escalatorRunning": false,
+     "hotspotCount": 6
+    },
+    "mEscTruss": {
+     "drawCalls": 22,
+     "triangles": 22120,
+     "textures": 9,
+     "geometries": 33,
+     "dpr": 1,
+     "carWidthM": 1.6,
+     "carDepthM": 1.4,
+     "carHeightM": 2.3,
+     "mechSource": "sculta-glb",
+     "productMode": "escalator",
+     "simMode": "idle",
+     "simPhase": 0,
+     "escalatorRunning": false,
+     "hotspotCount": 6
+    },
+    "dTruss": 14.6,
+    "trussLuma": 225.71,
+    "trussStd": 32.98,
+    "xrayOff": "false"
+   },
+   "keyboard": {
+    "kbXOn": "true",
+    "kbXOff": "false",
+    "kbSpaceRun": true,
+    "kbSpacePause": false,
+    "kbEsc2": [
+     "cam-esc-truss"
+    ],
+    "kbEsc3": [
+     "cam-esc-comb"
+    ],
+    "kbEsc1": [
+     "cam-esc-hero"
+    ],
+    "back": {
+     "productMode": "elevator",
+     "cam": [
+      "cam-hero-34"
+     ],
+     "tablist": true,
+     "escTab": false
+    },
+    "kbElevXOn": "true",
+    "kbSimBefore": {
+     "simMode": "ard",
+     "simPhase": 0
+    },
+    "kbSimAfter": {
+     "simMode": "idle",
+     "simPhase": 0
+    },
+    "kbXAfterEsc": "true",
+    "kbElevXOff": "false"
+   },
+   "presentation": {
+    "presElev": {
+     "hasTopbar": false,
+     "hasDock": false,
+     "hasExitPill": true,
+     "camBar": {
+      "x": 12,
+      "y": 708,
+      "w": 575.4,
+      "h": 48,
+      "left": 12,
+      "right": 587.4,
+      "bottom": 756
+     },
+     "toolbar": {
+      "x": 228,
+      "y": 713,
+      "w": 354.4,
+      "h": 38,
+      "left": 228,
+      "right": 582.4,
+      "bottom": 751
+     },
+     "toolbarInsideCamBar": true,
+     "toolbarCount": 1,
+     "bottomBars": [
+      "ui-panel camera-bar animate-fade-in pointer-even"
+     ],
+     "sw": 573,
+     "cw": 573,
+     "xrayInBar": true,
+     "simInBar": true,
+     "runInBar": false,
+     "escTab": false
+    },
+    "presEsc": {
+     "hasTopbar": false,
+     "hasDock": false,
+     "hasExitPill": true,
+     "camBar": {
+      "x": 12,
+      "y": 710,
+      "w": 509.1,
+      "h": 46,
+      "left": 12,
+      "right": 521.1,
+      "bottom": 756
+     },
+     "toolbar": {
+      "x": 374.1,
+      "y": 717,
+      "w": 142,
+      "h": 32,
+      "left": 374.1,
+      "right": 516.1,
+      "bottom": 749
+     },
+     "toolbarInsideCamBar": true,
+     "toolbarCount": 1,
+     "bottomBars": [
+      "ui-panel camera-bar animate-fade-in pointer-even"
+     ],
+     "sw": 507,
+     "cw": 507,
+     "xrayInBar": true,
+     "simInBar": false,
+     "runInBar": true,
+     "escTab": false
+    },
+    "restored": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1342,
+      "h": 56,
+      "right": 1354,
+      "bottom": 68
+     },
+     "dock": {
+      "x": 1034,
+      "y": 76,
+      "w": 320,
+      "h": 680,
+      "right": 1354,
+      "bottom": 756
+     }
+    }
+   },
+   "i18nUi": {
+    "idElev": {
+     "simPills": [
+      "Listrik Padam ARD",
+      "Seismik EN 81-77"
+     ],
+     "xrayAria": "Aktifkan tampilan mekanis X-Ray",
+     "xrayText": "X-Ray"
+    },
+    "idDrawer": {
+     "text": "TITIK REKAYASA 2 / 8 Mesin Traksi Gearless PM Sinkron RUJUKAN STANDAR PM Gearless · EN 81-20 §5.10 · Permenaker 6/2017 Motor magnet permanen bebas oli dengan roping 2:1 menghemat energi 30–60% dibanding penggerak geared dengan kebisingan rendah. KEUNGGULAN OEM SJEC Menara uji SJEC 140 m mensertifika",
+     "prevAria": "Titik sebelumnya",
+     "nextAria": "Titik berikutnya",
+     "closeAria": "Tutup titik",
+     "dockLabel": "Titik Rekayasa"
+    },
+    "idEscRun": {
+     "paused": "Jalankan",
+     "running": "Jeda",
+     "back": "Jalankan"
+    },
+    "idMarkers": [
+     "konfigurator eskalator",
+     "model eskalator",
+     "ketinggian h",
+     "lebar anak tangga",
+     "kaca ramping",
+     "ss miring",
+     "led skirt",
+     "led sisir",
+     "gerak anak tangga",
+     "jalankan",
+     "berhenti"
+    ],
+    "rawKeys": []
+   },
+   "states": [
+    {
+     "state": "elevator-idle",
+     "cap": 45,
+     "drawCalls": 24,
+     "triangles": 1256,
+     "textures": 19,
+     "geometries": 31,
+     "simMode": "idle",
+     "simPhase": 0,
+     "productMode": "elevator",
+     "escalatorRunning": false
+    },
+    {
+     "state": "elevator-xray",
+     "cap": 50,
+     "drawCalls": 40,
+     "triangles": 17394,
+     "textures": 19,
+     "geometries": 38,
+     "simMode": "idle",
+     "simPhase": 0,
+     "productMode": "elevator",
+     "escalatorRunning": false
+    },
+    {
+     "state": "elevator-hotspot-active",
+     "cap": 50,
+     "drawCalls": 42,
+     "triangles": 17554,
+     "textures": 19,
+     "geometries": 39,
+     "simMode": "idle",
+     "simPhase": 0,
+     "productMode": "elevator",
+     "escalatorRunning": false
+    },
+    {
+     "state": "elevator-ard-active",
+     "cap": 50,
+     "drawCalls": 45,
+     "triangles": 17410,
+     "textures": 19,
+     "geometries": 44,
+     "simMode": "ard",
+     "simPhase": 0.349,
+     "productMode": "elevator"
+    },
+    {
+     "state": "elevator-seismic-active",
+     "cap": 50,
+     "drawCalls": 46,
+     "triangles": 17942,
+     "textures": 19,
+     "geometries": 45,
+     "simMode": "seismic",
+     "simPhase": 0.772,
+     "productMode": "elevator"
+    },
+    {
+     "state": "escalator-paused",
+     "cap": 50,
+     "drawCalls": 18,
+     "triangles": 19036,
+     "textures": 9,
+     "geometries": 33,
+     "simMode": "idle",
+     "simPhase": 0,
+     "productMode": "escalator",
+     "escalatorRunning": false
+    },
+    {
+     "state": "escalator-running",
+     "cap": 50,
+     "drawCalls": 18,
+     "triangles": 19036,
+     "textures": 9,
+     "geometries": 33,
+     "simMode": "idle",
+     "simPhase": 0,
+     "productMode": "escalator",
+     "escalatorRunning": true
+    },
+    {
+     "state": "escalator-paused-after-run",
+     "cap": 50,
+     "drawCalls": 18,
+     "triangles": 19036,
+     "textures": 9,
+     "geometries": 33,
+     "simMode": "idle",
+     "simPhase": 0,
+     "productMode": "escalator",
+     "escalatorRunning": false
+    },
+    {
+     "state": "escalator-xray",
+     "cap": 50,
+     "drawCalls": 22,
+     "triangles": 22120,
+     "textures": 9,
+     "geometries": 33,
+     "simMode": "idle",
+     "simPhase": 0,
+     "productMode": "escalator",
+     "escalatorRunning": false
+    },
+    {
+     "state": "escalator-hotspot",
+     "cap": 50,
+     "drawCalls": 24,
+     "triangles": 22280,
+     "textures": 9,
+     "geometries": 33,
+     "simMode": "idle",
+     "simPhase": 0,
+     "productMode": "escalator",
+     "escalatorRunning": false
+    },
+    {
+     "state": "escalator-xray-truss",
+     "cap": 50,
+     "drawCalls": 22,
+     "triangles": 22120,
+     "textures": 9,
+     "geometries": 33,
+     "simMode": "idle",
+     "simPhase": 0,
+     "productMode": "escalator",
+     "escalatorRunning": false
+    }
+   ],
+   "ceiling": {
+    "fov": 97.3,
+    "camPos": [
+     0.65,
+     0.66,
+     -0.28
+    ],
+    "plateCorners": [
+     {
+      "x": 427,
+      "y": 491.4
+     },
+     {
+      "x": 706.4,
+      "y": 416.2
+     },
+     {
+      "x": 637.4,
+      "y": 160.6
+     },
+     {
+      "x": 341.4,
+      "y": 245.9
+     }
+    ],
+    "frameCorners": [
+     {
+      "x": 422.6,
+      "y": 514.5
+     },
+     {
+      "x": 735.8,
+      "y": 430.7
+     },
+     {
+      "x": 657.9,
+      "y": 135
+     },
+     {
+      "x": 323.1,
+      "y": 231.9
+     }
+    ],
+    "ledCentres": [
+     {
+      "x": 435.6,
+      "y": 472
+     },
+     {
+      "x": 685.1,
+      "y": 404.5
+     },
+     {
+      "x": 624.3,
+      "y": 182.9
+     },
+     {
+      "x": 361.9,
+      "y": 258.2
+     }
+    ],
+    "projBBox": {
+     "plate": {
+      "minX": 341.4,
+      "maxX": 706.4,
+      "minY": 160.6,
+      "maxY": 491.4
+     },
+     "frame": {
+      "minX": 323.1,
+      "maxX": 735.8,
+      "minY": 135,
+      "maxY": 514.5
+     }
+    },
+    "topbarR": {
+     "x": 12,
+     "y": 12,
+     "w": 1342,
+     "h": 56,
+     "right": 1354,
+     "bottom": 68
+    },
+    "dockR": {
+     "x": 1034,
+     "y": 76,
+     "w": 320,
+     "h": 680,
+     "right": 1354,
+     "bottom": 756
+    },
+    "pxPres": {
+     "plate": {
+      "count": 66753,
+      "minX": 359,
+      "minY": 178,
+      "maxX": 689,
+      "maxY": 475
+     },
+     "leds": [
+      {
+       "px": 435.6,
+       "py": 472,
+       "meanL": 220.7,
+       "maxL": 248
+      },
+      {
+       "px": 685.1,
+       "py": 404.5,
+       "meanL": 231.9,
+       "maxL": 244
+      },
+      {
+       "px": 624.3,
+       "py": 182.9,
+       "meanL": 234.2,
+       "maxL": 246
+      },
+      {
+       "px": 361.9,
+       "py": 258.2,
+       "meanL": 227.6,
+       "maxL": 248
+      }
+     ],
+     "clipped": 22592,
+     "clippedPct": 2.36
+    },
+    "pxNorm": {
+     "plate": {
+      "count": 66753,
+      "minX": 359,
+      "minY": 178,
+      "maxX": 689,
+      "maxY": 475
+     },
+     "clipped": 14003,
+     "clippedPct": 1.94
+    },
+    "metrics": {
+     "drawCalls": 23,
+     "tris": 924,
+     "textures": 18
+    },
+    "hitsUI": false
+   }
+  }
+ },
+ "layoutP2": {
+  "1366x768-en-sim": {
+   "audit": {
+    "viewport": {
+     "w": 1366,
+     "h": 768
+    },
+    "scroll": {
+     "sw": 1366,
+     "sh": 768,
+     "iw": 1366,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "rects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1342,
+      "h": 56,
+      "right": 1354,
+      "bottom": 68
+     },
+     "dock": {
+      "x": 1034,
+      "y": 76,
+      "w": 320,
+      "h": 680,
+      "right": 1354,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 668,
+      "w": 584.4,
+      "h": 88,
+      "right": 596.4,
+      "bottom": 756
+     }
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    },
+    "dockScroll": {
+     "sh": 678,
+     "ch": 678,
+     "sw": 318,
+     "cw": 318
+    },
+    "clipped": []
+   },
+   "cam": {
+    "bar": {
+     "x": 12,
+     "y": 708,
+     "w": 584.4,
+     "h": 48,
+     "left": 12,
+     "right": 596.4,
+     "bottom": 756
+    },
+    "sw": 582,
+    "cw": 582,
+    "contentLeft": 12,
+    "contentRight": 591.4,
+    "dockLeft": 1034,
+    "vw": 1366,
+    "vh": 768
+   }
+  },
+  "1366x768-en-hotspot": {
+   "audit": {
+    "viewport": {
+     "w": 1366,
+     "h": 768
+    },
+    "scroll": {
+     "sw": 1366,
+     "sh": 768,
+     "iw": 1366,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "rects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1342,
+      "h": 56,
+      "right": 1354,
+      "bottom": 68
+     },
+     "dock": {
+      "x": 1034,
+      "y": 76,
+      "w": 320,
+      "h": 680,
+      "right": 1354,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 668,
+      "w": 575.4,
+      "h": 88,
+      "right": 587.4,
+      "bottom": 756
+     }
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    },
+    "dockScroll": {
+     "sh": 678,
+     "ch": 678,
+     "sw": 318,
+     "cw": 318
+    },
+    "clipped": []
+   },
+   "dom": {
+    "drawer": true,
+    "inDock": true,
+    "spillPx": 0,
+    "scroll": {
+     "sh": 325,
+     "ch": 325,
+     "canScroll": true
+    },
+    "dockH": 680
+   }
+  },
+  "1366x768-en-escalator": {
+   "audit": {
+    "viewport": {
+     "w": 1366,
+     "h": 768
+    },
+    "scroll": {
+     "sw": 1366,
+     "sh": 768,
+     "iw": 1366,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "rects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1342,
+      "h": 56,
+      "right": 1354,
+      "bottom": 68
+     },
+     "dock": {
+      "x": 1034,
+      "y": 76,
+      "w": 320,
+      "h": 680,
+      "right": 1354,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 670,
+      "w": 509.1,
+      "h": 86,
+      "right": 521.1,
+      "bottom": 756
+     }
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    },
+    "dockScroll": {
+     "sh": 678,
+     "ch": 678,
+     "sw": 318,
+     "cw": 318
+    },
+    "clipped": []
+   },
+   "cam": {
+    "bar": {
+     "x": 12,
+     "y": 710,
+     "w": 509.1,
+     "h": 46,
+     "left": 12,
+     "right": 521.1,
+     "bottom": 756
+    },
+    "sw": 507,
+    "cw": 507,
+    "contentLeft": 12,
+    "contentRight": 516.1,
+    "dockLeft": 1034,
+    "vw": 1366,
+    "vh": 768
+   },
+   "dom": {
+    "escTab": true,
+    "tabInDock": true,
+    "tabSpillPx": 0,
+    "scroller": {
+     "sh": 671,
+     "ch": 620,
+     "canScroll": true
+    },
+    "tablist": false,
+    "tabpanels": 0
+   }
+  },
+  "1366x768-id-sim": {
+   "audit": {
+    "viewport": {
+     "w": 1366,
+     "h": 768
+    },
+    "scroll": {
+     "sw": 1366,
+     "sh": 768,
+     "iw": 1366,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "rects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1342,
+      "h": 56,
+      "right": 1354,
+      "bottom": 68
+     },
+     "dock": {
+      "x": 1034,
+      "y": 76,
+      "w": 320,
+      "h": 680,
+      "right": 1354,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 668,
+      "w": 609.8,
+      "h": 88,
+      "right": 621.8,
+      "bottom": 756
+     }
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    },
+    "dockScroll": {
+     "sh": 678,
+     "ch": 678,
+     "sw": 318,
+     "cw": 318
+    },
+    "clipped": []
+   },
+   "cam": {
+    "bar": {
+     "x": 12,
+     "y": 708,
+     "w": 609.8,
+     "h": 48,
+     "left": 12,
+     "right": 621.8,
+     "bottom": 756
+    },
+    "sw": 608,
+    "cw": 608,
+    "contentLeft": 12,
+    "contentRight": 616.8,
+    "dockLeft": 1034,
+    "vw": 1366,
+    "vh": 768
+   }
+  },
+  "1366x768-id-hotspot": {
+   "audit": {
+    "viewport": {
+     "w": 1366,
+     "h": 768
+    },
+    "scroll": {
+     "sw": 1366,
+     "sh": 768,
+     "iw": 1366,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "rects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1342,
+      "h": 56,
+      "right": 1354,
+      "bottom": 68
+     },
+     "dock": {
+      "x": 1034,
+      "y": 76,
+      "w": 320,
+      "h": 680,
+      "right": 1354,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 668,
+      "w": 600.8,
+      "h": 88,
+      "right": 612.8,
+      "bottom": 756
+     }
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    },
+    "dockScroll": {
+     "sh": 678,
+     "ch": 678,
+     "sw": 318,
+     "cw": 318
+    },
+    "clipped": []
+   },
+   "dom": {
+    "drawer": true,
+    "inDock": true,
+    "spillPx": 0,
+    "scroll": {
+     "sh": 321,
+     "ch": 321,
+     "canScroll": true
+    },
+    "dockH": 680
+   }
+  },
+  "1366x768-id-escalator": {
+   "audit": {
+    "viewport": {
+     "w": 1366,
+     "h": 768
+    },
+    "scroll": {
+     "sw": 1366,
+     "sh": 768,
+     "iw": 1366,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "rects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1342,
+      "h": 56,
+      "right": 1354,
+      "bottom": 68
+     },
+     "dock": {
+      "x": 1034,
+      "y": 76,
+      "w": 320,
+      "h": 680,
+      "right": 1354,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 670,
+      "w": 520.8,
+      "h": 86,
+      "right": 532.8,
+      "bottom": 756
+     }
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    },
+    "dockScroll": {
+     "sh": 678,
+     "ch": 678,
+     "sw": 318,
+     "cw": 318
+    },
+    "clipped": [
+     {
+      "tid": null,
+      "cls": "truncate text-[11px] font-semibold uppercase leading-tight t",
+      "txt": "SUDUT KEMIRINGAN",
+      "sw": 130,
+      "cw": 126
+     },
+     {
+      "tid": null,
+      "cls": "truncate text-[11px] font-semibold uppercase leading-tight t",
+      "txt": "JUMLAH ANAK TANGGA",
+      "sw": 152,
+      "cw": 126
+     }
+    ]
+   },
+   "cam": {
+    "bar": {
+     "x": 12,
+     "y": 710,
+     "w": 520.8,
+     "h": 46,
+     "left": 12,
+     "right": 532.8,
+     "bottom": 756
+    },
+    "sw": 519,
+    "cw": 519,
+    "contentLeft": 12,
+    "contentRight": 527.8,
+    "dockLeft": 1034,
+    "vw": 1366,
+    "vh": 768
+   },
+   "dom": {
+    "escTab": true,
+    "tabInDock": true,
+    "tabSpillPx": 0,
+    "scroller": {
+     "sh": 690,
+     "ch": 620,
+     "canScroll": true
+    },
+    "tablist": false,
+    "tabpanels": 0
+   }
+  },
+  "1024x768-en-sim": {
+   "audit": {
+    "viewport": {
+     "w": 1024,
+     "h": 768
+    },
+    "scroll": {
+     "sw": 1024,
+     "sh": 768,
+     "iw": 1024,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "rects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1000,
+      "h": 56,
+      "right": 1012,
+      "bottom": 68
+     },
+     "dock": {
+      "x": 708,
+      "y": 76,
+      "w": 304,
+      "h": 680,
+      "right": 1012,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 668,
+      "w": 584.4,
+      "h": 88,
+      "right": 596.4,
+      "bottom": 756
+     }
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    },
+    "dockScroll": {
+     "sh": 678,
+     "ch": 678,
+     "sw": 302,
+     "cw": 302
+    },
+    "clipped": [
+     {
+      "tid": null,
+      "cls": "topbar-brand-sub mt-1 text-[11px] font-semibold uppercase le",
+      "txt": "COMMERCIAL ELEVATOR & ESCALATOR SHOWCASE",
+      "sw": 299,
+      "cw": 205
+     },
+     {
+      "tid": null,
+      "cls": "",
+      "txt": "COMMERCIAL ARCHITECTURAL",
+      "sw": 164,
+      "cw": 159
+     },
+     {
+      "tid": null,
+      "cls": "",
+      "txt": "COMMERCIAL ARCHITECTURAL",
+      "sw": 164,
+      "cw": 159
+     },
+     {
+      "tid": null,
+      "cls": "",
+      "txt": "COMMERCIAL ARCHITECTURAL",
+      "sw": 164,
+      "cw": 152
+     }
+    ]
+   },
+   "cam": {
+    "bar": {
+     "x": 12,
+     "y": 708,
+     "w": 584.4,
+     "h": 48,
+     "left": 12,
+     "right": 596.4,
+     "bottom": 756
+    },
+    "sw": 582,
+    "cw": 582,
+    "contentLeft": 12,
+    "contentRight": 591.4,
+    "dockLeft": 708,
+    "vw": 1024,
+    "vh": 768
+   }
+  },
+  "1024x768-en-hotspot": {
+   "audit": {
+    "viewport": {
+     "w": 1024,
+     "h": 768
+    },
+    "scroll": {
+     "sw": 1024,
+     "sh": 768,
+     "iw": 1024,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "rects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1000,
+      "h": 56,
+      "right": 1012,
+      "bottom": 68
+     },
+     "dock": {
+      "x": 708,
+      "y": 76,
+      "w": 304,
+      "h": 680,
+      "right": 1012,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 668,
+      "w": 575.4,
+      "h": 88,
+      "right": 587.4,
+      "bottom": 756
+     }
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    },
+    "dockScroll": {
+     "sh": 678,
+     "ch": 678,
+     "sw": 302,
+     "cw": 302
+    },
+    "clipped": [
+     {
+      "tid": null,
+      "cls": "topbar-brand-sub mt-1 text-[11px] font-semibold uppercase le",
+      "txt": "COMMERCIAL ELEVATOR & ESCALATOR SHOWCASE",
+      "sw": 299,
+      "cw": 205
+     }
+    ]
+   },
+   "dom": {
+    "drawer": true,
+    "inDock": true,
+    "spillPx": 0,
+    "scroll": {
+     "sh": 325,
+     "ch": 325,
+     "canScroll": true
+    },
+    "dockH": 680
+   }
+  },
+  "1024x768-en-escalator": {
+   "audit": {
+    "viewport": {
+     "w": 1024,
+     "h": 768
+    },
+    "scroll": {
+     "sw": 1024,
+     "sh": 768,
+     "iw": 1024,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "rects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1000,
+      "h": 56,
+      "right": 1012,
+      "bottom": 68
+     },
+     "dock": {
+      "x": 708,
+      "y": 76,
+      "w": 304,
+      "h": 680,
+      "right": 1012,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 670,
+      "w": 264,
+      "h": 86,
+      "right": 276,
+      "bottom": 756
+     }
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    },
+    "dockScroll": {
+     "sh": 678,
+     "ch": 678,
+     "sw": 302,
+     "cw": 302
+    },
+    "clipped": []
+   },
+   "cam": {
+    "bar": {
+     "x": 12,
+     "y": 710,
+     "w": 264,
+     "h": 46,
+     "left": 12,
+     "right": 276,
+     "bottom": 756
+    },
+    "sw": 262,
+    "cw": 262,
+    "contentLeft": 12,
+    "contentRight": 271,
+    "dockLeft": 708,
+    "vw": 1024,
+    "vh": 768
+   },
+   "dom": {
+    "escTab": true,
+    "tabInDock": true,
+    "tabSpillPx": 0,
+    "scroller": {
+     "sh": 671,
+     "ch": 620,
+     "canScroll": true
+    },
+    "tablist": false,
+    "tabpanels": 0
+   }
+  },
+  "1024x768-id-sim": {
+   "audit": {
+    "viewport": {
+     "w": 1024,
+     "h": 768
+    },
+    "scroll": {
+     "sw": 1024,
+     "sh": 768,
+     "iw": 1024,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "rects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1000,
+      "h": 56,
+      "right": 1012,
+      "bottom": 68
+     },
+     "dock": {
+      "x": 708,
+      "y": 76,
+      "w": 304,
+      "h": 680,
+      "right": 1012,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 668,
+      "w": 609.8,
+      "h": 88,
+      "right": 621.8,
+      "bottom": 756
+     }
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    },
+    "dockScroll": {
+     "sh": 678,
+     "ch": 678,
+     "sw": 302,
+     "cw": 302
+    },
+    "clipped": [
+     {
+      "tid": null,
+      "cls": "topbar-brand-sub mt-1 text-[11px] font-semibold uppercase le",
+      "txt": "SHOWCASE LIFT & ESKALATOR KOMERSIAL",
+      "sw": 251,
+      "cw": 219
+     }
+    ]
+   },
+   "cam": {
+    "bar": {
+     "x": 12,
+     "y": 708,
+     "w": 609.8,
+     "h": 48,
+     "left": 12,
+     "right": 621.8,
+     "bottom": 756
+    },
+    "sw": 608,
+    "cw": 608,
+    "contentLeft": 12,
+    "contentRight": 616.8,
+    "dockLeft": 708,
+    "vw": 1024,
+    "vh": 768
+   }
+  },
+  "1024x768-id-hotspot": {
+   "audit": {
+    "viewport": {
+     "w": 1024,
+     "h": 768
+    },
+    "scroll": {
+     "sw": 1024,
+     "sh": 768,
+     "iw": 1024,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "rects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1000,
+      "h": 56,
+      "right": 1012,
+      "bottom": 68
+     },
+     "dock": {
+      "x": 708,
+      "y": 76,
+      "w": 304,
+      "h": 680,
+      "right": 1012,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 668,
+      "w": 600.8,
+      "h": 88,
+      "right": 612.8,
+      "bottom": 756
+     }
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    },
+    "dockScroll": {
+     "sh": 678,
+     "ch": 678,
+     "sw": 302,
+     "cw": 302
+    },
+    "clipped": [
+     {
+      "tid": null,
+      "cls": "topbar-brand-sub mt-1 text-[11px] font-semibold uppercase le",
+      "txt": "SHOWCASE LIFT & ESKALATOR KOMERSIAL",
+      "sw": 251,
+      "cw": 219
+     }
+    ]
+   },
+   "dom": {
+    "drawer": true,
+    "inDock": true,
+    "spillPx": 0,
+    "scroll": {
+     "sh": 343,
+     "ch": 343,
+     "canScroll": true
+    },
+    "dockH": 680
+   }
+  },
+  "1024x768-id-escalator": {
+   "audit": {
+    "viewport": {
+     "w": 1024,
+     "h": 768
+    },
+    "scroll": {
+     "sw": 1024,
+     "sh": 768,
+     "iw": 1024,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "rects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1000,
+      "h": 56,
+      "right": 1012,
+      "bottom": 68
+     },
+     "dock": {
+      "x": 708,
+      "y": 76,
+      "w": 304,
+      "h": 680,
+      "right": 1012,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 670,
+      "w": 291.3,
+      "h": 86,
+      "right": 303.3,
+      "bottom": 756
+     }
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    },
+    "dockScroll": {
+     "sh": 678,
+     "ch": 678,
+     "sw": 302,
+     "cw": 302
+    },
+    "clipped": [
+     {
+      "tid": null,
+      "cls": "truncate text-[11px] font-semibold uppercase leading-tight t",
+      "txt": "SUDUT KEMIRINGAN",
+      "sw": 130,
+      "cw": 118
+     },
+     {
+      "tid": null,
+      "cls": "truncate text-[11px] font-semibold uppercase leading-tight t",
+      "txt": "JUMLAH ANAK TANGGA",
+      "sw": 152,
+      "cw": 118
+     }
+    ]
+   },
+   "cam": {
+    "bar": {
+     "x": 12,
+     "y": 710,
+     "w": 291.3,
+     "h": 46,
+     "left": 12,
+     "right": 303.3,
+     "bottom": 756
+    },
+    "sw": 289,
+    "cw": 289,
+    "contentLeft": 12,
+    "contentRight": 298.3,
+    "dockLeft": 708,
+    "vw": 1024,
+    "vh": 768
+   },
+   "dom": {
+    "escTab": true,
+    "tabInDock": true,
+    "tabSpillPx": 0,
+    "scroller": {
+     "sh": 690,
+     "ch": 620,
+     "canScroll": true
+    },
+    "tablist": false,
+    "tabpanels": 0
+   }
   }
  },
  "initial": {
   "w": 1366,
   "h": 768,
-  "meanLuma": 186.84,
-  "stdLuma": 72.65,
-  "stdRGB": 71.94,
+  "meanLuma": 179.83,
+  "stdLuma": 74.82,
+  "stdRGB": 74.2,
   "lumaBins": 28,
-  "hash": "e4925461"
+  "hash": "6d128ab0"
  },
  "initialMetrics": {
   "drawCalls": 24,
-  "triangles": 1248,
+  "triangles": 1256,
   "textures": 19,
-  "geometries": 30,
+  "geometries": 31,
   "dpr": 1,
   "carWidthM": 1.6,
   "carDepthM": 1.4,
-  "carHeightM": 2.3
+  "carHeightM": 2.3,
+  "mechSource": "sculta-glb",
+  "productMode": "elevator",
+  "simMode": "idle",
+  "simPhase": 0,
+  "escalatorRunning": false,
+  "hotspotCount": 8
  },
  "layout": {
   "1366x768-en": {
@@ -1139,14 +4905,14 @@
       "x": 12,
       "y": 12,
       "w": 1342,
-      "h": 52,
+      "h": 56,
       "right": 1354,
-      "bottom": 64
+      "bottom": 68
      },
      "dock": {
-      "x": 1014,
+      "x": 1034,
       "y": 76,
-      "w": 340,
+      "w": 320,
       "h": 680,
       "right": 1354,
       "bottom": 756
@@ -1154,9 +4920,9 @@
      "camBar": {
       "x": 12,
       "y": 670,
-      "w": 492.5,
+      "w": 741.5,
       "h": 86,
-      "right": 504.5,
+      "right": 753.5,
       "bottom": 756
      }
     },
@@ -1173,8 +4939,8 @@
     "dockScroll": {
      "sh": 678,
      "ch": 678,
-     "sw": 338,
-     "cw": 338
+     "sw": 318,
+     "cw": 318
     },
     "clipped": []
    },
@@ -1183,8 +4949,8 @@
      "tab": "presets",
      "dockOverflowY": 0,
      "scroller": {
-      "sh": 738,
-      "ch": 560,
+      "sh": 746,
+      "ch": 556,
       "canScroll": true
      },
      "horizontalSpillPx": 0
@@ -1193,8 +4959,8 @@
      "tab": "walls",
      "dockOverflowY": 0,
      "scroller": {
-      "sh": 640,
-      "ch": 560,
+      "sh": 657,
+      "ch": 556,
       "canScroll": true
      },
      "horizontalSpillPx": 0
@@ -1203,8 +4969,8 @@
      "tab": "ceiling-floor",
      "dockOverflowY": 0,
      "scroller": {
-      "sh": 931,
-      "ch": 560,
+      "sh": 932,
+      "ch": 556,
       "canScroll": true
      },
      "horizontalSpillPx": 0
@@ -1213,8 +4979,8 @@
      "tab": "fixtures",
      "dockOverflowY": 0,
      "scroller": {
-      "sh": 862,
-      "ch": 560,
+      "sh": 864,
+      "ch": 556,
       "canScroll": true
      },
      "horizontalSpillPx": 0
@@ -1223,8 +4989,8 @@
      "tab": "specs",
      "dockOverflowY": 0,
      "scroller": {
-      "sh": 1718,
-      "ch": 560,
+      "sh": 1812,
+      "ch": 556,
       "canScroll": true
      },
      "horizontalSpillPx": 0
@@ -1250,14 +5016,14 @@
       "x": 12,
       "y": 12,
       "w": 1342,
-      "h": 52,
+      "h": 56,
       "right": 1354,
-      "bottom": 64
+      "bottom": 68
      },
      "dock": {
-      "x": 1014,
+      "x": 1034,
       "y": 76,
-      "w": 340,
+      "w": 320,
       "h": 680,
       "right": 1354,
       "bottom": 756
@@ -1265,9 +5031,9 @@
      "camBar": {
       "x": 12,
       "y": 670,
-      "w": 490.4,
+      "w": 722,
       "h": 86,
-      "right": 502.4,
+      "right": 734,
       "bottom": 756
      }
     },
@@ -1284,8 +5050,8 @@
     "dockScroll": {
      "sh": 678,
      "ch": 678,
-     "sw": 338,
-     "cw": 338
+     "sw": 318,
+     "cw": 318
     },
     "clipped": []
    },
@@ -1294,8 +5060,8 @@
      "tab": "presets",
      "dockOverflowY": 0,
      "scroller": {
-      "sh": 738,
-      "ch": 560,
+      "sh": 746,
+      "ch": 556,
       "canScroll": true
      },
      "horizontalSpillPx": 0
@@ -1304,8 +5070,8 @@
      "tab": "walls",
      "dockOverflowY": 0,
      "scroller": {
-      "sh": 640,
-      "ch": 560,
+      "sh": 657,
+      "ch": 556,
       "canScroll": true
      },
      "horizontalSpillPx": 0
@@ -1314,8 +5080,8 @@
      "tab": "ceiling-floor",
      "dockOverflowY": 0,
      "scroller": {
-      "sh": 931,
-      "ch": 560,
+      "sh": 932,
+      "ch": 556,
       "canScroll": true
      },
      "horizontalSpillPx": 0
@@ -1324,8 +5090,8 @@
      "tab": "fixtures",
      "dockOverflowY": 0,
      "scroller": {
-      "sh": 862,
-      "ch": 560,
+      "sh": 864,
+      "ch": 556,
       "canScroll": true
      },
      "horizontalSpillPx": 0
@@ -1334,8 +5100,8 @@
      "tab": "specs",
      "dockOverflowY": 0,
      "scroller": {
-      "sh": 1752,
-      "ch": 560,
+      "sh": 1831,
+      "ch": 556,
       "canScroll": true
      },
      "horizontalSpillPx": 0
@@ -1361,14 +5127,14 @@
       "x": 12,
       "y": 12,
       "w": 1000,
-      "h": 52,
+      "h": 56,
       "right": 1012,
-      "bottom": 64
+      "bottom": 68
      },
      "dock": {
-      "x": 712,
+      "x": 708,
       "y": 76,
-      "w": 300,
+      "w": 304,
       "h": 680,
       "right": 1012,
       "bottom": 756
@@ -1376,9 +5142,9 @@
      "camBar": {
       "x": 12,
       "y": 670,
-      "w": 492.5,
+      "w": 294.4,
       "h": 86,
-      "right": 504.5,
+      "right": 306.4,
       "bottom": 756
      }
     },
@@ -1395,18 +5161,47 @@
     "dockScroll": {
      "sh": 678,
      "ch": 678,
-     "sw": 298,
-     "cw": 298
+     "sw": 302,
+     "cw": 302
     },
-    "clipped": []
+    "clipped": [
+     {
+      "tid": null,
+      "cls": "topbar-brand-sub mt-1 text-[11px] font-semibold uppercase le",
+      "txt": "COMMERCIAL ELEVATOR & ESCALATOR SHOWCASE",
+      "sw": 299,
+      "cw": 205
+     },
+     {
+      "tid": null,
+      "cls": "",
+      "txt": "COMMERCIAL ARCHITECTURAL",
+      "sw": 164,
+      "cw": 159
+     },
+     {
+      "tid": null,
+      "cls": "",
+      "txt": "COMMERCIAL ARCHITECTURAL",
+      "sw": 164,
+      "cw": 159
+     },
+     {
+      "tid": null,
+      "cls": "",
+      "txt": "COMMERCIAL ARCHITECTURAL",
+      "sw": 164,
+      "cw": 152
+     }
+    ]
    },
    "tabs": [
     {
      "tab": "presets",
      "dockOverflowY": 0,
      "scroller": {
-      "sh": 738,
-      "ch": 560,
+      "sh": 746,
+      "ch": 556,
       "canScroll": true
      },
      "horizontalSpillPx": 0
@@ -1415,8 +5210,8 @@
      "tab": "walls",
      "dockOverflowY": 0,
      "scroller": {
-      "sh": 656,
-      "ch": 560,
+      "sh": 657,
+      "ch": 556,
       "canScroll": true
      },
      "horizontalSpillPx": 0
@@ -1425,8 +5220,8 @@
      "tab": "ceiling-floor",
      "dockOverflowY": 0,
      "scroller": {
-      "sh": 931,
-      "ch": 560,
+      "sh": 932,
+      "ch": 556,
       "canScroll": true
      },
      "horizontalSpillPx": 0
@@ -1435,8 +5230,8 @@
      "tab": "fixtures",
      "dockOverflowY": 0,
      "scroller": {
-      "sh": 894,
-      "ch": 560,
+      "sh": 896,
+      "ch": 556,
       "canScroll": true
      },
      "horizontalSpillPx": 0
@@ -1445,8 +5240,8 @@
      "tab": "specs",
      "dockOverflowY": 0,
      "scroller": {
-      "sh": 1839,
-      "ch": 560,
+      "sh": 1847,
+      "ch": 556,
       "canScroll": true
      },
      "horizontalSpillPx": 0
@@ -1472,14 +5267,14 @@
       "x": 12,
       "y": 12,
       "w": 1000,
-      "h": 52,
+      "h": 56,
       "right": 1012,
-      "bottom": 64
+      "bottom": 68
      },
      "dock": {
-      "x": 712,
+      "x": 708,
       "y": 76,
-      "w": 300,
+      "w": 304,
       "h": 680,
       "right": 1012,
       "bottom": 756
@@ -1487,9 +5282,9 @@
      "camBar": {
       "x": 12,
       "y": 670,
-      "w": 490.4,
+      "w": 294.4,
       "h": 86,
-      "right": 502.4,
+      "right": 306.4,
       "bottom": 756
      }
     },
@@ -1506,18 +5301,26 @@
     "dockScroll": {
      "sh": 678,
      "ch": 678,
-     "sw": 298,
-     "cw": 298
+     "sw": 302,
+     "cw": 302
     },
-    "clipped": []
+    "clipped": [
+     {
+      "tid": null,
+      "cls": "topbar-brand-sub mt-1 text-[11px] font-semibold uppercase le",
+      "txt": "SHOWCASE LIFT & ESKALATOR KOMERSIAL",
+      "sw": 251,
+      "cw": 219
+     }
+    ]
    },
    "tabs": [
     {
      "tab": "presets",
      "dockOverflowY": 0,
      "scroller": {
-      "sh": 756,
-      "ch": 560,
+      "sh": 764,
+      "ch": 556,
       "canScroll": true
      },
      "horizontalSpillPx": 0
@@ -1526,8 +5329,8 @@
      "tab": "walls",
      "dockOverflowY": 0,
      "scroller": {
-      "sh": 656,
-      "ch": 560,
+      "sh": 657,
+      "ch": 556,
       "canScroll": true
      },
      "horizontalSpillPx": 0
@@ -1536,8 +5339,8 @@
      "tab": "ceiling-floor",
      "dockOverflowY": 0,
      "scroller": {
-      "sh": 931,
-      "ch": 560,
+      "sh": 932,
+      "ch": 556,
       "canScroll": true
      },
      "horizontalSpillPx": 0
@@ -1546,8 +5349,8 @@
      "tab": "fixtures",
      "dockOverflowY": 0,
      "scroller": {
-      "sh": 879,
-      "ch": 560,
+      "sh": 880,
+      "ch": 556,
       "canScroll": true
      },
      "horizontalSpillPx": 0
@@ -1556,8 +5359,8 @@
      "tab": "specs",
      "dockOverflowY": 0,
      "scroller": {
-      "sh": 1842,
-      "ch": 560,
+      "sh": 1849,
+      "ch": 556,
       "canScroll": true
      },
      "horizontalSpillPx": 0
@@ -1565,11 +5368,16 @@
    ]
   }
  },
- "finishedAt": "2026-12-21T08:45:45.402Z",
+ "errorCounts": {
+  "consoleErrors": 0,
+  "pageErrors": 0,
+  "contextLost": 0
+ },
+ "finishedAt": "2026-12-21T12:03:36.452Z",
  "warnings": [
   "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
-  "[.WebGL-0x4cf403df2400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
-  "[.WebGL-0x4cf403df2400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no lo"
+  "[.WebGL-0x6f2404181e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x6f2404181e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no lo"
  ],
  "requestFailed": [],
  "verdict": "NEEDS_FIX_CYCLE",
@@ -1589,7 +5397,7 @@
    "desc": "Mean canvas luminance within [20, 240]",
    "ok": true,
    "level": "P0",
-   "detail": "meanLuma=186.84 (stdRGB=71.94, bins=28)",
+   "detail": "meanLuma=179.83 (stdRGB=74.2, bins=28)",
    "owner": "B1 (src/scene/)",
    "file": "src/scene/",
    "fix": "Fix lighting/exposure/tone-mapping so the default hero frame is mid-tone, not black or blown out."
@@ -1599,7 +5407,7 @@
    "desc": "RGB std across sampled grid > 12 (real shaded geometry)",
    "ok": true,
    "level": "P0",
-   "detail": "stdRGB=71.94, stdLuma=72.65",
+   "detail": "stdRGB=74.2, stdLuma=74.82",
    "owner": "B1 (src/scene/)",
    "file": "src/scene/",
    "fix": "Scene looks flat/empty: restore geometry, PBR lighting and environment reflections."
@@ -1619,7 +5427,7 @@
    "desc": "triangles <= 120000",
    "ok": true,
    "level": "P1",
-   "detail": "triangles=1248",
+   "detail": "triangles=1256",
    "owner": "B1 (src/scene/)",
    "file": "src/scene/",
    "fix": "Reduce segment counts on curved parts."
@@ -1649,7 +5457,7 @@
    "desc": "JC-002 -> JR-104 changes rendered canvas pixels (live PBR swap)",
    "ok": true,
    "level": "P1",
-   "detail": "meanAbsDiff=6.48, luma 174.59->171.64, triangles 1248->3872, textures 19->18",
+   "detail": "meanAbsDiff=5.72, luma 170.33->168.08, triangles 1256->3880, textures 19->18",
    "owner": "B1 (src/scene/)",
    "file": "src/scene/",
    "fix": "JR-104 preset must visibly swap wall/door/ceiling/floor materials, not only the UI selection."
@@ -1669,20 +5477,20 @@
    "desc": "Triangles & drawCalls stay within budget across preset cycles",
    "ok": true,
    "level": "P1",
-   "detail": "peak triangles=3872, peak drawCalls=24",
+   "detail": "peak triangles=3880, peak drawCalls=24",
    "owner": "B1 (src/scene/)",
    "file": "src/scene/",
    "fix": "Reduce segment counts / merge meshes."
   },
   {
    "id": "texture-churn-budget",
-   "desc": "Textures stay <= 24 through theme/locale/custom-finish/resize/revert churn (incl. transients)",
-   "ok": false,
+   "desc": "Textures stay <= 24 through theme/locale/custom-finish/resize/revert + X-Ray on/off + sim start/stop churn (incl. transients)",
+   "ok": true,
    "level": "P1",
-   "detail": "churn=theme-dark:19 -> locale-id:24 -> theme-light:24 -> custom-wall-FM088:26 -> custom-wall-TI-GOLD:29 -> resize-1024:29 -> resize-1366:29 -> revert-preset:28 (peak 29)",
-   "owner": "B1 (src/scene/)",
-   "file": "src/scene/materials/",
-   "fix": "Evict finish textures created for preview edits/resizes; dispose on surface change so transient churn never exceeds the 24 texture budget."
+   "detail": "churn=theme-dark:19 -> locale-id:19 -> theme-light:19 -> custom-wall-FM088:18 -> custom-wall-TI-GOLD:20 -> resize-1024:20 -> resize-1366:20 -> revert-preset:19 -> xray-on:19 -> sim-ard:19 -> sim-idle:19 -> xray-off:19 (peak 20)",
+   "owner": "Q1 + Q3 (src/scene/)",
+   "file": "src/scene/materials/ + src/scene/sim/",
+   "fix": "Keep texture count flat <= 24 across every churn step: dispose transient finish/sim materials and keep X-Ray/ShaftXRayRig texture-free."
   },
   {
    "id": "model-dims-bed",
@@ -1709,7 +5517,7 @@
    "desc": "tab-fixtures + toggle-cd400 toggles state, re-renders, zero console errors",
    "ok": true,
    "level": "P1",
-   "detail": "aria-checked false->true, meanAbsDiff=0.25, metrics drawCalls=26 tris=1262 tex=28",
+   "detail": "aria-checked false->true, meanAbsDiff=0.23, metrics drawCalls=26 tris=1270 tex=20",
    "owner": "B1 (src/scene/)",
    "file": "src/scene/",
    "fix": "CD-400 auxiliary COP toggle must mount/unmount the auxiliary panel mesh and update aria-checked without errors."
@@ -1719,7 +5527,7 @@
    "desc": "door-toggle closes then reopens doors cleanly (pixels change and return)",
    "ok": true,
    "level": "P1",
-   "detail": "label \"Doors Open\" -> \"Doors Closed\" -> \"Doors Open\", diff close=7.83, reopen-vs-open=0",
+   "detail": "label \"Doors Open\" -> \"Doors Closed\" -> \"Doors Open\", diff close=6.93, reopen-vs-open=0",
    "owner": "B1 (src/scene/)",
    "file": "src/scene/",
    "fix": "Door animation must move the leaf meshes across the opening and return to the exact open pose; aria-pressed must track state."
@@ -1739,7 +5547,7 @@
    "desc": "Pressing \"h\" hides TopBar & ConfigDock cleanly while CameraBar stays visible; second \"h\" restores them",
    "ok": true,
    "level": "P1",
-   "detail": "hidden: topbar=false, dock=false, camBar={\"rect\":{\"x\":18,\"y\":714,\"w\":92.890625,\"h\":36},\"visible\":true}; restored: topbar={\"x\":12,\"y\":12,\"w\":1342,\"h\":52,\"right\":1354,\"bottom\":64}, dock={\"x\":1014,\"y\":76,\"w\":340,\"h\":680,\"right\":1354,\"bottom\":756}, camBar={\"x\":12,\"y\":670,\"w\":492.5,\"h\":86,\"right\":504.5,\"bottom\":756}",
+   "detail": "hidden: topbar=false, dock=false, camBar={\"rect\":{\"x\":17,\"y\":715,\"w\":86.921875,\"h\":36},\"visible\":true}; restored: topbar={\"x\":12,\"y\":12,\"w\":1342,\"h\":56,\"right\":1354,\"bottom\":68}, dock={\"x\":1034,\"y\":76,\"w\":320,\"h\":680,\"right\":1354,\"bottom\":756}, camBar={\"x\":12,\"y\":670,\"w\":741.5,\"h\":86,\"right\":753.5,\"bottom\":756}",
    "owner": "B2 (src/ui/)",
    "file": "src/",
    "fix": "Toggle presentationMode on \"h\" keydown (ignore when typing or modifier-held) to hide TopBar and ConfigDock while keeping CameraBar mounted and clickable; restore on second press."
@@ -1749,7 +5557,7 @@
    "desc": "All 5 camera presets render distinct non-blank frames",
    "ok": true,
    "level": "P1",
-   "detail": "uniqueHashes=5/5, blankOrFlat=[], luma=[hero-34:178.51, interior-wide:140.02, cop-closeup:140.92, ceiling-detail:131.87, door-lobby:198.76]",
+   "detail": "uniqueHashes=5/5, blankOrFlat=[], luma=[hero-34:173.13, interior-wide:132.58, cop-closeup:135.83, ceiling-detail:144.05, door-lobby:191.06]",
    "owner": "B1 (src/scene/)",
    "file": "src/scene/",
    "fix": "Each preset must move the camera to a distinct, well-lit, non-blank framing."
@@ -1759,7 +5567,7 @@
    "desc": "theme-toggle switches gallery-light <-> boardroom-dark visibly",
    "ok": true,
    "level": "P1",
-   "detail": "label=\"Boardroom Dark\", meanAbsDiff=130.77, luma 164.32 -> 34.84",
+   "detail": "label=\"Boardroom Dark\", meanAbsDiff=128.16, luma 159.48 -> 32.82",
    "owner": "B1 (src/scene/)",
    "file": "src/scene/",
    "fix": "Boardroom-dark must dim/tint the studio lighting and backdrop enough to read as a distinct dark showroom."
@@ -1789,7 +5597,7 @@
    "desc": "Custom side finish (FM088) changes pixels, marks preset custom and offers Revert to JC-002",
    "ok": true,
    "level": "P1",
-   "detail": "meanAbsDiff=3.02, revert=\"Revert to JC-002\", mismatch=\"Front HS-002 → FM088 · Doors HS-002 → FM088\", spec=\"M300 · 1000 kg · 1600×1400 mm · Custom\"",
+   "detail": "meanAbsDiff=4.58, revert=\"Revert to JC-002\", mismatch=\"Front HS-002 → FM088 · Doors HS-002 → FM088\", spec=\"M300 · 1000 kg · 1600×1400 mm · Custom\"",
    "owner": "Lead",
    "file": "src/store/",
    "fix": "Applying a finish outside the preset must set presetId=null, show revert-preset button, and flag front/doors mismatch versus side."
@@ -1809,7 +5617,7 @@
    "desc": "Revert to preset restores side TI-DARK, hides revert control, returns pixels to baseline; mismatched front flags mismatch hint",
    "ok": true,
    "level": "P1",
-   "detail": "afterRevert={\"revert\":false,\"activeTab\":\"tab-walls\",\"spec\":\"M300 · 1000 kg · 1600×1400 mm · JC-002\",\"side\":[\"finish-sideWall-TI-DARK\"],\"mismatch\":\"Front HS-002 → TI-DARK · Doors HS-002 → TI-DARK\"}, revertDiff=0; mismatch-after-front-HS-001=\"Front HS-001 → TI-DARK · Doors HS-002 → TI-DARK\"",
+   "detail": "afterRevert={\"revert\":false,\"activeTab\":\"tab-walls\",\"spec\":\"M300 · 1000 kg · 1600×1400 mm · JC-002\",\"side\":[\"finish-sideWall-TI-DARK\"],\"mismatch\":\"Front HS-002 → TI-DARK · Doors HS-002 → TI-DARK\"}, revertDiff=2.54; mismatch-after-front-HS-001=\"Front HS-001 → TI-DARK · Doors HS-002 → TI-DARK\"",
    "owner": "B2 (src/ui/)",
    "file": "src/ui/",
    "fix": "revert-preset must re-apply the last preset (presetId) and clear custom state; front/door divergence from the side finish must render a visible mismatch hint."
@@ -1839,7 +5647,7 @@
    "desc": "H hides TopBar & dock while CameraBar stays live (key 3 works in presentation); H restores",
    "ok": true,
    "level": "P1",
-   "detail": "presentation={\"hasTopbar\":false,\"hasDock\":false,\"camVisible\":true}, cam via 3=[cam-cop-closeup], luma=141.48; restored topbar={\"x\":12,\"y\":12,\"w\":1342,\"h\":52,\"right\":1354,\"bottom\":64}, dock={\"x\":1014,\"y\":76,\"w\":340,\"h\":680,\"right\":1354,\"bottom\":756}, camBar={\"x\":12,\"y\":670,\"w\":492.5,\"h\":86,\"right\":504.5,\"bottom\":756}",
+   "detail": "presentation={\"hasTopbar\":false,\"hasDock\":false,\"camVisible\":true}, cam via 3=[cam-cop-closeup], luma=131.93; restored topbar={\"x\":12,\"y\":12,\"w\":1342,\"h\":56,\"right\":1354,\"bottom\":68}, dock={\"x\":1034,\"y\":76,\"w\":320,\"h\":680,\"right\":1354,\"bottom\":756}, camBar={\"x\":12,\"y\":670,\"w\":741.5,\"h\":86,\"right\":753.5,\"bottom\":756}",
    "owner": "B2 (src/ui/)",
    "file": "src/ui/",
    "fix": "Presentation mode must unmount TopBar and ConfigDock but keep CameraBar mounted/visible and keyboard shortcuts active; H restores both."
@@ -1859,7 +5667,7 @@
    "desc": "Capacity listbox: Arrow keys move active option, Enter selects (M300 1600 kg = 2000×1500), Escape closes & restores focus to trigger",
    "ok": true,
    "level": "P1",
-   "detail": "{\"lbOpen\":{\"expanded\":\"true\",\"listbox\":true,\"opts\":[\"capacity-m300-630\",\"capacity-m300-800\",\"capacity-m300-1000*\",\"capacity-m300-1600\"],\"focused\":\"capacity-m300-1000\",\"activeDesc\":null},\"lbDown\":\"capacity-m300-1600\",\"lbSelected\":{\"expanded\":\"false\",\"focus\":\"capacity-dropdown\",\"label\":\"1600 kg 2000×1500 mm\",\"m\":{\"drawCalls\":24,\"triangles\":1248,\"textures\":24,\"geometries\":30,\"dpr\":1,\"carWidthM\":2,\"carDepthM\":1.5,\"carHeightM\":2.4},\"spec\":\"M300 · 1600 kg · 2000×1500 mm · JC-002\"},\"lbEsc\":{\"expanded\":\"false\",\"focus\":\"capacity-dropdown\",\"options\":0},\"lbUp1\":\"capacity-m300-1000\",\"lbUp2\":\"capacity-m300-800\"}",
+   "detail": "{\"lbOpen\":{\"expanded\":\"true\",\"listbox\":true,\"opts\":[\"capacity-m300-630\",\"capacity-m300-800\",\"capacity-m300-1000*\",\"capacity-m300-1600\"],\"focused\":\"capacity-m300-1000\",\"activeDesc\":null},\"lbDown\":\"capacity-m300-1600\",\"lbSelected\":{\"expanded\":\"false\",\"focus\":\"capacity-dropdown\",\"label\":\"1600 kg 2000×1500 mm\",\"m\":{\"drawCalls\":24,\"triangles\":1256,\"textures\":19,\"geometries\":31,\"dpr\":1,\"carWidthM\":2,\"carDepthM\":1.5,\"carHeightM\":2.4,\"mechSource\":\"sculta-glb\",\"productMode\":\"elevator\",\"simMode\":\"idle\",\"simPhase\":0,\"escalatorRunning\":false,\"hotspotCount\":8},\"spec\":\"M300 · 1600 kg · 2000×1500 mm · JC-002\"},\"lbEsc\":{\"expanded\":\"false\",\"focus\":\"capacity-dropdown\",\"options\":0},\"lbUp1\":\"capacity-m300-1000\",\"lbUp2\":\"capacity-m300-800\"}",
    "owner": "B2 (src/ui/)",
    "file": "src/ui/",
    "fix": "Manage focus/activedescendant on the capacity listbox with ArrowUp/Down (wrap), Enter/Space to select and Escape to close returning focus to capacity-dropdown."
@@ -1869,7 +5677,7 @@
    "desc": "CD-400 switch is a whole-card button: clicking card body toggles true/false and re-renders auxiliary panel",
    "ok": true,
    "level": "P1",
-   "detail": "aria-checked false->true->false, card=314x97.875, meanAbsDiff=0.24",
+   "detail": "aria-checked false->true->false, card=294x98.875, meanAbsDiff=0.22",
    "owner": "B2 (src/ui/)",
    "file": "src/ui/",
    "fix": "Make the entire CD-400 row a button[role=switch] with aria-checked and an aria-label; clicking anywhere on the card toggles CD-400 and the scene mounts/unmounts the auxiliary COP."
@@ -1889,7 +5697,7 @@
    "desc": "[1366x768 EN] TopBar / ConfigDock / CameraBar do not overlap",
    "ok": true,
    "level": "P1",
-   "detail": "overlaps={\"topbar_dock\":0,\"topbar_camBar\":0,\"dock_camBar\":0}, topbar={\"x\":12,\"y\":12,\"w\":1342,\"h\":52,\"right\":1354,\"bottom\":64}, dock={\"x\":1014,\"y\":76,\"w\":340,\"h\":680,\"right\":1354,\"bottom\":756}, camBar={\"x\":12,\"y\":670,\"w\":492.5,\"h\":86,\"right\":504.5,\"bottom\":756}",
+   "detail": "overlaps={\"topbar_dock\":0,\"topbar_camBar\":0,\"dock_camBar\":0}, topbar={\"x\":12,\"y\":12,\"w\":1342,\"h\":56,\"right\":1354,\"bottom\":68}, dock={\"x\":1034,\"y\":76,\"w\":320,\"h\":680,\"right\":1354,\"bottom\":756}, camBar={\"x\":12,\"y\":670,\"w\":741.5,\"h\":86,\"right\":753.5,\"bottom\":756}",
    "owner": "B2 (src/ui/)",
    "file": "src/ui/",
    "fix": "Reposition or compact TopBar/ConfigDock/CameraBar at this breakpoint so bounding boxes are disjoint and inside the viewport."
@@ -1903,6 +5711,46 @@
    "owner": "Lead",
    "file": "src/",
    "fix": ""
+  },
+  {
+   "id": "layout-p2-cambar-xraysim-1366x768-en",
+   "desc": "[1366x768 EN] CameraBar with X-Ray + sim pills + phase readout fits its pill and never spills into the dock",
+   "ok": true,
+   "level": "P1",
+   "detail": "bar={\"x\":12,\"y\":708,\"w\":584.4,\"h\":48,\"left\":12,\"right\":596.4,\"bottom\":756} scrollW=582 clientW=582 contentRight=591.4 dockLeft=1034",
+   "owner": "Q5/Q6 (src/ui/)",
+   "file": "src/ui/CameraBar.tsx + XRayToolbar.tsx + src/index.css",
+   "fix": "At 1366 with the dock open the CameraBar pill is capped at ~1010 px while its content (6 labeled camera buttons + X-Ray + 2 sim pills + progress rail + %) is ~1043 px, so the progress rail/% stick ~20 px out of the pill and overlap the dock edge. Collapse camera labels to icons whenever X-Ray + sim controls are shown (or at <=1500 px with dock open) and/or shrink the progress rail (w-16 -> w-10) so scrollWidth <= clientWidth and contentRight <= dockLeft."
+  },
+  {
+   "id": "layout-p2-overlap-sim-1366x768-en",
+   "desc": "[1366x768 EN] X-Ray + ARD sim: TopBar / ConfigDock / CameraBar disjoint, in viewport, zero page overflow",
+   "ok": true,
+   "level": "P1",
+   "detail": "overlaps={\"topbar_dock\":0,\"topbar_camBar\":0,\"dock_camBar\":0} scroll=1366x768 vs 1366x768",
+   "owner": "Q6 (src/ui/)",
+   "file": "src/index.css",
+   "fix": "Keep overlays inside the viewport with disjoint boxes while a simulation runs."
+  },
+  {
+   "id": "layout-p2-hotspot-1366x768-en",
+   "desc": "[1366x768 EN] Hotspot drawer replaces tabs inside the dock: no horizontal spill, no overlap",
+   "ok": true,
+   "level": "P1",
+   "detail": "dom={\"drawer\":true,\"inDock\":true,\"spillPx\":0,\"scroll\":{\"sh\":325,\"ch\":325,\"canScroll\":true},\"dockH\":680} overlaps={\"topbar_dock\":0,\"topbar_camBar\":0,\"dock_camBar\":0}",
+   "owner": "Q5 (src/ui/)",
+   "file": "src/ui/HotspotDrawer.tsx + ConfigDock.tsx",
+   "fix": "Keep the hotspot drawer content within the dock padding (wrap long standard codes, truncate the footer close label) so spillPx <= 1."
+  },
+  {
+   "id": "layout-p2-escalator-1366x768-en",
+   "desc": "[1366x768 EN] Escalator mode: zero overflow, dock/CameraBar disjoint, EscalatorTab fits or scrolls cleanly",
+   "ok": true,
+   "level": "P1",
+   "detail": "scroll=1366x768 overlaps={\"topbar_dock\":0,\"topbar_camBar\":0,\"dock_camBar\":0} cam={\"bar\":{\"x\":12,\"y\":710,\"w\":509.1,\"h\":46,\"left\":12,\"right\":521.1,\"bottom\":756},\"sw\":507,\"cw\":507,\"contentLeft\":12,\"contentRight\":516.1,\"dockLeft\":1034,\"vw\":1366,\"vh\":768} dom={\"escTab\":true,\"tabInDock\":true,\"tabSpillPx\":0,\"scroller\":{\"sh\":671,\"ch\":620,\"canScroll\":true},\"tablist\":false,\"tabpanels\":0}",
+   "owner": "Q5/Q6 (src/ui/)",
+   "file": "src/ui/tabs/EscalatorTab.tsx + src/index.css",
+   "fix": "Keep EscalatorTab within the 300-320 px dock (no horizontal spill), let the dock scroller own vertical overflow, and keep the escalator CameraBar single-row inside the free canvas."
   },
   {
    "id": "layout-overflow-1366x768-id",
@@ -1919,7 +5767,7 @@
    "desc": "[1366x768 ID] TopBar / ConfigDock / CameraBar do not overlap",
    "ok": true,
    "level": "P1",
-   "detail": "overlaps={\"topbar_dock\":0,\"topbar_camBar\":0,\"dock_camBar\":0}, topbar={\"x\":12,\"y\":12,\"w\":1342,\"h\":52,\"right\":1354,\"bottom\":64}, dock={\"x\":1014,\"y\":76,\"w\":340,\"h\":680,\"right\":1354,\"bottom\":756}, camBar={\"x\":12,\"y\":670,\"w\":490.4,\"h\":86,\"right\":502.4,\"bottom\":756}",
+   "detail": "overlaps={\"topbar_dock\":0,\"topbar_camBar\":0,\"dock_camBar\":0}, topbar={\"x\":12,\"y\":12,\"w\":1342,\"h\":56,\"right\":1354,\"bottom\":68}, dock={\"x\":1034,\"y\":76,\"w\":320,\"h\":680,\"right\":1354,\"bottom\":756}, camBar={\"x\":12,\"y\":670,\"w\":722,\"h\":86,\"right\":734,\"bottom\":756}",
    "owner": "B2 (src/ui/)",
    "file": "src/ui/",
    "fix": "Reposition or compact TopBar/ConfigDock/CameraBar at this breakpoint so bounding boxes are disjoint and inside the viewport."
@@ -1933,6 +5781,46 @@
    "owner": "Lead",
    "file": "src/",
    "fix": ""
+  },
+  {
+   "id": "layout-p2-cambar-xraysim-1366x768-id",
+   "desc": "[1366x768 ID] CameraBar with X-Ray + sim pills + phase readout fits its pill and never spills into the dock",
+   "ok": true,
+   "level": "P1",
+   "detail": "bar={\"x\":12,\"y\":708,\"w\":609.8,\"h\":48,\"left\":12,\"right\":621.8,\"bottom\":756} scrollW=608 clientW=608 contentRight=616.8 dockLeft=1034",
+   "owner": "Q5/Q6 (src/ui/)",
+   "file": "src/ui/CameraBar.tsx + XRayToolbar.tsx + src/index.css",
+   "fix": "At 1366 with the dock open the CameraBar pill is capped at ~1010 px while its content (6 labeled camera buttons + X-Ray + 2 sim pills + progress rail + %) is ~1043 px, so the progress rail/% stick ~20 px out of the pill and overlap the dock edge. Collapse camera labels to icons whenever X-Ray + sim controls are shown (or at <=1500 px with dock open) and/or shrink the progress rail (w-16 -> w-10) so scrollWidth <= clientWidth and contentRight <= dockLeft."
+  },
+  {
+   "id": "layout-p2-overlap-sim-1366x768-id",
+   "desc": "[1366x768 ID] X-Ray + ARD sim: TopBar / ConfigDock / CameraBar disjoint, in viewport, zero page overflow",
+   "ok": true,
+   "level": "P1",
+   "detail": "overlaps={\"topbar_dock\":0,\"topbar_camBar\":0,\"dock_camBar\":0} scroll=1366x768 vs 1366x768",
+   "owner": "Q6 (src/ui/)",
+   "file": "src/index.css",
+   "fix": "Keep overlays inside the viewport with disjoint boxes while a simulation runs."
+  },
+  {
+   "id": "layout-p2-hotspot-1366x768-id",
+   "desc": "[1366x768 ID] Hotspot drawer replaces tabs inside the dock: no horizontal spill, no overlap",
+   "ok": true,
+   "level": "P1",
+   "detail": "dom={\"drawer\":true,\"inDock\":true,\"spillPx\":0,\"scroll\":{\"sh\":321,\"ch\":321,\"canScroll\":true},\"dockH\":680} overlaps={\"topbar_dock\":0,\"topbar_camBar\":0,\"dock_camBar\":0}",
+   "owner": "Q5 (src/ui/)",
+   "file": "src/ui/HotspotDrawer.tsx + ConfigDock.tsx",
+   "fix": "Keep the hotspot drawer content within the dock padding (wrap long standard codes, truncate the footer close label) so spillPx <= 1."
+  },
+  {
+   "id": "layout-p2-escalator-1366x768-id",
+   "desc": "[1366x768 ID] Escalator mode: zero overflow, dock/CameraBar disjoint, EscalatorTab fits or scrolls cleanly",
+   "ok": true,
+   "level": "P1",
+   "detail": "scroll=1366x768 overlaps={\"topbar_dock\":0,\"topbar_camBar\":0,\"dock_camBar\":0} cam={\"bar\":{\"x\":12,\"y\":710,\"w\":520.8,\"h\":46,\"left\":12,\"right\":532.8,\"bottom\":756},\"sw\":519,\"cw\":519,\"contentLeft\":12,\"contentRight\":527.8,\"dockLeft\":1034,\"vw\":1366,\"vh\":768} dom={\"escTab\":true,\"tabInDock\":true,\"tabSpillPx\":0,\"scroller\":{\"sh\":690,\"ch\":620,\"canScroll\":true},\"tablist\":false,\"tabpanels\":0}",
+   "owner": "Q5/Q6 (src/ui/)",
+   "file": "src/ui/tabs/EscalatorTab.tsx + src/index.css",
+   "fix": "Keep EscalatorTab within the 300-320 px dock (no horizontal spill), let the dock scroller own vertical overflow, and keep the escalator CameraBar single-row inside the free canvas."
   },
   {
    "id": "layout-overflow-1024x768-en",
@@ -1949,7 +5837,7 @@
    "desc": "[1024x768 EN] TopBar / ConfigDock / CameraBar do not overlap",
    "ok": true,
    "level": "P1",
-   "detail": "overlaps={\"topbar_dock\":0,\"topbar_camBar\":0,\"dock_camBar\":0}, topbar={\"x\":12,\"y\":12,\"w\":1000,\"h\":52,\"right\":1012,\"bottom\":64}, dock={\"x\":712,\"y\":76,\"w\":300,\"h\":680,\"right\":1012,\"bottom\":756}, camBar={\"x\":12,\"y\":670,\"w\":492.5,\"h\":86,\"right\":504.5,\"bottom\":756}",
+   "detail": "overlaps={\"topbar_dock\":0,\"topbar_camBar\":0,\"dock_camBar\":0}, topbar={\"x\":12,\"y\":12,\"w\":1000,\"h\":56,\"right\":1012,\"bottom\":68}, dock={\"x\":708,\"y\":76,\"w\":304,\"h\":680,\"right\":1012,\"bottom\":756}, camBar={\"x\":12,\"y\":670,\"w\":294.4,\"h\":86,\"right\":306.4,\"bottom\":756}",
    "owner": "B2 (src/ui/)",
    "file": "src/ui/",
    "fix": "Reposition or compact TopBar/ConfigDock/CameraBar at this breakpoint so bounding boxes are disjoint and inside the viewport."
@@ -1963,6 +5851,46 @@
    "owner": "Lead",
    "file": "src/",
    "fix": ""
+  },
+  {
+   "id": "layout-p2-cambar-xraysim-1024x768-en",
+   "desc": "[1024x768 EN] CameraBar with X-Ray + sim pills + phase readout fits its pill and never spills into the dock",
+   "ok": true,
+   "level": "P1",
+   "detail": "bar={\"x\":12,\"y\":708,\"w\":584.4,\"h\":48,\"left\":12,\"right\":596.4,\"bottom\":756} scrollW=582 clientW=582 contentRight=591.4 dockLeft=708",
+   "owner": "Q5/Q6 (src/ui/)",
+   "file": "src/ui/CameraBar.tsx + XRayToolbar.tsx + src/index.css",
+   "fix": "At 1366 with the dock open the CameraBar pill is capped at ~1010 px while its content (6 labeled camera buttons + X-Ray + 2 sim pills + progress rail + %) is ~1043 px, so the progress rail/% stick ~20 px out of the pill and overlap the dock edge. Collapse camera labels to icons whenever X-Ray + sim controls are shown (or at <=1500 px with dock open) and/or shrink the progress rail (w-16 -> w-10) so scrollWidth <= clientWidth and contentRight <= dockLeft."
+  },
+  {
+   "id": "layout-p2-overlap-sim-1024x768-en",
+   "desc": "[1024x768 EN] X-Ray + ARD sim: TopBar / ConfigDock / CameraBar disjoint, in viewport, zero page overflow",
+   "ok": true,
+   "level": "P1",
+   "detail": "overlaps={\"topbar_dock\":0,\"topbar_camBar\":0,\"dock_camBar\":0} scroll=1024x768 vs 1024x768",
+   "owner": "Q6 (src/ui/)",
+   "file": "src/index.css",
+   "fix": "Keep overlays inside the viewport with disjoint boxes while a simulation runs."
+  },
+  {
+   "id": "layout-p2-hotspot-1024x768-en",
+   "desc": "[1024x768 EN] Hotspot drawer replaces tabs inside the dock: no horizontal spill, no overlap",
+   "ok": true,
+   "level": "P1",
+   "detail": "dom={\"drawer\":true,\"inDock\":true,\"spillPx\":0,\"scroll\":{\"sh\":325,\"ch\":325,\"canScroll\":true},\"dockH\":680} overlaps={\"topbar_dock\":0,\"topbar_camBar\":0,\"dock_camBar\":0}",
+   "owner": "Q5 (src/ui/)",
+   "file": "src/ui/HotspotDrawer.tsx + ConfigDock.tsx",
+   "fix": "Keep the hotspot drawer content within the dock padding (wrap long standard codes, truncate the footer close label) so spillPx <= 1."
+  },
+  {
+   "id": "layout-p2-escalator-1024x768-en",
+   "desc": "[1024x768 EN] Escalator mode: zero overflow, dock/CameraBar disjoint, EscalatorTab fits or scrolls cleanly",
+   "ok": true,
+   "level": "P1",
+   "detail": "scroll=1024x768 overlaps={\"topbar_dock\":0,\"topbar_camBar\":0,\"dock_camBar\":0} cam={\"bar\":{\"x\":12,\"y\":710,\"w\":264,\"h\":46,\"left\":12,\"right\":276,\"bottom\":756},\"sw\":262,\"cw\":262,\"contentLeft\":12,\"contentRight\":271,\"dockLeft\":708,\"vw\":1024,\"vh\":768} dom={\"escTab\":true,\"tabInDock\":true,\"tabSpillPx\":0,\"scroller\":{\"sh\":671,\"ch\":620,\"canScroll\":true},\"tablist\":false,\"tabpanels\":0}",
+   "owner": "Q5/Q6 (src/ui/)",
+   "file": "src/ui/tabs/EscalatorTab.tsx + src/index.css",
+   "fix": "Keep EscalatorTab within the 300-320 px dock (no horizontal spill), let the dock scroller own vertical overflow, and keep the escalator CameraBar single-row inside the free canvas."
   },
   {
    "id": "layout-overflow-1024x768-id",
@@ -1979,7 +5907,7 @@
    "desc": "[1024x768 ID] TopBar / ConfigDock / CameraBar do not overlap",
    "ok": true,
    "level": "P1",
-   "detail": "overlaps={\"topbar_dock\":0,\"topbar_camBar\":0,\"dock_camBar\":0}, topbar={\"x\":12,\"y\":12,\"w\":1000,\"h\":52,\"right\":1012,\"bottom\":64}, dock={\"x\":712,\"y\":76,\"w\":300,\"h\":680,\"right\":1012,\"bottom\":756}, camBar={\"x\":12,\"y\":670,\"w\":490.4,\"h\":86,\"right\":502.4,\"bottom\":756}",
+   "detail": "overlaps={\"topbar_dock\":0,\"topbar_camBar\":0,\"dock_camBar\":0}, topbar={\"x\":12,\"y\":12,\"w\":1000,\"h\":56,\"right\":1012,\"bottom\":68}, dock={\"x\":708,\"y\":76,\"w\":304,\"h\":680,\"right\":1012,\"bottom\":756}, camBar={\"x\":12,\"y\":670,\"w\":294.4,\"h\":86,\"right\":306.4,\"bottom\":756}",
    "owner": "B2 (src/ui/)",
    "file": "src/ui/",
    "fix": "Reposition or compact TopBar/ConfigDock/CameraBar at this breakpoint so bounding boxes are disjoint and inside the viewport."
@@ -1995,21 +5923,281 @@
    "fix": ""
   },
   {
+   "id": "layout-p2-cambar-xraysim-1024x768-id",
+   "desc": "[1024x768 ID] CameraBar with X-Ray + sim pills + phase readout fits its pill and never spills into the dock",
+   "ok": true,
+   "level": "P1",
+   "detail": "bar={\"x\":12,\"y\":708,\"w\":609.8,\"h\":48,\"left\":12,\"right\":621.8,\"bottom\":756} scrollW=608 clientW=608 contentRight=616.8 dockLeft=708",
+   "owner": "Q5/Q6 (src/ui/)",
+   "file": "src/ui/CameraBar.tsx + XRayToolbar.tsx + src/index.css",
+   "fix": "At 1366 with the dock open the CameraBar pill is capped at ~1010 px while its content (6 labeled camera buttons + X-Ray + 2 sim pills + progress rail + %) is ~1043 px, so the progress rail/% stick ~20 px out of the pill and overlap the dock edge. Collapse camera labels to icons whenever X-Ray + sim controls are shown (or at <=1500 px with dock open) and/or shrink the progress rail (w-16 -> w-10) so scrollWidth <= clientWidth and contentRight <= dockLeft."
+  },
+  {
+   "id": "layout-p2-overlap-sim-1024x768-id",
+   "desc": "[1024x768 ID] X-Ray + ARD sim: TopBar / ConfigDock / CameraBar disjoint, in viewport, zero page overflow",
+   "ok": true,
+   "level": "P1",
+   "detail": "overlaps={\"topbar_dock\":0,\"topbar_camBar\":0,\"dock_camBar\":0} scroll=1024x768 vs 1024x768",
+   "owner": "Q6 (src/ui/)",
+   "file": "src/index.css",
+   "fix": "Keep overlays inside the viewport with disjoint boxes while a simulation runs."
+  },
+  {
+   "id": "layout-p2-hotspot-1024x768-id",
+   "desc": "[1024x768 ID] Hotspot drawer replaces tabs inside the dock: no horizontal spill, no overlap",
+   "ok": true,
+   "level": "P1",
+   "detail": "dom={\"drawer\":true,\"inDock\":true,\"spillPx\":0,\"scroll\":{\"sh\":343,\"ch\":343,\"canScroll\":true},\"dockH\":680} overlaps={\"topbar_dock\":0,\"topbar_camBar\":0,\"dock_camBar\":0}",
+   "owner": "Q5 (src/ui/)",
+   "file": "src/ui/HotspotDrawer.tsx + ConfigDock.tsx",
+   "fix": "Keep the hotspot drawer content within the dock padding (wrap long standard codes, truncate the footer close label) so spillPx <= 1."
+  },
+  {
+   "id": "layout-p2-escalator-1024x768-id",
+   "desc": "[1024x768 ID] Escalator mode: zero overflow, dock/CameraBar disjoint, EscalatorTab fits or scrolls cleanly",
+   "ok": true,
+   "level": "P1",
+   "detail": "scroll=1024x768 overlaps={\"topbar_dock\":0,\"topbar_camBar\":0,\"dock_camBar\":0} cam={\"bar\":{\"x\":12,\"y\":710,\"w\":291.3,\"h\":46,\"left\":12,\"right\":303.3,\"bottom\":756},\"sw\":289,\"cw\":289,\"contentLeft\":12,\"contentRight\":298.3,\"dockLeft\":708,\"vw\":1024,\"vh\":768} dom={\"escTab\":true,\"tabInDock\":true,\"tabSpillPx\":0,\"scroller\":{\"sh\":690,\"ch\":620,\"canScroll\":true},\"tablist\":false,\"tabpanels\":0}",
+   "owner": "Q5/Q6 (src/ui/)",
+   "file": "src/ui/tabs/EscalatorTab.tsx + src/index.css",
+   "fix": "Keep EscalatorTab within the 300-320 px dock (no horizontal spill), let the dock scroller own vertical overflow, and keep the escalator CameraBar single-row inside the free canvas."
+  },
+  {
    "id": "embed-mode",
    "desc": "?embed=1 strips TopBar, renders EmbedControls (model/capacity/theme/door/locale) and keeps canvas/presets/cameras/door live",
    "ok": true,
    "level": "P1",
-   "detail": "topbar=null, dom={\"embedControls\":true,\"modelButtons\":true,\"capacitySelect\":true,\"theme\":true,\"door\":true,\"locale\":true,\"topbarBits\":false}, luma=188.59, stdRGB=72.45, presetDiff=6.48, bed=1.4x2.4 (M670 · 1600 kg · 1400×2400 mm · JR-104), themeDiff=127.74, camDiff=104.08, doorDiff=5.6",
+   "detail": "topbar=null, dom={\"embedControls\":true,\"modelButtons\":true,\"capacitySelect\":true,\"theme\":true,\"door\":true,\"locale\":true,\"topbarBits\":false}, luma=182.6, stdRGB=74.69, presetDiff=6.28, bed=1.4x2.4 (M670 · 1600 kg · 1400×2400 mm · JR-104), themeDiff=125.09, camDiff=100.01, doorDiff=5.42",
    "owner": "B2 (src/ui/)",
    "file": "src/ui/",
    "fix": "In embed mode render EmbedControls (model segmented, capacity <select>, theme/door/locale buttons) inside the dock header instead of TopBar; keep preset/camera/door/theme state wired to the same store."
+  },
+  {
+   "id": "embed-mode-p2-1366",
+   "desc": "Embed 1366x768: compact ModeSwitch in EmbedControls, escalator mode + Run/X-Ray live, back to elevator keeps model/capacity",
+   "ok": true,
+   "level": "P1",
+   "detail": "a={\"modeSwitch\":true,\"btnCount\":2,\"btnHeights\":[28,28],\"btnIds\":[\"mode-elevator\",\"mode-escalator\"],\"swRect\":{\"w\":214,\"h\":34},\"topbar\":false} esc={\"escTab\":true,\"runText\":\"Run\",\"xray\":true,\"modeSwitch\":true,\"modelBtns\":false,\"capacity\":false,\"productMode\":\"escalator\",\"hotspotCount\":6,\"readoutText\":\"01 ESCALATOR MODEL FES-302 FES-352 FEH302 Commercial / retail / office podium 02 RISE H H \"} xDiff=1.61 back={\"escTab\":false,\"modelBtns\":true,\"capacity\":true,\"productMode\":\"elevator\",\"topbar\":false} cam={\"bar\":{\"x\":12,\"y\":710,\"w\":509.1,\"h\":46,\"left\":12,\"right\":521.1,\"bottom\":756},\"sw\":507,\"cw\":507,\"contentLeft\":12,\"contentRight\":516.1,\"dockLeft\":1034,\"vw\":1366,\"vh\":768}",
+   "owner": "Q5/Q6 (src/ui/)",
+   "file": "src/ui/EmbedControls.tsx + ModeSwitch.tsx",
+   "fix": "Keep <ModeSwitch compact/> inside EmbedControls, swap model/capacity/door controls for escalator mode, and keep the single CameraBar row inside the free canvas."
+  },
+  {
+   "id": "embed-mode-p2-1024",
+   "desc": "Embed 1024x768: compact ModeSwitch + controls render in the dock header without overflow; escalator mode + Run/X-Ray live",
+   "ok": true,
+   "level": "P1",
+   "detail": "a={\"modeSwitch\":true,\"btnCount\":2,\"btnIds\":[\"mode-elevator\",\"mode-escalator\"],\"btnHeights\":[28,28],\"swRect\":{\"x\":721,\"y\":82.8,\"w\":198,\"h\":34},\"overflowX\":false,\"topbar\":false,\"model\":true,\"capacity\":true,\"theme\":true,\"door\":true,\"locale\":true} esc={\"escTab\":true,\"runText\":\"Run\",\"xray\":true,\"productMode\":\"escalator\",\"hotspotCount\":6,\"readoutText\":\"01 ESCALATOR MODEL FES-302 FES-352 FEH302 Commercial / retail / office podium 02 RISE H H \"} cam={\"bar\":{\"x\":12,\"y\":710,\"w\":264,\"h\":46,\"left\":12,\"right\":276,\"bottom\":756},\"sw\":262,\"cw\":262,\"contentLeft\":12,\"contentRight\":271,\"dockLeft\":708,\"vw\":1024,\"vh\":768} luma=223.2/34.16",
+   "owner": "Q5/Q6 (src/ui/)",
+   "file": "src/ui/EmbedControls.tsx + ModeSwitch.tsx",
+   "fix": "Ensure the compact ModeSwitch + Elevator/Escalator controls fit the 300 px dock header at 1024 with zero overflow and the CameraBar stays inside the free canvas."
+  },
+  {
+   "id": "glb-assets-budget",
+   "desc": "Five mechanical GLBs in public/models/mech (each > 4 KB, total < 1.5 MB)",
+   "ok": true,
+   "level": "P1",
+   "detail": "pm-traction:100.3KB ucmp-brake:44.0KB governor:77.6KB ecom-cabinet:13.5KB seismic-sensor:15.0KB, total=250.4 KB",
+   "owner": "Q2 (tools/forma/)",
+   "file": "public/models/mech/",
+   "fix": "Keep the 5 Sculta GLBs committed under public/models/mech, each > 4 KB and total < 1.5 MB."
+  },
+  {
+   "id": "i18n-keys-parity",
+   "desc": "EN/ID translation tables mirror every key incl. all 47 frozen Pass-2 keys",
+   "ok": true,
+   "level": "P1",
+   "detail": "en=201 id=201 frozen=47; missingId=[] extraId=[] missingFrozen=[]",
+   "owner": "Q6 (src/i18n/)",
+   "file": "src/i18n/translations.ts",
+   "fix": "Add every missing key to both the en and id tables (frozen Pass-2 keys in PASS2_LEAD_CONTRACT §7)."
+  },
+  {
+   "id": "mech-source-glb",
+   "desc": "Idle metrics report mechSource === \"sculta-glb\" (5 Sculta GLBs loaded at startup)",
+   "ok": true,
+   "level": "P1",
+   "detail": "mechSource=sculta-glb drawCalls=24 tris=1256 tex=19 hotspotCount=8",
+   "owner": "Q2 (tools/forma/)",
+   "file": "src/scene/xray/MechAssemblies.tsx",
+   "fix": "Preload all 5 GLBs at module load and flip mechSource to \"sculta-glb\" once loaded; keep procedural-r3f only as the error fallback."
+  },
+  {
+   "id": "xray-hotspot-drawer",
+   "desc": "UI X-Ray toggle + click a projected hotspot pin -> drawer replaces tabs inside the dock (0 tabpanel/.escalator-tab); prev/next/close return to tabs; Esc closes drawer first",
+   "ok": true,
+   "level": "P1",
+   "detail": "xray pressed false->true, dXray=17.04, pills=[\"ARD Blackout\",\"Seismic EN 81-77\"]; pin@759.6,387.5 -> drawer=true inDock=true title=\"E-COM All-in-One VVVF Controller\" counter=1/8 tabpanels=0 escTabs=0 panelRole=region; next=2/8 \"PM Synchronous Gearless Traction Machine\"; prev=1/8; closed={\"drawer\":false,\"tablist\":true,\"tabpanels\":1,\"tabs\":5,\"tabpanelInDock\":true}; esc=true->false, tablist=true, xray=true",
+   "owner": "Q5 (src/ui/) + Q2 HotspotMarkers",
+   "file": "src/ui/HotspotDrawer.tsx + ConfigDock.tsx + XRayToolbar.tsx",
+   "fix": "Clicking an X-Ray pin must open HotspotDrawer inside the dock in place of tabs; prev/next wrap around 8 hotspots, close/Esc restores the tablist; keep HotspotMarkers hit spheres clickable in xray-full."
+  },
+  {
+   "id": "ard-sim",
+   "desc": "ARD Blackout via UI pill: simPhase > 0 at ~2.5 s, monotonic, reaches 1 by <=10 s (8.0 s wall-clock), pixels change mid-sim; Esc resets to idle keeping X-Ray on",
+   "ok": false,
+   "level": "P1",
+   "detail": "clickMs=119, near2.5s={\"t\":2.48,\"pct\":0,\"phase\":0,\"mode\":\"ard\"}, mid=0.349@2.91s diff=1.62, final={\"t\":9.97,\"phase\":1,\"mode\":\"ard\",\"dc\":45,\"tris\":17410,\"tx\":19}, monotonic=true, after={\"simMode\":\"idle\",\"simPhase\":0,\"dc\":40,\"tris\":17394,\"tx\":19}, afterXray=true; samples=0.13s:0 0.89s:0 1.53s:0 2.07s:0 2.48s:0 2.63s:0",
+   "owner": "Q3 (src/scene/sim/)",
+   "file": "src/scene/sim/SimController.tsx + ArdSequence.tsx",
+   "fix": "ARD must run wall-clock 0->1 over 8.0 s, publish phase on each frame, render the emergency sequence, and reset to idle/0 on Escape while leaving X-Ray on."
+  },
+  {
+   "id": "seismic-sim",
+   "desc": "Seismic EN 81-77 via UI pill: simPhase > 0 at ~2.5 s, monotonic, reaches 1 by <=10 s, pixels change mid-sim; Esc resets; setSimMode() with X-Ray off forces X-Ray on",
+   "ok": true,
+   "level": "P1",
+   "detail": "clickMs=2044, near2.5s={\"t\":2.45,\"pct\":7,\"phase\":0.07,\"mode\":\"seismic\"}, mid=0.772@7.73s diff=1.23, final={\"t\":11.97,\"phase\":1,\"mode\":\"seismic\",\"dc\":46,\"tris\":17942,\"tx\":19}, monotonic=true, after={\"simMode\":\"idle\",\"simPhase\":0,\"dc\":40,\"tris\":17394,\"tx\":19}, afterXray=true; forcedOn={\"xray\":\"true\",\"simMode\":\"ard\",\"phase\":0} (xrayOffBefore=false); forcedAfter={\"simMode\":\"idle\",\"phase\":0,\"xray\":\"true\"}; samples=2.06s:0.07 2.45s:0.07 2.69s:0.07 3.2s:0.07 3.72s:0.07 4.24s:0.07 4.81s:0.36 5.45s:0.36 6.32s:0.59 6.95s:0.59 7.54s:0.59",
+   "owner": "Q3 (src/scene/sim/)",
+   "file": "src/scene/sim/SimController.tsx + SeismicSequence.tsx",
+   "fix": "Seismic must run wall-clock 0->1 over 8.0 s, render P/S-wave sequence + egress, reset on Esc, and force xrayMode on when selected from an X-Ray-off state."
+  },
+  {
+   "id": "hotspot-counts",
+   "desc": "Hotspot catalog counts (14 total: 8 elevator / 6 escalator) match hotspotCount metric per product mode",
+   "ok": true,
+   "level": "P1",
+   "detail": "{\"catalogTotal\":14,\"catalogElevator\":8,\"catalogEscalator\":6,\"metricElevator\":8,\"metricEscalator\":6}",
+   "owner": "Lead",
+   "file": "src/data/sjecCatalog.json + src/scene/DebugBridge.tsx",
+   "fix": "Expose all 14 Permenaker/EN hotspots (8 elevator, 6 escalator) through getHotspotsByProduct and report the per-mode count in hotspotCount."
+  },
+  {
+   "id": "escalator-default-paused",
+   "desc": "Escalator mode via UI: paused on load (running=false), EscalatorTab in dock with zero tablist/tabpanel, FES-302 12438 mm / 1237 mm readouts, Run button + 3 esc cameras, elevator-only TopBar controls removed",
+   "ok": false,
+   "level": "P1",
+   "detail": "metrics={\"mode\":\"escalator\",\"running\":false,\"hc\":6,\"dc\":18,\"tris\":19036,\"tx\":9}; dom={\"escTab\":true,\"inDock\":true,\"tablist\":false,\"runText\":\"Run\",\"dockRunText\":\"Run\",\"readouts\":{\"truss length l\":\"12,438 mm\",\"outer width\":\"1,237 mm\",\"incline angle\":\"30°\",\"step count\":\"≈ 12\"},\"badge\":\"FES-302 · H 4,500 mm · L 12,438 mm\",\"cams\":[{\"id\":\"cam-esc-hero\",\"pressed\":\"true\",\"label\":\"Escalator Hero\",\"aria\":\"Escalator Hero\"},{\"id\":\"cam-esc-truss\",\"pressed\":\"false\",\"label\":\"Truss X-Ray\",\"aria\":\"Truss X-Ray\"},{\"id\":\"cam-esc-comb\",\"pressed\":\"false\",\"label\":\"Comb & Deck\",\"aria\":\"Comb & Deck\"}],\"topbarModelRail\":false,\"topbarDoor\":false}",
+   "owner": "Q4/Q5 (src/ui/ + src/scene/escalator/)",
+   "file": "src/ui/tabs/EscalatorTab.tsx + ModeSwitch.tsx + ConfigDock.tsx",
+   "fix": "Default escalatorConfig.running=false; ConfigDock must render EscalatorTab (no tablist/tabpanel); readouts use L=aa+cc*H+bb and outer width 837/1037/1237 mm for 600/800/1000 mm; Run/Pause in CameraBar + dock."
+  },
+  {
+   "id": "escalator-run-motion",
+   "desc": "UI Run sets escalatorRunning=true and animates steps (canvas pixels change over ~1 s); Pause freezes them (two frames identical within noise)",
+   "ok": false,
+   "level": "P1",
+   "detail": "running=true text=\"Run\"->\"Pause\"->\"Run\", paused=false, dRun(run vs run+1.1s)=0.13, dRunVsPaused=0.6, dStop(paused)=0.34",
+   "owner": "Q4 (src/scene/escalator/)",
+   "file": "src/scene/escalator/EscalatorSteps.tsx + EscalatorRig.tsx",
+   "fix": "While running, EscalatorSteps must advance steps and invalidate every frame; when paused it must early-return so no frames are rendered (two paused frames identical)."
+  },
+  {
+   "id": "escalator-config-math",
+   "desc": "Escalator configurator: FES-352/FEH302 + rise 4500->6000 recompute UI Truss length L (12,438 / 11,165 / 13,307 / 15,272 / 12,674 mm) and outer width 837/1,037/1,237 mm; 3D pixels update",
+   "ok": true,
+   "level": "P1",
+   "detail": "seq=FES-302@4500: L=12,438 mm W=1,237 mm badge=\"FES-302 · H 4,500 mm · L 12,438 mm\" | FES-352@4500: L=11,165 mm W=1,237 mm badge=\"FES-352 · H 4,500 mm · L 11,165 mm\" | FES-352@6000: L=13,307 mm W=1,237 mm badge=\"FES-352 · H 6,000 mm · L 13,307 mm\" | FEH302@6000: L=15,272 mm W=1,237 mm badge=\"FEH302 · H 6,000 mm · L 15,272 mm\" | FEH302@4500: L=12,674 mm W=1,237 mm badge=\"FEH302 · H 4,500 mm · L 12,674 mm\" | FES-302@4500 W600: L=12,438 mm W=837 mm badge=\"FES-302 · H 4,500 mm · L 12,438 mm\" | FES-302@4500 W800: L=12,438 mm W=1,037 mm badge=\"FES-302 · H 4,500 mm · L 12,438 mm\" | FES-302@4500 W1000: L=12,438 mm W=1,237 mm badge=\"FES-302 · H 4,500 mm · L 12,438 mm\"; dModel=4.07, dWidth(600 vs 1000)=3.72, dWidth(800 vs 1000)=2.11",
+   "owner": "Q5 + Q4 (catalog/escalatorMath)",
+   "file": "src/ui/tabs/EscalatorTab.tsx + src/data/catalog.ts + src/scene/escalator/",
+   "fix": "Truss length readout must come from computeEscalatorLengthMm(modelId, riseMm) and outer width from outerWidthForStepWidth(stepWidthMm); range changes must patch riseMm (clamped 3000-9000, step 50) and rebuild the 3D rig."
+  },
+  {
+   "id": "escalator-ui-controls",
+   "desc": "Escalator balustrade cards (Slim Glass / Inclined SS) and Skirt/Comb LED switches toggle state and re-render the 3D rig",
+   "ok": true,
+   "level": "P2",
+   "detail": "bal: inclinedSs=true dBal=2.57; skirtLED true->false d=0.06; combLED true->false d=0.06",
+   "owner": "Q4 + Q5 (src/ui/)",
+   "file": "src/ui/tabs/EscalatorTab.tsx + src/scene/escalator/EscalatorBalustrade.tsx",
+   "fix": "Wire balustrade/LED switches to patchEscalatorConfig and reflect aria-pressed/aria-checked; geometry/material must visibly update."
+  },
+  {
+   "id": "escalator-xray",
+   "desc": "Escalator X-Ray via UI: reveals truss (canvas pixels change), EscalatorTab stays, drawCalls<=50 & textures<=24; esc-truss camera renders a distinct frame",
+   "ok": true,
+   "level": "P1",
+   "detail": "xray=true dEscX=1.61 dc=22 tris=22120 tx=9; truss: diff=14.6 luma=225.71/32.98 dc=22 tris=22120; off=false",
+   "owner": "Q4 + Q2 (src/scene/)",
+   "file": "src/scene/escalator/EscalatorTruss.tsx + EscalatorBalustrade.tsx + src/ui/XRayToolbar.tsx",
+   "fix": "xrayMode in escalator mode must fade cladding so the truss lattice reads, keep draw calls <= 50 and textures <= 24, show the 6 hotspot pins and keep the EscalatorTab mounted."
+  },
+  {
+   "id": "escalator-hotspot",
+   "desc": "Escalator X-Ray hotspot drawer: 1/6 counter, replaces EscalatorTab inside dock, Next advances, Close restores EscalatorTab (zero tablist)",
+   "ok": true,
+   "level": "P1",
+   "detail": "open={\"drawer\":true,\"inDock\":true,\"escTab\":false,\"counter\":\"2/6\",\"text\":\"ENGINEERING HOTSPOT 2 / 6 Comb Plates & Comb-Line Safety Switch STANDARD REFERENCE EN 115-1 §5.3.3 · §5.11.2 ·\"}; next={\"title\":\"Anti-Climb & Anti-Slide Balustrade Guards\",\"counter\":\"3/6\"}; closed={\"drawer\":false,\"escTab\":true,\"tablists\":0}; dc=24",
+   "owner": "Q2 + Q5 (src/ui/ + src/scene/xray/)",
+   "file": "src/ui/HotspotDrawer.tsx + src/scene/xray/HotspotMarkers.tsx",
+   "fix": "Escalator pins must open the same HotspotDrawer with the 6 escalator hotspots, wrap-around nav and close returning to the EscalatorTab."
+  },
+  {
+   "id": "keyboard-p2",
+   "desc": "Keys: X toggles X-Ray; E switches Elevator<->Escalator (camera resets, tablist/EscalatorTab swap); Space toggles escalator Run when target is non-interactive; 1-3 pick esc-hero/truss/comb in escalator; Esc stops sim",
+   "ok": true,
+   "level": "P1",
+   "detail": "{\"kbXOn\":\"true\",\"kbXOff\":\"false\",\"kbSpaceRun\":true,\"kbSpacePause\":false,\"kbEsc2\":[\"cam-esc-truss\"],\"kbEsc3\":[\"cam-esc-comb\"],\"kbEsc1\":[\"cam-esc-hero\"],\"back\":{\"productMode\":\"elevator\",\"cam\":[\"cam-hero-34\"],\"tablist\":true,\"escTab\":false},\"kbElevXOn\":\"true\",\"kbSimBefore\":{\"simMode\":\"ard\",\"simPhase\":0},\"kbSimAfter\":{\"simMode\":\"idle\",\"simPhase\":0},\"kbXAfterEsc\":\"true\",\"kbElevXOff\":\"false\"}",
+   "owner": "Lead + Q5 (src/App.tsx)",
+   "file": "src/App.tsx",
+   "fix": "Bind X/E/Space/Esc in the global keydown handler (modifier-safe, ignore inputs; Space only in escalator mode when the focused target is not interactive) and map 1-3 to ESCALATOR_CAMERA_IDS in escalator mode."
+  },
+  {
+   "id": "presentation-single-row",
+   "desc": "Presentation mode: one bottom pill row only — CameraBar+XRayToolbar share a single pill (X-Ray + sim pills in elevator; Run in escalator), never a second bar; H restores",
+   "ok": true,
+   "level": "P1",
+   "detail": "elev={\"camBar\":{\"x\":12,\"y\":708,\"w\":575.4,\"h\":48,\"left\":12,\"right\":587.4,\"bottom\":756},\"toolbar\":{\"x\":228,\"y\":713,\"w\":354.4,\"h\":38,\"left\":228,\"right\":582.4,\"bottom\":751},\"bottomBars\":[\"ui-panel camera-bar animate-fade-in pointer-even\"],\"inside\":true,\"sw\":573,\"cw\":573,\"xray\":true,\"sim\":true}; esc={\"camBar\":{\"x\":12,\"y\":710,\"w\":509.1,\"h\":46,\"left\":12,\"right\":521.1,\"bottom\":756},\"toolbar\":{\"x\":374.1,\"y\":717,\"w\":142,\"h\":32,\"left\":374.1,\"right\":516.1,\"bottom\":749},\"bottomBars\":[\"ui-panel camera-bar animate-fade-in pointer-even\"],\"inside\":true,\"run\":true,\"escTab\":false}",
+   "owner": "Q5/Q6 (src/ui/)",
+   "file": "src/ui/CameraBar.tsx + XRayToolbar.tsx + AppShell.tsx",
+   "fix": "Keep XRayToolbar inline inside the CameraBar <nav> pill in presentation mode for both product modes; never render a second floating toolbar row."
+  },
+  {
+   "id": "i18n-p2-ui-parity",
+   "desc": "Bahasa Indonesia Pass-2 UI: sim pills, X-Ray aria, hotspot drawer strings, EscalatorTab labels, Jalankan/Jeda toggle; zero raw translation keys",
+   "ok": true,
+   "level": "P1",
+   "detail": "pills=[\"Listrik Padam ARD\",\"Seismik EN 81-77\"]; drawer close=\"Tutup titik\" dock=\"Titik Rekayasa\"; esc Run: Jalankan->Jeda->Jalankan; markers=11/11 [konfigurator eskalator, model eskalator, ketinggian h, lebar anak tangga, kaca ramping, ss miring, led skirt, led sisir, gerak anak tangga, jalankan, berhenti]; rawKeys=[]",
+   "owner": "Q5 + Q6 (src/i18n/ + src/ui/)",
+   "file": "src/i18n/translations.ts + src/ui/**",
+   "fix": "Mirror every Pass-2 string in id (Listrik Padam ARD, Seismik EN 81-77, Jalankan/Jeda, Titik Rekayasa, etc.) and never render raw keys."
+  },
+  {
+   "id": "p2-budget-drawcalls",
+   "desc": "drawCalls within budget on every Pass-2 state (<=45 elevator idle / <=50 X-Ray, sim, hotspot, escalator)",
+   "ok": true,
+   "level": "P1",
+   "detail": "elevator-idle:24/45 elevator-xray:40/50 elevator-hotspot-active:42/50 elevator-ard-active:45/50 elevator-seismic-active:46/50 escalator-paused:18/50 escalator-running:18/50 escalator-paused-after-run:18/50 escalator-xray:22/50 escalator-hotspot:24/50 escalator-xray-truss:22/50",
+   "owner": "Q1/Q2/Q3/Q4",
+   "file": "src/scene/",
+   "fix": "Keep every Pass-2 state inside the draw-call budget (idle 24, X-Ray 40, hotspot 42, ARD 45, Seismic 46, escalator 22-24 measured)."
+  },
+  {
+   "id": "p2-budget-triangles",
+   "desc": "triangles <= 120000 on every Pass-2 state",
+   "ok": true,
+   "level": "P1",
+   "detail": "elevator-idle:1256 elevator-xray:17394 elevator-hotspot-active:17554 elevator-ard-active:17410 elevator-seismic-active:17942 escalator-paused:19036 escalator-running:19036 escalator-paused-after-run:19036 escalator-xray:22120 escalator-hotspot:22280 escalator-xray-truss:22120",
+   "owner": "Q1-Q4",
+   "file": "src/scene/",
+   "fix": "Reduce segment counts / merge meshes so no Pass-2 state exceeds 120k triangles."
+  },
+  {
+   "id": "p2-budget-textures",
+   "desc": "textures <= 24 on every Pass-2 state (X-Ray, ARD, Seismic, hotspot, escalator)",
+   "ok": true,
+   "level": "P1",
+   "detail": "elevator-idle:19 elevator-xray:19 elevator-hotspot-active:19 elevator-ard-active:19 elevator-seismic-active:19 escalator-paused:9 escalator-running:9 escalator-paused-after-run:9 escalator-xray:9 escalator-hotspot:9 escalator-xray-truss:9",
+   "owner": "Q1-Q4",
+   "file": "src/scene/",
+   "fix": "Keep every Pass-2 state texture-free or reuse cached textures so live GPU textures never exceed 24."
+  },
+  {
+   "id": "vt1-ceiling-sc503-framing",
+   "desc": "VT-1: ceiling-detail SC-503 — all 4 square LEDs + full plate inside y 76..560, clear of TopBar/dock (scene-derived projection + pass/ fail screenshot pixel confirmation)",
+   "ok": true,
+   "level": "P1",
+   "detail": "projected frame y 135.0..514.5, plate y 160.6..491.4 x 341.4..706.4; LEDs y=[472.0, 404.5, 182.9, 258.2]; TopBar bottom=68, dock left=1034; pixel warm-plate bbox x 359..689, y 178..475 (count 66753); normal-vs-presentation bbox delta ok=true; LED probes meanL=[220.7, 231.9, 234.2, 227.6] maxL=[248, 244, 246, 248]; clipped-white 2.36% (presentation) / 1.94% (normal)",
+   "owner": "Q1 (src/scene/)",
+   "file": "src/scene/CameraRig.tsx + src/scene/elevator/CeilingAssembly.tsx",
+   "fix": "Keep ceiling-detail framing the full SC-503 plate + 4 square LEDs inside y 76..560 clear of TopBar/dock; use the projection + warm-diffuser bbox method in this check to validate any camera tweak."
   },
   {
    "id": "shot-01-hero-jc002-light.png",
    "desc": "Screenshot 01-hero-jc002-light.png non-blank 3D render",
    "ok": true,
    "level": "P0",
-   "detail": "meanLuma=186.84, stdRGB=71.94, lumaBins=28",
+   "detail": "meanLuma=181.88, stdRGB=72.51, lumaBins=28",
    "owner": "B1 (src/scene/)",
    "file": "src/scene/",
    "fix": "Fix this preset/camera framing so the 3D render is visible and well exposed."
@@ -2019,7 +6207,7 @@
    "desc": "Screenshot 02-luxury-jr104-dark.png non-blank 3D render",
    "ok": true,
    "level": "P0",
-   "detail": "meanLuma=31.39, stdRGB=33.23, lumaBins=27",
+   "detail": "meanLuma=33.58, stdRGB=34.53, lumaBins=28",
    "owner": "B1 (src/scene/)",
    "file": "src/scene/",
    "fix": "Fix this preset/camera framing so the 3D render is visible and well exposed."
@@ -2029,7 +6217,7 @@
    "desc": "Screenshot 03-interior-jh001.png non-blank 3D render",
    "ok": true,
    "level": "P0",
-   "detail": "meanLuma=120.96, stdRGB=55.34, lumaBins=28",
+   "detail": "meanLuma=111.01, stdRGB=55.47, lumaBins=29",
    "owner": "B1 (src/scene/)",
    "file": "src/scene/",
    "fix": "Fix this preset/camera framing so the 3D render is visible and well exposed."
@@ -2039,7 +6227,7 @@
    "desc": "Screenshot 04-cop-closeup.png non-blank 3D render",
    "ok": true,
    "level": "P0",
-   "detail": "meanLuma=132.94, stdRGB=65.58, lumaBins=30",
+   "detail": "meanLuma=127.73, stdRGB=60.53, lumaBins=30",
    "owner": "B1 (src/scene/)",
    "file": "src/scene/",
    "fix": "Fix this preset/camera framing so the 3D render is visible and well exposed."
@@ -2049,7 +6237,7 @@
    "desc": "Screenshot 05-ceiling-sc503-id.png non-blank 3D render",
    "ok": true,
    "level": "P0",
-   "detail": "meanLuma=120.1, stdRGB=87.46, lumaBins=32",
+   "detail": "meanLuma=136.06, stdRGB=76, lumaBins=32",
    "owner": "B1 (src/scene/)",
    "file": "src/scene/",
    "fix": "Fix this preset/camera framing so the 3D render is visible and well exposed."
@@ -2059,10 +6247,120 @@
    "desc": "Screenshot 06-ipad-1024x768.png non-blank 3D render",
    "ok": true,
    "level": "P0",
-   "detail": "meanLuma=170.86, stdRGB=76.72, lumaBins=28",
+   "detail": "meanLuma=166.13, stdRGB=76.94, lumaBins=28",
    "owner": "B1 (src/scene/)",
    "file": "src/scene/",
    "fix": "Fix this preset/camera framing so the 3D render is visible and well exposed."
+  },
+  {
+   "id": "shot-p2-01-hero-light-elevator.png",
+   "desc": "Pass-2 screenshot 01-hero-light-elevator.png: non-blank 3D render + intended Pass-2 state",
+   "ok": true,
+   "level": "P0",
+   "detail": "meanLuma=181.88, stdRGB=72.51, bins=28; state={\"theme\":\"Gallery Light\",\"preset\":[\"preset-JC-002\"],\"cam\":[\"cam-hero-34\"],\"mode\":\"elevator\",\"xray\":\"false\",\"sim\":\"idle\",\"phase\":0,\"running\":false,\"drawer\":\"none\",\"title\":null,\"counter\":null,\"badge\":\"M300 · 1000 kg · 1600×1400 mm · JC-002\"}; verify={\"ok\":true}",
+   "owner": "Lead",
+   "file": "verify/playwright-critic.mjs",
+   "fix": "Fix this Pass-2 screenshot state so it captures the intended view with a non-blank, well-exposed render."
+  },
+  {
+   "id": "shot-p2-02-hero-dark-luxury.png",
+   "desc": "Pass-2 screenshot 02-hero-dark-luxury.png: non-blank 3D render + intended Pass-2 state",
+   "ok": true,
+   "level": "P0",
+   "detail": "meanLuma=33.58, stdRGB=34.53, bins=28; state={\"theme\":\"Boardroom Dark\",\"preset\":[\"preset-JR-104\"],\"cam\":[\"cam-hero-34\"],\"mode\":\"elevator\",\"xray\":\"false\",\"sim\":\"idle\",\"phase\":0,\"running\":false,\"drawer\":\"none\",\"title\":null,\"counter\":null,\"badge\":\"M300 · 1000 kg · 1600×1400 mm · JR-104\"}; verify={\"ok\":true}",
+   "owner": "Lead",
+   "file": "verify/playwright-critic.mjs",
+   "fix": "Fix this Pass-2 screenshot state so it captures the intended view with a non-blank, well-exposed render."
+  },
+  {
+   "id": "shot-p2-03-interior-jh001.png",
+   "desc": "Pass-2 screenshot 03-interior-jh001.png: non-blank 3D render + intended Pass-2 state",
+   "ok": true,
+   "level": "P0",
+   "detail": "meanLuma=110.86, stdRGB=55.33, bins=29; state={\"theme\":\"Gallery Light\",\"preset\":[\"preset-JH-001\"],\"cam\":[\"cam-interior-wide\"],\"mode\":\"elevator\",\"xray\":\"false\",\"sim\":\"idle\",\"phase\":0,\"running\":false,\"drawer\":\"none\",\"title\":null,\"counter\":null,\"badge\":\"M300 · 1000 kg · 1600×1400 mm · JH-001\"}; verify={\"ok\":true}",
+   "owner": "Lead",
+   "file": "verify/playwright-critic.mjs",
+   "fix": "Fix this Pass-2 screenshot state so it captures the intended view with a non-blank, well-exposed render."
+  },
+  {
+   "id": "shot-p2-04-cop-closeup.png",
+   "desc": "Pass-2 screenshot 04-cop-closeup.png: non-blank 3D render + intended Pass-2 state",
+   "ok": true,
+   "level": "P0",
+   "detail": "meanLuma=127.48, stdRGB=60.45, bins=30; state={\"theme\":\"Gallery Light\",\"preset\":[\"preset-JR-104\"],\"cam\":[\"cam-cop-closeup\"],\"mode\":\"elevator\",\"xray\":\"false\",\"sim\":\"idle\",\"phase\":0,\"running\":false,\"drawer\":\"none\",\"title\":null,\"counter\":null,\"badge\":\"M300 · 1000 kg · 1600×1400 mm · JR-104\"}; verify={\"ok\":true}",
+   "owner": "Lead",
+   "file": "verify/playwright-critic.mjs",
+   "fix": "Fix this Pass-2 screenshot state so it captures the intended view with a non-blank, well-exposed render."
+  },
+  {
+   "id": "shot-p2-05-ceiling-sc503.png",
+   "desc": "Pass-2 screenshot 05-ceiling-sc503.png: non-blank 3D render + intended Pass-2 state",
+   "ok": true,
+   "level": "P0",
+   "detail": "meanLuma=135.79, stdRGB=75.81, bins=32; state={\"theme\":\"Gallery Light\",\"preset\":[\"preset-JC-103\"],\"cam\":[\"cam-ceiling-detail\"],\"mode\":\"elevator\",\"xray\":\"false\",\"sim\":\"idle\",\"phase\":0,\"running\":false,\"drawer\":\"none\",\"title\":null,\"counter\":null,\"badge\":\"M300 · 1000 kg · 1600×1400 mm · JC-103\"}; verify={\"ok\":true}",
+   "owner": "Lead",
+   "file": "verify/playwright-critic.mjs",
+   "fix": "Fix this Pass-2 screenshot state so it captures the intended view with a non-blank, well-exposed render."
+  },
+  {
+   "id": "shot-p2-06-elevator-xray-hotspot-drawer.png",
+   "desc": "Pass-2 screenshot 06-elevator-xray-hotspot-drawer.png: non-blank 3D render + intended Pass-2 state",
+   "ok": true,
+   "level": "P0",
+   "detail": "meanLuma=201.04, stdRGB=50.64, bins=28; state={\"theme\":\"Gallery Light\",\"preset\":[],\"cam\":[\"cam-xray-full\"],\"mode\":\"elevator\",\"xray\":\"true\",\"sim\":\"idle\",\"phase\":0,\"running\":false,\"drawer\":\"inDock\",\"title\":\"PM Synchronous Gearless Traction Machine\",\"counter\":\"2/8\",\"badge\":\"M300 · 1000 kg · 1600×1400 mm · JC-002\"}; verify={\"ok\":true}",
+   "owner": "Lead",
+   "file": "verify/playwright-critic.mjs",
+   "fix": "Fix this Pass-2 screenshot state so it captures the intended view with a non-blank, well-exposed render."
+  },
+  {
+   "id": "shot-p2-07-ard-mid-sim.png",
+   "desc": "Pass-2 screenshot 07-ard-mid-sim.png: ard mid-simulation (doors open / egress visible) non-blank 3D render",
+   "ok": true,
+   "level": "P0",
+   "detail": "meanLuma=201.54, stdRGB=50.3; trigger=0.720@8.98s; captured simMode=ard simPhase=1 xray=true dc=45 tx=19 tris=17410",
+   "owner": "Q3 (src/scene/sim/)",
+   "file": "src/scene/sim/ArdSequence.tsx + SeismicSequence.tsx",
+   "fix": "Capture 07-ard-mid-sim.png while ard simPhase is in the 0.7-0.95 window so doors/egress/S-wave instrumentation are visible."
+  },
+  {
+   "id": "shot-p2-08-seismic-mid-sim.png",
+   "desc": "Pass-2 screenshot 08-seismic-mid-sim.png: seismic mid-simulation (doors open / egress visible) non-blank 3D render",
+   "ok": true,
+   "level": "P0",
+   "detail": "meanLuma=200.72, stdRGB=51.06; trigger=0.730@6.48s; captured simMode=seismic simPhase=1 xray=true dc=46 tx=19 tris=17942",
+   "owner": "Q3 (src/scene/sim/)",
+   "file": "src/scene/sim/ArdSequence.tsx + SeismicSequence.tsx",
+   "fix": "Capture 08-seismic-mid-sim.png while seismic simPhase is in the 0.7-0.95 window so doors/egress/S-wave instrumentation are visible."
+  },
+  {
+   "id": "shot-p2-09-escalator-hero.png",
+   "desc": "Pass-2 screenshot 09-escalator-hero.png: non-blank 3D render + intended Pass-2 state",
+   "ok": true,
+   "level": "P0",
+   "detail": "meanLuma=216.38, stdRGB=40.88, bins=31; state={\"theme\":\"Gallery Light\",\"preset\":[],\"cam\":[\"cam-esc-hero\"],\"mode\":\"escalator\",\"xray\":\"false\",\"sim\":\"idle\",\"phase\":0,\"running\":false,\"drawer\":\"none\",\"title\":null,\"counter\":null,\"badge\":\"FES-302 · H 4,500 mm · L 12,438 mm\"}; verify={\"ok\":true}",
+   "owner": "Lead",
+   "file": "verify/playwright-critic.mjs",
+   "fix": "Fix this Pass-2 screenshot state so it captures the intended view with a non-blank, well-exposed render."
+  },
+  {
+   "id": "shot-p2-10-ipad-1024x768-escalator-xray.png",
+   "desc": "Pass-2 screenshot 10-ipad-1024x768-escalator-xray.png: non-blank 3D render + intended Pass-2 state",
+   "ok": true,
+   "level": "P0",
+   "detail": "meanLuma=221.27, stdRGB=33.46, bins=28; state={\"theme\":\"Gallery Light\",\"preset\":[],\"cam\":[\"cam-esc-hero\"],\"mode\":\"escalator\",\"xray\":\"true\",\"sim\":\"idle\",\"phase\":0,\"running\":false,\"drawer\":\"none\",\"title\":null,\"counter\":null,\"badge\":\"FES-302 · H 4,500 mm · L 12,438 mm\"}; verify={\"ok\":true}",
+   "owner": "Lead",
+   "file": "verify/playwright-critic.mjs",
+   "fix": "Fix this Pass-2 screenshot state so it captures the intended view with a non-blank, well-exposed render."
+  },
+  {
+   "id": "screenshots-pass2-set",
+   "desc": "verify/screenshots-pass2 contains EXACTLY the 10 fresh Pass-2 PNGs",
+   "ok": true,
+   "level": "P1",
+   "detail": "count=10 [01-hero-light-elevator.png, 02-hero-dark-luxury.png, 03-interior-jh001.png, 04-cop-closeup.png, 05-ceiling-sc503.png, 06-elevator-xray-hotspot-drawer.png, 07-ard-mid-sim.png, 08-seismic-mid-sim.png, 09-escalator-hero.png, 10-ipad-1024x768-escalator-xray.png]",
+   "owner": "V1",
+   "file": "verify/screenshots-pass2/",
+   "fix": "Capture exactly the 10 specified screenshots in verify/screenshots-pass2 (clean stale PNGs before the run)."
   },
   {
    "id": "console-errors",
@@ -2077,46 +6375,100 @@
  ],
  "visualTickets": [
   {
-   "id": "VT-1-ceiling-top-clipped",
+   "id": "V2-01",
    "level": "P2",
-   "title": "ceiling-detail still tucks the SC-503 top edge behind TopBar; 2 of 4 LEDs hidden and visible ones read round, not square",
-   "owner": "B1 (src/scene/)",
-   "file": "src/scene/ (ceiling-detail camera preset + SC-503 ceiling assembly)",
-   "symptom": "In verify/screenshots/05-ceiling-sc503-id.png the SC-503 backlit ribbed panel is now well exposed and readable (huge improvement over Cycle 1's clipped white rectangle), with the perimeter LED ring glowing and Indonesian UI active. However the panel's entire top edge still runs above y=64 behind the floating TopBar, the upper two of the four corner LED units are occluded, and the two visible corner units look circular (rings) although the SC-503 option label reads 'Perimeter Ring + 4 Square LEDs'. A small blown-out specular blob also glares on the dark lower-centre surface (~x 688, y 690).",
-   "fix": "Pitch the ceiling-detail camera down ~10-12 deg / back up ~8% and raise its look-at target so the full ceiling rectangle (all 4 corners) sits between y=76 and y=560 below the TopBar. Reconcile the SC-503 LED mesh with its '4 Square LEDs' label (square recessed units) and tame the ES-002 dark-surface specular hotspot (raise roughness or lower key intensity)."
+   "severity": "P2",
+   "title": "TopBar brand subtitle truncates in Boardroom Dark at 1366 ('COMMERCIAL ELEVATOR & ESCALATOR SHOW…')",
+   "owner": "Q6 (src/ui/)",
+   "file": "src/ui/TopBar.tsx L157-159 + src/index.css .topbar",
+   "symptom": "In verify/screenshots-pass2/02-hero-dark-luxury.png the left brand subtitle is clipped with an ellipsis because the longer dark-theme state label 'Boardroom Dark' shrinks the flex-1 brand group; Gallery Light (01-hero-light-elevator.png) shows the full string. Visible truncation of the brand line in the default dark theme at the primary 1366x768 viewport.",
+   "fix": "Give the brand lockup a min-width or flex-shrink-0 on its text block and let the centre/right clusters absorb shrinkage (e.g. hide the 1600×1400 mm dims text below 1400px, reduce the right utility gap), or shorten the subtitle to 'Elevator & Escalator Showcase'. Verify EN+ID, light+dark at 1366 and 1024."
   },
   {
-   "id": "VT-2-braille-dots-tiny",
-   "level": "P3",
-   "title": "Braille dot clusters beside COP buttons are only ~2-3 px at 1366x768 (present but barely legible)",
-   "owner": "B1 (src/scene/)",
-   "file": "src/scene/ (COP button plate / Braille dot geometry)",
-   "symptom": "4x crop of 04-cop-closeup.png confirms BS001 renders rounded-square caps and BC001 circular-ring caps (styles differ correctly) and both carry Braille dot clusters beside G/1/2/3. At native 1366x768 each cluster is a 2-3 px white speck, effectively invisible without zoom; the gate asks for readable LCD + Braille buttons.",
-   "fix": "Increase Braille dot radius/spacing ~1.6x, darken/recess the dots against the brushed plate or add a subtle emboss ring so clusters read as tactile 6-dot cells at 100% zoom in the cop-closeup framing."
+   "id": "V2-02",
+   "level": "P2",
+   "severity": "P2",
+   "title": "ceiling-detail view blows out adjacent wall/glass (2.4% clipped white) and competes with the SC-503 plate",
+   "owner": "Q1 (src/scene/)",
+   "file": "src/scene/elevator/CeilingAssembly.tsx + src/scene/StudioStage.tsx + CameraRig.tsx (ceiling-detail)",
+   "symptom": "In verify/screenshots-pass2/05-ceiling-sc503.png (and verify/artifacts/vt1-ceiling-presentation.png) the SC-503 plate + 4 square LEDs are now correctly framed (VT-1 passes), but the right wall and top-left plane are blown to pure white (clipped-white pixels ≥250: 2.37% of the scene in presentation, 1.96% in normal mode) and a strong specular blob sits on the left wall (~x 460, y 470). The frame no longer reads as calm minimalist: two large white highlights pull focus from the fixture.",
+   "fix": "In ceiling-detail (or via a per-preset exposure/roughness tweak) lower the key softbox / raise roughness on ES-003/TI walls, or clamp the ceiling pointLight intensity; aim for clipped-white < 0.5% in the ceiling-detail frame while keeping the LED probes ≥ 220 mean luminance."
   },
   {
-   "id": "VT-3-preset-list-hard-clip",
-   "level": "P3",
-   "title": "Auto-scrolled preset list hard-clips a card mid-row against the dock header in shots 02-04",
-   "owner": "B2 (src/ui/)",
-   "file": "src/ui/ (ConfigDock presets scroll container) + src/index.css",
-   "symptom": "In 02-luxury-jr104-dark.png the top visible preset card (JC-103) is sliced across its top border just under the PRESETS tab strip; in 03/04 the section heading has scrolled away and the first card is partially clipped at the top edge. It reads as an accidental crop rather than a scroll affordance.",
-   "fix": "Add scroll-padding-top (matching section gap) plus a short top/bottom gradient fade mask on the dock scroller, or snap the active card to center when auto-scrolling on preset apply, so no card is cut mid-border under the header."
+   "id": "V2-03",
+   "level": "P2",
+   "severity": "P2",
+   "title": "EscalatorTab repeats the dock chrome ('Escalator Configurator' / 'ESCALATOR CONFIGURATOR' / 'FES-302', 'RISE H' twice) and hides Step motion + LED switches below the fold",
+   "owner": "Q5 + Q6 (src/ui/)",
+   "file": "src/ui/tabs/EscalatorTab.tsx L87-127 + src/ui/ConfigDock.tsx L163-174",
+   "symptom": "In 09-escalator-hero.png and 10-ipad-1024x768-escalator-xray.png the dock header shows eyebrow 'SJEC · FES-302', title 'Escalator Configurator', then the tab repeats eyebrow 'ESCALATOR CONFIGURATOR', h2 'FES-302', series line, and '02 RISE H' is followed immediately by a second 'RISE H' label row. The scroller is 857–875 px tall for a 620 px viewport, so '05 STEP MOTION' (Run/Pause in dock) and both LED switches sit below the fold at 1366 and 1024.",
+   "fix": "Remove the duplicated eyebrow/h2 header inside EscalatorTab (keep only 'FES-302' + series/duty under the dock title) and drop the duplicate RISE H group-label row (keep the slider with its value readout). Reclaim ~90 px so Skirt/Comb LED and Step motion are visible without scrolling at 768 px height."
   },
   {
-   "id": "VT-4-wall-pattern-regularity",
+   "id": "V2-04",
+   "level": "P2",
+   "severity": "P2",
+   "title": "X-Ray full framing makes the mechanical GLBs read small and the E-COM cabinet reads as a flat black monolith; hotspot pins are subtle",
+   "owner": "Q2 (src/scene/xray/) + Q1 (CameraRig xray-full)",
+   "file": "src/scene/CameraRig.tsx L77-82 (xrayFull) + src/scene/xray/MechAssemblies.tsx + HotspotMarkers.tsx",
+   "symptom": "In 06-elevator-xray-hotspot-drawer.png and 07/08 sim shots the 5 Sculta GLBs at the top machinery occupy only ~60-70 px; the governor, UCMP brake and traction machine read as a small cluster with little bevel separation at 1x, while the E-COM cabinet (right side, ~70×130 px) renders near-black with no visible face detail and dominates the silhouette. Pins are 11 px rings with a 2.4 px crimson dot — legible on light studio but low contrast over the dark cabinet.",
+   "fix": "Tighten xray-full (e.g. distance 7.5 -> 6.4, raise target y, bias x toward the free canvas) so the machine beam fills more of the frame; lift the cabinet material (graphite #23262b, lower metalness / add edge highlight or a lighter faceplate) so it does not read as a void; enlarge pins ~1.25× (ring outer 0.068, dot 0.016) and add a 1 px dark halo ring for contrast on both themes."
+  },
+  {
+   "id": "V2-05",
+   "level": "P2",
+   "severity": "P2",
+   "title": "ARD / Seismic instrumentation is too faint and transient: late-window frames show only the green egress plane",
+   "owner": "Q3 (src/scene/sim/)",
+   "file": "src/scene/sim/ArdSequence.tsx L102-113 + SeismicSequence.tsx L145-179 + CabinAssembly emergencyPower",
+   "symptom": "In 07-ard-mid-sim.png and 08-seismic-mid-sim.png (both captured at 100% phase) the only visible simulation cue is the soft green sill plane; ARD rope energy-flow guides fade out at phase 0.74 (max opacity 0.28/0.55) and the Seismic S-wave rings (opacity 0.28, live only 0.65-0.96) are gone at phase 1. The cabin emergency cool tint under X-Ray is barely distinguishable from the idle frame, so a viewer reading the late frame cannot tell what the simulation is demonstrating beyond a green floor patch.",
+   "fix": "Raise instrumentation contrast and dwell: ARD guides opacity ~0.5/0.85 and hold to phase 0.95 (or add a persistent 'BATTERY DESCENT / DOORS OPEN' status caption chip in the X-Ray overlay); Seismic S-wave rings opacity ≥ 0.5 and window extended to 0.65-1.0; strengthen the emergencyPower cabin light delta so the blackout reads in X-Ray."
+  },
+  {
+   "id": "V2-06",
    "level": "P3",
-   "title": "TI-GOLD/ES-002 etched micro-pattern still reads as a regular wallpaper lattice at close range",
-   "owner": "B1 (src/scene/)",
-   "file": "src/scene/ (finish micro-pattern textures for TI-GOLD/ES-002)",
-   "symptom": "The loud diamond wallpaper from Cycle 1 is fixed (now a fine low-contrast etched micro-pattern, subtle in 01/02 and passable in 05), but at the COP-closeup distance (04) the golden cross/lattice tile repetition is still noticeable as a printed pattern rather than brushed/etched titanium.",
-   "fix": "Optional polish: break the translational repetition (multi-scale noise / staggered motif or UV jitter) and slightly reduce pattern contrast in TI-GOLD/EI-GOLD-ET so close-ups read as etched metal."
+   "severity": "P3",
+   "title": "Spec badge omits thousands separators for escalator L/H (L 12438 mm) while dock readouts show 12,438 mm",
+   "owner": "Q5 (src/ui/)",
+   "file": "src/ui/CameraBar.tsx L69-82",
+   "symptom": "Escalator badge reads 'FES-302 · H 4500 mm · L 12438 mm' in 09/10 and 07/08-adjacent UI while EscalatorTab cards read '12,438 mm' and '1,237 mm'.",
+   "fix": "Format riseMm and trussLengthMm with Intl.NumberFormat('en-US') in the spec badge (keep badge compact: 'FES-302 · H 4,500 mm · L 12,438 mm')."
+  },
+  {
+   "id": "V2-07",
+   "level": "P3",
+   "severity": "P3",
+   "title": "Four micro-labels still render at 10.5 px, below the >= 11 px micro-label floor",
+   "owner": "Q6 (src/ui/)",
+   "file": "src/ui/tabs/PresetsTab.tsx L121; src/ui/tabs/FixturesTab.tsx L111; src/ui/tabs/SpecsTab.tsx L199, L377",
+   "symptom": "Preset card id, handrail code, speed unit and credential label use text-[10.5px]; the rest of the dock now sits at 11 px+ (Pass-1 A01 largely fixed).",
+   "fix": "Raise the four occurrences to text-[11px] (tabular mono numerals keep the same width within cards)."
+  },
+  {
+   "id": "V2-08",
+   "level": "P3",
+   "severity": "P3",
+   "title": "Hotspot pins are mouse-only (no keyboard/AT path to open HotspotDrawer); X-Ray/sim buttons live inside the <nav> landmark",
+   "owner": "Q5 (src/ui/) + Q2 HotspotMarkers",
+   "file": "src/ui/CameraBar.tsx L104-137 + src/ui/XRayToolbar.tsx + src/scene/xray/HotspotMarkers.tsx",
+   "symptom": "The 14 compliance hotspots can only be opened by clicking billboarded hit spheres in the WebGL canvas; the dock offers no keyboard-accessible list or next/prev entry point, and screen readers cannot reach pins. XRayToolbar (mode/sim controls) is rendered inside <nav aria-label='Camera bookmarks'>.",
+   "fix": "Add a keyboard-focusable entry to hotspots when X-Ray is on (e.g. a 'Hotspots (8)' button in the dock header or Specs tab opening the drawer at 1/8), and move XRayToolbar outside the <nav> (keep it visually inline in the same pill; wrap in a plain div/dialog-less group next to the nav)."
+  },
+  {
+   "id": "V2-09",
+   "level": "P3",
+   "severity": "P3",
+   "title": "Dark-theme tick accent uses #f04a60 instead of brand crimson #C8102E; simulation planes add green/cyan/amber hues",
+   "owner": "Q6 (src/index.css) + Q3 (src/scene/sim/)",
+   "file": "src/index.css L147 (--tick) + ArdSequence/SeismicSequence additive colours",
+   "symptom": "Boardroom Dark swaps --tick to #f04a60 (coral) for active preset rail, dock tab underline and status dots; the single-crimson-accent rule is slightly diluted, and sim overlays introduce green (#3fbf7f), cyan (#7fd4ff) and amber (#ff6b3d/#ffb454) on top of crimson pins.",
+   "fix": "Use #C8102E for non-text accent shapes in dark (large graphics exceed 3:1) or keep #e01930 family; cap sim instrumentation to two hues (cool white/cyan + crimson/amber) and keep egress green low-saturation (e.g. #4f9e7a)."
   }
  ],
  "counts": {
   "P0": 0,
-  "P1": 1,
-  "P2": 1,
-  "P3": 3
+  "P1": 3,
+  "P2": 5,
+  "P3": 4
  }
 }

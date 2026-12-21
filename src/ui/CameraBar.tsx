@@ -1,33 +1,65 @@
 import type { JSX } from 'react';
 import type { LucideIcon } from 'lucide-react';
-import { Box, CircleDot, DoorOpen, Eye, Sun } from 'lucide-react';
-import { getCapacitySpec } from '../data/catalog';
-import type { TranslationKey } from '../i18n/translations';
-import { useT } from '../i18n/translations';
+import {
+  AlignJustify,
+  ArrowUpRight,
+  Box,
+  CircleDot,
+  DoorOpen,
+  Eye,
+  Layers,
+  Scan,
+  Sun,
+} from 'lucide-react';
+import {
+  ELEVATOR_CAMERA_IDS,
+  ESCALATOR_CAMERA_IDS,
+  computeEscalatorLengthMm,
+  getCameraPresetMeta,
+  getCapacitySpec,
+} from '../data/catalog';
+import { localized, useT } from '../i18n/translations';
 import { useAppStore } from '../store/useAppStore';
 import type { CameraPresetId } from '../types/sjec';
+import { XRayToolbar } from './XRayToolbar';
 
-const CAMERAS: {
-  id: CameraPresetId;
-  icon: LucideIcon;
-  key: TranslationKey;
-}[] = [
-  { id: 'hero-34', icon: Box, key: 'cam.hero-34' },
-  { id: 'interior-wide', icon: Eye, key: 'cam.interior-wide' },
-  { id: 'cop-closeup', icon: CircleDot, key: 'cam.cop-closeup' },
-  { id: 'ceiling-detail', icon: Sun, key: 'cam.ceiling-detail' },
-  { id: 'door-lobby', icon: DoorOpen, key: 'cam.door-lobby' },
-];
+/** Stable icon per bookmark; labels come from the catalog (EN/ID). */
+const CAMERA_ICONS: Record<CameraPresetId, LucideIcon> = {
+  'hero-34': Box,
+  'interior-wide': Eye,
+  'cop-closeup': CircleDot,
+  'ceiling-detail': Sun,
+  'door-lobby': DoorOpen,
+  'xray-full': Scan,
+  'esc-hero': ArrowUpRight,
+  'esc-truss': Layers,
+  'esc-comb': AlignJustify,
+};
 
 export function CameraBar(): JSX.Element {
   const t = useT();
+  const locale = t.locale;
   const config = useAppStore((s) => s.config);
+  const productMode = useAppStore((s) => s.productMode);
+  const escalatorConfig = useAppStore((s) => s.escalatorConfig);
   const cameraPreset = useAppStore((s) => s.cameraPreset);
+  const xrayMode = useAppStore((s) => s.xrayMode);
   const setCameraPreset = useAppStore((s) => s.setCameraPreset);
+
+  const cameraIds =
+    productMode === 'escalator' ? ESCALATOR_CAMERA_IDS : ELEVATOR_CAMERA_IDS;
+  // X-Ray + sim group on elevator is the widest toolbar state: compact camera
+  // buttons to icons (CSS `.camera-bar--sim`) so the pill never reaches the dock.
+  const simCompact = productMode === 'elevator' && xrayMode;
+  const numFmt = new Intl.NumberFormat(locale === 'id' ? 'id-ID' : 'en-US');
 
   const capacity = getCapacitySpec(config.modelId, config.capacityId);
   const modelShort = config.modelId === 'sjec-m300' ? 'M300' : 'M670';
   const presetLabel = config.presetId ?? t('dock.custom');
+  const trussLengthMm = computeEscalatorLengthMm(
+    escalatorConfig.modelId,
+    escalatorConfig.riseMm,
+  );
 
   return (
     <div
@@ -39,39 +71,61 @@ export function CameraBar(): JSX.Element {
         data-testid="spec-badge"
         aria-label={t('cam.badgeAria')}
       >
-        <span className="font-semibold text-[var(--ink)]">{modelShort}</span>
-        <span className="spec-badge-sep" aria-hidden="true">
-          ·
-        </span>
-        <span>{capacity.load_kg} kg</span>
-        <span className="spec-badge-sep" aria-hidden="true">
-          ·
-        </span>
-        <span>
-          {capacity.car_w_mm}×{capacity.car_d_mm} mm
-        </span>
-        <span className="spec-badge-sep" aria-hidden="true">
-          ·
-        </span>
-        <span className="font-semibold text-[var(--ink)]">{presetLabel}</span>
+        {productMode === 'escalator' ? (
+          <>
+            <span className="font-semibold text-[var(--ink)]">
+              {escalatorConfig.modelId}
+            </span>
+            <span className="spec-badge-sep" aria-hidden="true">
+              ·
+            </span>
+            <span>H {numFmt.format(escalatorConfig.riseMm)} mm</span>
+            <span className="spec-badge-sep" aria-hidden="true">
+              ·
+            </span>
+            <span>L {numFmt.format(trussLengthMm)} mm</span>
+          </>
+        ) : (
+          <>
+            <span className="font-semibold text-[var(--ink)]">{modelShort}</span>
+            <span className="spec-badge-sep" aria-hidden="true">
+              ·
+            </span>
+            <span>{capacity.load_kg} kg</span>
+            <span className="spec-badge-sep" aria-hidden="true">
+              ·
+            </span>
+            <span>
+              {capacity.car_w_mm}×{capacity.car_d_mm} mm
+            </span>
+            <span className="spec-badge-sep" aria-hidden="true">
+              ·
+            </span>
+            <span className="font-semibold text-[var(--ink)]">{presetLabel}</span>
+          </>
+        )}
       </div>
 
       <nav
-        className="ui-panel camera-bar animate-fade-in pointer-events-auto max-w-full"
+        className={`ui-panel camera-bar animate-fade-in pointer-events-auto max-w-full${
+          simCompact ? ' camera-bar--sim' : ''
+        }`}
         aria-label={t('cam.aria')}
       >
-        {CAMERAS.map((camera) => {
-          const Icon = camera.icon;
-          const active = cameraPreset === camera.id;
+        {cameraIds.map((id) => {
+          const Icon = CAMERA_ICONS[id] ?? Box;
+          const meta = getCameraPresetMeta(id);
+          const label = localized(locale, meta?.label_en ?? id, meta?.label_id);
+          const active = cameraPreset === id;
           return (
             <button
-              key={camera.id}
+              key={id}
               type="button"
-              data-testid={`cam-${camera.id}`}
+              data-testid={`cam-${id}`}
               aria-pressed={active}
-              aria-label={t(camera.key)}
-              title={t(camera.key)}
-              onClick={() => setCameraPreset(camera.id)}
+              aria-label={label}
+              title={label}
+              onClick={() => setCameraPreset(id)}
               className="camera-btn flex-none"
             >
               <Icon
@@ -79,10 +133,14 @@ export function CameraBar(): JSX.Element {
                 strokeWidth={active ? 2.1 : 1.8}
                 aria-hidden="true"
               />
-              <span>{t(camera.key)}</span>
+              <span className="camera-btn-label">{label}</span>
             </button>
           );
         })}
+
+        <span className="camera-bar-divider" aria-hidden="true" />
+
+        <XRayToolbar inline />
       </nav>
     </div>
   );

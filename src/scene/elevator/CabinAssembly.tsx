@@ -1,10 +1,11 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import type { JSX } from 'react';
 import * as THREE from 'three';
+import { useFrame } from '@react-three/fiber';
 import { useAppStore } from '../../store/useAppStore';
 import type { CabinConfig } from '../../types/sjec';
 import { boxGeo, mergeParts, plainBoxGeo, quarterReturnGeo, translate } from '../geometry';
-import { useCabinDims, useDisposableList } from '../hooks';
+import { easeInOutCubic, useCabinDims, useDisposableList } from '../hooks';
 import type { CabinDims } from '../hooks';
 import { getCopMaterial, getCd400Material } from '../materials/copCanvasTex';
 import {
@@ -266,12 +267,56 @@ function Handrails({ config, dims }: { config: CabinConfig; dims: CabinDims }): 
 }
 
 /* ------------------------------------------------------------------ */
+/* Pass-2 simulation cues (additive, zero new textures)                  */
+/* ------------------------------------------------------------------ */
+
+const clamp01 = (v: number): number => Math.min(1, Math.max(0, v));
+const smooth = (t: number): number => t * t * (3 - 2 * t);
+
+/**
+ * ARD battery-leveling descent cue: hold at 0 until phase 0.20, ease down to
+ * −0.22 m by 0.70, then settle back to −0.15 m by 0.85 and hold.
+ */
+function ardOffsetY(p: number): number {
+  if (p <= 0.2) return 0;
+  if (p <= 0.7) return -0.22 * easeInOutCubic((p - 0.2) / 0.5);
+  if (p <= 0.85) return -0.22 + 0.07 * easeInOutCubic((p - 0.7) / 0.15);
+  return -0.15;
+}
+
+/** Seismic S-wave: damped lateral sway ≤ ±0.012 m over phase 0.65–1.0. */
+function seismicSwayX(p: number): number {
+  if (p < 0.65) return 0;
+  const t = clamp01((p - 0.65) / 0.35);
+  return 0.012 * (1 - t) * Math.sin(t * 30);
+}
+
+function additivePlaneMat(color: string): THREE.MeshBasicMaterial {
+  return new THREE.MeshBasicMaterial({
+    color,
+    transparent: true,
+    opacity: 0,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    forceSinglePass: true,
+    toneMapped: false,
+  });
+}
+
+/* ------------------------------------------------------------------ */
 /* Cabin assembly                                                      */
 /* ------------------------------------------------------------------ */
 
-export function CabinAssembly(): JSX.Element {
+export function CabinAssembly(props?: { xrayOpacity?: number; emergencyPower?: boolean }): JSX.Element {
   const config = useAppStore((s) => s.config);
   const locale = useAppStore((s) => s.locale);
+  const simMode = useAppStore((s) => s.simMode);
+  const xrayOpacity = props?.xrayOpacity ?? 1;
+  const emergencyPower = props?.emergencyPower ?? false;
+  const cutaway = xrayOpacity < 1;
+  const showEmergency = emergencyPower || simMode === 'ard';
+  const showWarmGlow = simMode === 'ard';
   const dims = useCabinDims();
   const { W, D, H } = dims;
 
@@ -282,6 +327,99 @@ export function CabinAssembly(): JSX.Element {
   const floorMat = getFloorMaterial(config.floor);
   const kickMat = getKickplateMaterial();
   const shellMat = getShellMaterial();
+
+  // X-Ray cutaway: clone the shared outer-shell/wall materials (clones reuse
+  // the same texture objects — texture count is unchanged) into single-pass
+  // transparent panels. Frame, floor, kickplate, rails and COP stay solid.
+  const cutMats = useMemo(() => {
+    if (!cutaway) return null;
+    const cut = (m: THREE.Material): THREE.Material => {
+      const c = m.clone();
+      c.transparent = true;
+      c.opacity = xrayOpacity;
+      c.depthWrite = false;
+      c.side = THREE.DoubleSide;
+      return c;
+    };
+    return { side: cut(sideMat), rear: cut(rearMat), shell: cut(shellMat) };
+  }, [cutaway, xrayOpacity, sideMat, rearMat, shellMat]);
+  useEffect(
+    () => () => {
+      if (cutMats) Object.values(cutMats).forEach((m) => m.dispose());
+    },
+    [cutMats],
+  );
+
+  // Emergency lighting (SNI 03-6574): cool-white LED cove strips + a warm
+  // ceiling glow plane that dims during the ARD mains blackout. Plain
+  // additive materials, mounted only while relevant — zero Pass-1 churn.
+  const simMats = useMemo(() => {
+    if (!showEmergency && !showWarmGlow) return null;
+    return { led: additivePlaneMat('#dcecff'), warm: additivePlaneMat('#ffd9a6') };
+  }, [showEmergency, showWarmGlow]);
+  useEffect(
+    () => () => {
+      if (simMats) Object.values(simMats).forEach((m) => m.dispose());
+    },
+    [simMats],
+  );
+
+  const ledGeo = useMemo(() => {
+    if (!showEmergency) return null;
+    const strips: THREE.BufferGeometry[] = [];
+    const left = new THREE.PlaneGeometry(D - 0.3, 0.024);
+    left.rotateY(Math.PI / 2);
+    strips.push(translate(left, -(W / 2 - 0.025), H - 0.06, 0));
+    const right = new THREE.PlaneGeometry(D - 0.3, 0.024);
+    right.rotateY(-Math.PI / 2);
+    strips.push(translate(right, W / 2 - 0.025, H - 0.06, 0));
+    const g = mergeParts(strips);
+    g.clearGroups(); // 2 strips, 1 material → exactly 1 draw call
+    return g;
+  }, [showEmergency, W, D, H]);
+  const warmGeo = useMemo(() => {
+    if (!showWarmGlow) return null;
+    const g = new THREE.PlaneGeometry(W - 0.3, D - 0.3);
+    g.rotateX(Math.PI / 2); // face down into the cabin
+    return translate(g, 0, H - 0.02, 0);
+  }, [showWarmGlow, W, D, H]);
+  useEffect(
+    () => () => {
+      ledGeo?.dispose();
+      warmGeo?.dispose();
+    },
+    [ledGeo, warmGeo],
+  );
+
+  const groupRef = useRef<THREE.Group>(null);
+
+  // Static emergency state + transform reset when no simulation is running.
+  useEffect(() => {
+    if (simMats && simMode !== 'ard') simMats.led.opacity = emergencyPower ? 0.95 : 0;
+    if (simMode === 'idle') groupRef.current?.position.set(0, 0, 0);
+  }, [simMode, emergencyPower, simMats]);
+
+  // Phase-driven cues. SimController owns invalidation while a sim runs;
+  // this callback never invalidates, so idle frames stay free.
+  useFrame(() => {
+    const g = groupRef.current;
+    if (!g) return;
+    const { simMode: mode, simPhase: p } = useAppStore.getState();
+    if (mode === 'ard') {
+      g.position.set(0, ardOffsetY(p), 0);
+      if (simMats) {
+        // 0.00–0.20 blackout: warm ceiling glow fades out, cool LED takes over.
+        const blackout = smooth(clamp01(p / 0.2));
+        simMats.warm.opacity = 0.16 * smooth(clamp01(p / 0.03)) * (1 - blackout);
+        const ledIn = smooth(clamp01((p - 0.04) / 0.16));
+        simMats.led.opacity = 0.9 * ledIn * (1 + 0.03 * Math.sin(p * 90));
+      }
+    } else if (mode === 'seismic') {
+      g.position.set(seismicSwayX(p), 0, 0);
+    } else if (g.position.x !== 0 || g.position.y !== 0) {
+      g.position.set(0, 0, 0);
+    }
+  });
 
   const geos = useMemo(() => buildCabinGeometries(W, D, H), [W, D, H]);
   useEffect(() => () => Object.values(geos).forEach((g) => g.dispose()), [geos]);
@@ -328,13 +466,13 @@ export function CabinAssembly(): JSX.Element {
   ];
 
   return (
-    <group>
-      <mesh geometry={geos.rear} material={rearMat} dispose={null} />
-      <mesh geometry={geos.left} material={sideMat} dispose={null} />
-      <mesh geometry={geos.right} material={sideMat} dispose={null} />
+    <group ref={groupRef}>
+      <mesh geometry={geos.rear} material={cutMats ? cutMats.rear : rearMat} dispose={null} />
+      <mesh geometry={geos.left} material={cutMats ? cutMats.side : sideMat} dispose={null} />
+      <mesh geometry={geos.right} material={cutMats ? cutMats.side : sideMat} dispose={null} />
       <mesh geometry={geos.dark} material={sharedMaterials.reveal} dispose={null} />
       <mesh geometry={geos.kick} material={kickMat} dispose={null} />
-      <mesh geometry={geos.shell} material={shellMat} dispose={null} />
+      <mesh geometry={geos.shell} material={cutMats ? cutMats.shell : shellMat} dispose={null} />
       <mesh geometry={geos.floor} material={floorMat} dispose={null} />
 
       <Handrails config={config} dims={dims} />
@@ -351,6 +489,15 @@ export function CabinAssembly(): JSX.Element {
           <mesh geometry={cdGeos.body} material={kickMat} dispose={null} />
           <mesh geometry={cdGeos.face} material={cdMat ?? undefined} position={[0, 0, 0.014]} dispose={null} />
         </group>
+      )}
+
+      {/* Pass-2 sim cues: emergency LED cove strips + warm ceiling glow.
+          Mounted only during ARD / emergencyPower; no textures, no lights. */}
+      {simMats && showEmergency && ledGeo && (
+        <mesh geometry={ledGeo} material={simMats.led} dispose={null} />
+      )}
+      {simMats && showWarmGlow && warmGeo && (
+        <mesh geometry={warmGeo} material={simMats.warm} dispose={null} />
       )}
     </group>
   );

@@ -2,8 +2,12 @@ import { create } from 'zustand';
 import {
   CabinConfig,
   CameraPresetId,
+  EscalatorConfig,
+  HotspotId,
   Locale,
   ModelId,
+  ProductMode,
+  SimMode,
   StudioTheme,
 } from '../types/sjec';
 import {
@@ -27,6 +31,14 @@ interface AppState {
   cameraNonce: number; // increment to force re-focus even on same preset
   config: CabinConfig;
 
+  // ── Pass 2 additive state (frozen contract) ──
+  productMode: ProductMode;
+  xrayMode: boolean;
+  simMode: SimMode;
+  simPhase: number;
+  activeHotspot: HotspotId | null;
+  escalatorConfig: EscalatorConfig;
+
   setLocale: (locale: Locale) => void;
   setStudioTheme: (theme: StudioTheme) => void;
   togglePresentationMode: () => void;
@@ -38,6 +50,16 @@ interface AppState {
   setCapacity: (capacityId: string) => void;
   applyPreset: (presetId: string) => void;
   patchConfig: (partial: Partial<CabinConfig>) => void;
+
+  // ── Pass 2 additive actions (frozen contract) ──
+  setProductMode: (mode: ProductMode) => void;
+  setXrayMode: (on: boolean) => void;
+  toggleXrayMode: () => void;
+  setSimMode: (mode: SimMode) => void;
+  setSimPhase: (phase: number) => void;
+  selectHotspot: (id: HotspotId | null) => void;
+  patchEscalatorConfig: (partial: Partial<EscalatorConfig>) => void;
+  toggleEscalatorRunning: () => void;
 }
 
 function readEmbedMode(): boolean {
@@ -58,6 +80,20 @@ export const useAppStore = create<AppState>((set) => ({
   cameraPreset: 'hero-34',
   cameraNonce: 0,
   config: getDefaultConfig(),
+  productMode: 'elevator',
+  xrayMode: false,
+  simMode: 'idle',
+  simPhase: 0,
+  activeHotspot: null,
+  escalatorConfig: {
+    modelId: 'FES-302',
+    riseMm: 4500,
+    stepWidthMm: 1000,
+    balustrade: 'slim-glass',
+    skirtLed: true,
+    combLed: true,
+    running: false,
+  },
 
   setLocale: (locale) => set({ locale }),
 
@@ -130,6 +166,65 @@ export const useAppStore = create<AppState>((set) => ({
       }
       return { config: next };
     }),
+
+  // ── Pass 2 additive actions ──
+
+  setProductMode: (mode) =>
+    set((s) => {
+      if (s.productMode === mode) return s;
+      return {
+        productMode: mode,
+        cameraPreset: mode === 'escalator' ? 'esc-hero' : 'hero-34',
+        cameraNonce: s.cameraNonce + 1,
+        simMode: 'idle',
+        simPhase: 0,
+        activeHotspot: null,
+      };
+    }),
+
+  setXrayMode: (on) =>
+    set((s) => {
+      if (s.xrayMode === on) return s;
+      return {
+        xrayMode: on,
+        ...(on ? {} : { simMode: 'idle' as SimMode, simPhase: 0 }),
+      };
+    }),
+
+  toggleXrayMode: () =>
+    set((s) => {
+      const on = !s.xrayMode;
+      return {
+        xrayMode: on,
+        ...(on ? {} : { simMode: 'idle' as SimMode, simPhase: 0 }),
+      };
+    }),
+
+  setSimMode: (mode) =>
+    set((s) => ({
+      simMode: mode,
+      simPhase: 0,
+      ...(mode !== 'idle' && s.productMode === 'elevator' ? { xrayMode: true } : {}),
+    })),
+
+  setSimPhase: (phase) => {
+    const p = Math.max(0, Math.min(1, phase));
+    set((s) => (Math.abs(s.simPhase - p) < 0.002 ? s : { simPhase: p }));
+  },
+
+  selectHotspot: (id) => set((s) => (s.activeHotspot === id ? s : { activeHotspot: id })),
+
+  patchEscalatorConfig: (partial) =>
+    set((s) => {
+      const next: EscalatorConfig = { ...s.escalatorConfig, ...partial };
+      next.riseMm = Math.max(3000, Math.min(9000, Math.round(next.riseMm / 50) * 50));
+      return { escalatorConfig: next };
+    }),
+
+  toggleEscalatorRunning: () =>
+    set((s) => ({
+      escalatorConfig: { ...s.escalatorConfig, running: !s.escalatorConfig.running },
+    })),
 }));
 
 export { getDefaultPreset };

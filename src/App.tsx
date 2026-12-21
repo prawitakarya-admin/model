@@ -2,41 +2,94 @@ import { useEffect } from 'react';
 import { StudioCanvas } from './scene/StudioCanvas';
 import { AppShell } from './ui/AppShell';
 import { useAppStore } from './store/useAppStore';
-import { CAMERA_PRESETS } from './data/catalog';
+import { ELEVATOR_CAMERA_IDS, ESCALATOR_CAMERA_IDS } from './data/catalog';
 
 const CAMERA_KEYS = ['1', '2', '3', '4', '5'] as const;
+
+function isTextInput(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  return (
+    target instanceof HTMLInputElement ||
+    target instanceof HTMLTextAreaElement ||
+    target instanceof HTMLSelectElement ||
+    !!target.isContentEditable
+  );
+}
+
+function isInteractive(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  if (isTextInput(target)) return true;
+  const tag = target.tagName;
+  if (tag === 'BUTTON' || tag === 'A' || tag === 'SUMMARY') return true;
+  const role = target.getAttribute('role');
+  return (
+    role === 'button' ||
+    role === 'tab' ||
+    role === 'option' ||
+    role === 'switch' ||
+    role === 'checkbox' ||
+    role === 'menuitem' ||
+    role === 'slider'
+  );
+}
 
 export default function App() {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      const target = e.target as HTMLElement | null;
-      if (
-        target instanceof HTMLInputElement ||
-        target instanceof HTMLTextAreaElement ||
-        target instanceof HTMLSelectElement ||
-        target?.isContentEditable
-      ) {
-        return;
-      }
       const key = e.key.toLowerCase();
       const store = useAppStore.getState();
+
+      // Esc closes an active hotspot sheet first, otherwise stops a running simulation.
+      if (e.key === 'Escape') {
+        if (store.activeHotspot !== null) {
+          store.selectHotspot(null);
+        } else if (store.simMode !== 'idle') {
+          store.setSimMode('idle');
+        }
+        return;
+      }
+
+      if (isTextInput(e.target)) return;
+
       if (key === 'h') {
         store.togglePresentationMode();
         return;
       }
+
       const camIndex = CAMERA_KEYS.indexOf(key as (typeof CAMERA_KEYS)[number]);
       if (camIndex >= 0) {
-        const preset = CAMERA_PRESETS[camIndex];
-        if (preset) store.setCameraPreset(preset.id);
+        if (store.productMode === 'escalator') {
+          const escPreset = ESCALATOR_CAMERA_IDS[Math.min(camIndex, ESCALATOR_CAMERA_IDS.length - 1)];
+          if (escPreset) store.setCameraPreset(escPreset);
+        } else {
+          const preset = ELEVATOR_CAMERA_IDS[camIndex];
+          if (preset) store.setCameraPreset(preset);
+        }
         return;
       }
+
       if (key === 't') {
         store.setStudioTheme(store.studioTheme === 'gallery-light' ? 'boardroom-dark' : 'gallery-light');
         return;
       }
       if (key === 'd') {
         store.toggleDoorOpen();
+        return;
+      }
+      if (key === 'x') {
+        store.toggleXrayMode();
+        return;
+      }
+      if (key === 'e') {
+        store.setProductMode(store.productMode === 'elevator' ? 'escalator' : 'elevator');
+        return;
+      }
+      if (e.code === 'Space' || key === ' ') {
+        if (store.productMode === 'escalator' && !isInteractive(e.target)) {
+          e.preventDefault();
+          store.toggleEscalatorRunning();
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);

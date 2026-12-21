@@ -196,7 +196,7 @@ export function SpecsTab(): JSX.Element {
                       <span className="font-mono text-[11.5px] font-semibold leading-none">
                         {formatSpeed(speed)}
                       </span>
-                      <span className="text-[10.5px] leading-none">
+                      <span className="text-[11px] leading-none">
                         {t('specs.speedUnit')}
                       </span>
                     </button>
@@ -374,7 +374,7 @@ export function SpecsTab(): JSX.Element {
                 >
                   {stat.value}
                 </span>
-                <span className="text-[10.5px] font-semibold uppercase leading-snug tracking-[0.06em] text-[var(--muted)]">
+                <span className="text-[11px] font-semibold uppercase leading-snug tracking-[0.06em] text-[var(--muted)]">
                   {stat.label}
                 </span>
               </div>

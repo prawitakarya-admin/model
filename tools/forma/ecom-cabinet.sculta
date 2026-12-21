@@ -1,0 +1,20 @@
+# ECOM wall-mounted controller cabinet (beveled, door seam, vents, status strip, hinges)
+# Sculta Z-up -> glTF Y-up. Mapping: sculta(x,y,z) = world(X,-Z,Y); box(sx,sy,sz)=world(X,Z,Y).
+# Target world bbox ~0.16 x 0.95 x 0.62 m centered at origin. Door faces -X (into hoistway).
+
+# ---- graphite: beveled cabinet body ----
+body = box(0.16, 0.62, 0.95) | bevel(vertical, 0.012, segs=2)
+  | mat("graphite", color=(0.16, 0.17, 0.19), metallic=0.55, roughness=0.5)
+
+# ---- steel: proud door panel (seam border), hinges, handle; vents cut through door only ----
+_door = box(0.02, 0.55, 0.88, at=(-0.075, 0, 0))
+_vents = box(0.03, 0.30, 0.012, at=[(-0.075, 0, -0.30), (-0.075, 0, -0.265), (-0.075, 0, -0.23), (-0.075, 0, -0.195), (-0.075, 0, -0.16)])
+_door = _door | cut(_vents)
+_hinges = union([cyl(0.015, 0.06, segs=14, axis=z, at=(-0.075, -0.30, 0.30)), cyl(0.015, 0.06, segs=14, axis=z, at=(-0.075, -0.30, -0.30))])
+_handle = box(0.02, 0.02, 0.12, at=(-0.09, 0.24, 0))
+steel = union([_door, _hinges, _handle])
+  | mat("steel", color=(0.72, 0.74, 0.77), metallic=0.9, roughness=0.3)
+
+# ---- led: emissive status strip near door top ----
+led = box(0.006, 0.40, 0.02, at=(-0.088, 0, 0.38))
+  | mat("led", color=(0.78, 0.06, 0.18), metallic=0.1, roughness=0.4, emissive=(0.78, 0.06, 0.18), emissive_strength=2.2)
