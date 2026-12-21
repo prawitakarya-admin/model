@@ -1,0 +1,2122 @@
+{
+ "startedAt": "2026-12-21T08:34:17.132Z",
+ "url": "http://127.0.0.1:5174/",
+ "spawned": false,
+ "screenshots": [
+  {
+   "file": "01-hero-jc002-light.png",
+   "viewport": "1366x768",
+   "w": 1366,
+   "h": 768,
+   "meanLuma": 186.84,
+   "stdLuma": 72.65,
+   "stdRGB": 71.94,
+   "lumaBins": 28,
+   "hash": "8c7a9d",
+   "fullLuma": null,
+   "state": {
+    "theme": "Gallery Light",
+    "door": "Doors Open",
+    "doorPressed": "true",
+    "localeIsID": false,
+    "activePreset": [
+     "preset-JC-002"
+    ],
+    "activeCam": [
+     "cam-hero-34"
+    ],
+    "spec": "M300 · 1000 kg · 1600×1400 mm · JC-002",
+    "cd400": null
+   },
+   "metrics": {
+    "drawCalls": 24,
+    "triangles": 1248,
+    "textures": 19,
+    "geometries": 30,
+    "dpr": 1,
+    "carWidthM": 1.6,
+    "carDepthM": 1.4,
+    "carHeightM": 2.3
+   },
+   "layout": {
+    "scroll": {
+     "sw": 1366,
+     "sh": 768,
+     "iw": 1366,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    }
+   }
+  },
+  {
+   "file": "02-luxury-jr104-dark.png",
+   "viewport": "1366x768",
+   "w": 1366,
+   "h": 768,
+   "meanLuma": 31.39,
+   "stdLuma": 33.53,
+   "stdRGB": 33.23,
+   "lumaBins": 27,
+   "hash": "cd9cf104",
+   "fullLuma": null,
+   "state": {
+    "theme": "Boardroom Dark",
+    "door": "Doors Open",
+    "doorPressed": "true",
+    "localeIsID": false,
+    "activePreset": [
+     "preset-JR-104"
+    ],
+    "activeCam": [
+     "cam-hero-34"
+    ],
+    "spec": "M300 · 1000 kg · 1600×1400 mm · JR-104",
+    "cd400": null
+   },
+   "metrics": {
+    "drawCalls": 24,
+    "triangles": 3872,
+    "textures": 23,
+    "geometries": 31,
+    "dpr": 1,
+    "carWidthM": 1.6,
+    "carDepthM": 1.4,
+    "carHeightM": 2.3
+   },
+   "layout": {
+    "scroll": {
+     "sw": 1366,
+     "sh": 768,
+     "iw": 1366,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    }
+   }
+  },
+  {
+   "file": "03-interior-jh001.png",
+   "viewport": "1366x768",
+   "w": 1366,
+   "h": 768,
+   "meanLuma": 120.96,
+   "stdLuma": 51.36,
+   "stdRGB": 55.34,
+   "lumaBins": 28,
+   "hash": "833a1784",
+   "fullLuma": null,
+   "state": {
+    "theme": "Gallery Light",
+    "door": "Doors Open",
+    "doorPressed": "true",
+    "localeIsID": false,
+    "activePreset": [
+     "preset-JH-001"
+    ],
+    "activeCam": [
+     "cam-interior-wide"
+    ],
+    "spec": "M300 · 1000 kg · 1600×1400 mm · JH-001",
+    "cd400": null
+   },
+   "metrics": {
+    "drawCalls": 23,
+    "triangles": 956,
+    "textures": 15,
+    "geometries": 30,
+    "dpr": 1,
+    "carWidthM": 1.6,
+    "carDepthM": 1.4,
+    "carHeightM": 2.3
+   },
+   "layout": {
+    "scroll": {
+     "sw": 1366,
+     "sh": 768,
+     "iw": 1366,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    }
+   }
+  },
+  {
+   "file": "04-cop-closeup.png",
+   "viewport": "1366x768",
+   "w": 1366,
+   "h": 768,
+   "meanLuma": 132.94,
+   "stdLuma": 64.28,
+   "stdRGB": 65.58,
+   "lumaBins": 30,
+   "hash": "c129c210",
+   "fullLuma": null,
+   "state": {
+    "theme": "Gallery Light",
+    "door": "Doors Open",
+    "doorPressed": "true",
+    "localeIsID": false,
+    "activePreset": [
+     "preset-JR-104"
+    ],
+    "activeCam": [
+     "cam-cop-closeup"
+    ],
+    "spec": "M300 · 1000 kg · 1600×1400 mm · JR-104",
+    "cd400": null
+   },
+   "metrics": {
+    "drawCalls": 22,
+    "triangles": 3572,
+    "textures": 18,
+    "geometries": 31,
+    "dpr": 1,
+    "carWidthM": 1.6,
+    "carDepthM": 1.4,
+    "carHeightM": 2.3
+   },
+   "layout": {
+    "scroll": {
+     "sw": 1366,
+     "sh": 768,
+     "iw": 1366,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    }
+   }
+  },
+  {
+   "file": "05-ceiling-sc503-id.png",
+   "viewport": "1366x768",
+   "w": 1366,
+   "h": 768,
+   "meanLuma": 120.1,
+   "stdLuma": 88.62,
+   "stdRGB": 87.46,
+   "lumaBins": 32,
+   "hash": "d571b015",
+   "fullLuma": null,
+   "state": {
+    "theme": "Galeri Terang",
+    "door": "Pintu Terbuka",
+    "doorPressed": "true",
+    "localeIsID": true,
+    "activePreset": [
+     "preset-JC-103"
+    ],
+    "activeCam": [
+     "cam-ceiling-detail"
+    ],
+    "spec": "M300 · 1000 kg · 1600×1400 mm · JC-103",
+    "cd400": null
+   },
+   "metrics": {
+    "drawCalls": 21,
+    "triangles": 2468,
+    "textures": 18,
+    "geometries": 30,
+    "dpr": 1,
+    "carWidthM": 1.6,
+    "carDepthM": 1.4,
+    "carHeightM": 2.3
+   },
+   "layout": {
+    "scroll": {
+     "sw": 1366,
+     "sh": 768,
+     "iw": 1366,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    }
+   }
+  },
+  {
+   "file": "06-ipad-1024x768.png",
+   "viewport": "1024x768",
+   "w": 1024,
+   "h": 768,
+   "meanLuma": 170.86,
+   "stdLuma": 77.48,
+   "stdRGB": 76.72,
+   "lumaBins": 28,
+   "hash": "6543502",
+   "fullLuma": null,
+   "state": {
+    "theme": "Gallery Light",
+    "door": "Doors Open",
+    "doorPressed": "true",
+    "localeIsID": false,
+    "activePreset": [
+     "preset-JC-002"
+    ],
+    "activeCam": [
+     "cam-hero-34"
+    ],
+    "spec": "M300 · 1000 kg · 1600×1400 mm · JC-002",
+    "cd400": null
+   },
+   "metrics": {
+    "drawCalls": 24,
+    "triangles": 1248,
+    "textures": 19,
+    "geometries": 30,
+    "dpr": 1,
+    "carWidthM": 1.6,
+    "carDepthM": 1.4,
+    "carHeightM": 2.3
+   },
+   "layout": {
+    "scroll": {
+     "sw": 1024,
+     "sh": 768,
+     "iw": 1024,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    }
+   }
+  }
+ ],
+ "cameras": {
+  "hero-34": {
+   "w": 1366,
+   "h": 768,
+   "meanLuma": 178.51,
+   "stdLuma": 73.96,
+   "stdRGB": 73.21,
+   "lumaBins": 28,
+   "hash": "6c8e696f",
+   "pressed": "true"
+  },
+  "interior-wide": {
+   "w": 1366,
+   "h": 768,
+   "meanLuma": 140.02,
+   "stdLuma": 62.8,
+   "stdRGB": 62.06,
+   "lumaBins": 28,
+   "hash": "165034cd",
+   "pressed": "true"
+  },
+  "cop-closeup": {
+   "w": 1366,
+   "h": 768,
+   "meanLuma": 140.92,
+   "stdLuma": 64.54,
+   "stdRGB": 64.11,
+   "lumaBins": 32,
+   "hash": "21365e5f",
+   "pressed": "true"
+  },
+  "ceiling-detail": {
+   "w": 1366,
+   "h": 768,
+   "meanLuma": 131.87,
+   "stdLuma": 77.96,
+   "stdRGB": 76.91,
+   "lumaBins": 32,
+   "hash": "c9e1400f",
+   "pressed": "true"
+  },
+  "door-lobby": {
+   "w": 1366,
+   "h": 768,
+   "meanLuma": 198.76,
+   "stdLuma": 48.19,
+   "stdRGB": 47.76,
+   "lumaBins": 28,
+   "hash": "6fc5976e",
+   "pressed": "true"
+  }
+ },
+ "functional": {
+  "presetSwap": {
+   "jc": {
+    "w": 1366,
+    "h": 768,
+    "meanLuma": 174.59,
+    "stdLuma": 77.97,
+    "stdRGB": 77.28,
+    "lumaBins": 27,
+    "hash": "88c76456"
+   },
+   "jr": {
+    "w": 1366,
+    "h": 768,
+    "meanLuma": 171.64,
+    "stdLuma": 80.99,
+    "stdRGB": 81.75,
+    "lumaBins": 27,
+    "hash": "556b5ade"
+   },
+   "meanAbsDiff": 6.48,
+   "metricsJC": {
+    "drawCalls": 24,
+    "triangles": 1248,
+    "textures": 19,
+    "geometries": 30,
+    "dpr": 1,
+    "carWidthM": 1.6,
+    "carDepthM": 1.4,
+    "carHeightM": 2.3
+   },
+   "metricsJR": {
+    "drawCalls": 24,
+    "triangles": 3872,
+    "textures": 18,
+    "geometries": 31,
+    "dpr": 1,
+    "carWidthM": 1.6,
+    "carDepthM": 1.4,
+    "carHeightM": 2.3
+   }
+  },
+  "textureCycle": {
+   "texSeq": [
+    {
+     "preset": "JC-002",
+     "textures": 19,
+     "drawCalls": 24,
+     "triangles": 1248
+    },
+    {
+     "round": 1,
+     "preset": "JC-103",
+     "textures": 18,
+     "drawCalls": 24,
+     "triangles": 2528
+    },
+    {
+     "round": 1,
+     "preset": "JR-001",
+     "textures": 14,
+     "drawCalls": 23,
+     "triangles": 1200
+    },
+    {
+     "round": 1,
+     "preset": "JC-003B",
+     "textures": 16,
+     "drawCalls": 23,
+     "triangles": 1772
+    },
+    {
+     "round": 1,
+     "preset": "JC-102",
+     "textures": 19,
+     "drawCalls": 23,
+     "triangles": 2876
+    },
+    {
+     "round": 1,
+     "preset": "JH-001",
+     "textures": 15,
+     "drawCalls": 24,
+     "triangles": 968
+    },
+    {
+     "round": 1,
+     "preset": "JR-104",
+     "textures": 18,
+     "drawCalls": 24,
+     "triangles": 3872
+    },
+    {
+     "round": 1,
+     "preset": "JC-002",
+     "textures": 19,
+     "drawCalls": 24,
+     "triangles": 1248
+    },
+    {
+     "round": 2,
+     "preset": "JC-103",
+     "textures": 18,
+     "drawCalls": 24,
+     "triangles": 2528
+    },
+    {
+     "round": 2,
+     "preset": "JR-001",
+     "textures": 14,
+     "drawCalls": 23,
+     "triangles": 1200
+    },
+    {
+     "round": 2,
+     "preset": "JC-003B",
+     "textures": 16,
+     "drawCalls": 23,
+     "triangles": 1772
+    },
+    {
+     "round": 2,
+     "preset": "JC-102",
+     "textures": 19,
+     "drawCalls": 23,
+     "triangles": 2876
+    },
+    {
+     "round": 2,
+     "preset": "JH-001",
+     "textures": 15,
+     "drawCalls": 24,
+     "triangles": 968
+    },
+    {
+     "round": 2,
+     "preset": "JR-104",
+     "textures": 18,
+     "drawCalls": 24,
+     "triangles": 3872
+    },
+    {
+     "round": 2,
+     "preset": "JC-002",
+     "textures": 19,
+     "drawCalls": 24,
+     "triangles": 1248
+    }
+   ],
+   "peak1": 19,
+   "peak2": 19,
+   "texFinal1": 19,
+   "texFinal2": 19,
+   "texFirst": 19
+  },
+  "textureChurn": [
+   {
+    "step": "theme-dark",
+    "textures": 19,
+    "drawCalls": 24,
+    "geometries": 30
+   },
+   {
+    "step": "locale-id",
+    "textures": 24,
+    "drawCalls": 24,
+    "geometries": 30
+   },
+   {
+    "step": "theme-light",
+    "textures": 24,
+    "drawCalls": 24,
+    "geometries": 30
+   },
+   {
+    "step": "custom-wall-FM088",
+    "textures": 26,
+    "drawCalls": 24,
+    "geometries": 30
+   },
+   {
+    "step": "custom-wall-TI-GOLD",
+    "textures": 29,
+    "drawCalls": 24,
+    "geometries": 30
+   },
+   {
+    "step": "resize-1024",
+    "textures": 29,
+    "drawCalls": 24,
+    "geometries": 30
+   },
+   {
+    "step": "resize-1366",
+    "textures": 29,
+    "drawCalls": 24,
+    "geometries": 30
+   },
+   {
+    "step": "revert-preset",
+    "textures": 28,
+    "drawCalls": 24,
+    "geometries": 30
+   }
+  ],
+  "modelSwitch": {
+   "m670": {
+    "drawCalls": 24,
+    "triangles": 1248,
+    "textures": 28,
+    "geometries": 30,
+    "dpr": 1,
+    "carWidthM": 1.6,
+    "carDepthM": 1.4,
+    "carHeightM": 2.35
+   },
+   "m670bed": {
+    "drawCalls": 24,
+    "triangles": 1248,
+    "textures": 27,
+    "geometries": 30,
+    "dpr": 1,
+    "carWidthM": 1.4,
+    "carDepthM": 2.4,
+    "carHeightM": 2.4
+   },
+   "capOpts": [
+    {
+     "tid": "capacity-m670-1000",
+     "txt": "1000 kg· 13 persons 1600 × 1400 mm"
+    },
+    {
+     "tid": "capacity-m670-1350",
+     "txt": "1350 kg· 18 persons 1800 × 1500 mm"
+    },
+    {
+     "tid": "capacity-m670-1600-bed",
+     "txt": "1600 kg· 21 persons 1400 × 2400 mm"
+    },
+    {
+     "tid": "capacity-m670-2000",
+     "txt": "2000 kg· 26 persons 2000 × 1700 mm"
+    }
+   ],
+   "spec": "M670 · 1600 kg · 1400×2400 mm · JC-002"
+  },
+  "modelBack": {
+   "metrics": {
+    "drawCalls": 24,
+    "triangles": 1248,
+    "textures": 27,
+    "geometries": 30,
+    "dpr": 1,
+    "carWidthM": 2,
+    "carDepthM": 1.5,
+    "carHeightM": 2.4
+   },
+   "spec": "M300 · 1600 kg · 2000×1500 mm · JC-002"
+  },
+  "cd400": {
+   "cdBefore": "false",
+   "cdAfter": "true",
+   "meanAbsDiff": 0.25,
+   "metrics": {
+    "drawCalls": 26,
+    "triangles": 1262,
+    "textures": 28,
+    "geometries": 32,
+    "dpr": 1,
+    "carWidthM": 2,
+    "carDepthM": 1.5,
+    "carHeightM": 2.4
+   },
+   "errorsAdded": 0,
+   "restored": "false"
+  },
+  "door": {
+   "openLabel": "Doors Open",
+   "closedLabel": "Doors Closed",
+   "reopenedLabel": "Doors Open",
+   "meanAbsDiffClose": 7.83,
+   "meanAbsDiffReopenVsOpen": 0,
+   "closedPressed": "false",
+   "reopenedPressed": "true"
+  },
+  "locale": {
+   "idMarkers": [
+    "SPESIFIKASI",
+    "PLAFON & LANTAI",
+    "PINTU TERBUKA",
+    "PRESET",
+    "DINDING"
+   ],
+   "enMarkers": [
+    "SPECS",
+    "CEILING & FLOOR",
+    "PRESETS",
+    "PANELS & DOORS"
+   ]
+  },
+  "presentation": {
+   "hidden": {
+    "hasTopbar": false,
+    "hasDock": false,
+    "dockOpacity": null
+   },
+   "hiddenRects": {
+    "topbar": null,
+    "dock": null,
+    "camBar": {
+     "x": 12,
+     "y": 670,
+     "w": 492.5,
+     "h": 86,
+     "right": 504.5,
+     "bottom": 756
+    }
+   },
+   "camBarInPresentation": {
+    "rect": {
+     "x": 18,
+     "y": 714,
+     "w": 92.890625,
+     "h": 36
+    },
+    "visible": true
+   },
+   "restoredRects": {
+    "topbar": {
+     "x": 12,
+     "y": 12,
+     "w": 1342,
+     "h": 52,
+     "right": 1354,
+     "bottom": 64
+    },
+    "dock": {
+     "x": 1014,
+     "y": 76,
+     "w": 340,
+     "h": 680,
+     "right": 1354,
+     "bottom": 756
+    },
+    "camBar": {
+     "x": 12,
+     "y": 670,
+     "w": 492.5,
+     "h": 86,
+     "right": 504.5,
+     "bottom": 756
+    }
+   }
+  },
+  "theme": {
+   "light": {
+    "w": 1366,
+    "h": 768,
+    "meanLuma": 164.32,
+    "stdLuma": 77.56,
+    "stdRGB": 76.85,
+    "lumaBins": 27,
+    "hash": "fd0eb4b6"
+   },
+   "dark": {
+    "w": 1366,
+    "h": 768,
+    "meanLuma": 34.84,
+    "stdLuma": 38.98,
+    "stdRGB": 38.84,
+    "lumaBins": 27,
+    "hash": "ca9f923f"
+   },
+   "darkLabel": "Boardroom Dark",
+   "meanAbsDiff": 130.77,
+   "lightLuma": 164.32,
+   "darkLuma": 34.84
+  },
+  "newUI": {
+   "fonts": {
+    "inter": true,
+    "mono": true,
+    "loaded": [
+     "Inter Variable:100 900",
+     "JetBrains Mono Variable:100 800"
+    ]
+   },
+   "wallSwitches": [
+    {
+     "surf": "side",
+     "count": 11,
+     "pressed": [
+      "finish-sideWall-TI-DARK"
+     ],
+     "surfPressed": [
+      "wall-surface-side"
+     ]
+    },
+    {
+     "surf": "rear",
+     "count": 11,
+     "pressed": [
+      "finish-rearWall-ES-003"
+     ],
+     "surfPressed": [
+      "wall-surface-rear"
+     ]
+    },
+    {
+     "surf": "front",
+     "count": 11,
+     "pressed": [
+      "finish-frontReturn-HS-002"
+     ],
+     "surfPressed": [
+      "wall-surface-front"
+     ]
+    },
+    {
+     "surf": "doors",
+     "count": 11,
+     "pressed": [
+      "finish-doorFinish-HS-002"
+     ],
+     "surfPressed": [
+      "wall-surface-doors"
+     ]
+    }
+   ],
+   "wallCustom": {
+    "meanAbsDiff": 3.02,
+    "revert": "Revert to JC-002",
+    "mismatch": "Front HS-002 → FM088 · Doors HS-002 → FM088",
+    "pressed": [
+     "finish-sideWall-FM088"
+    ],
+    "spec": "M300 · 1000 kg · 1600×1400 mm · Custom"
+   },
+   "wallSync": {
+    "frontAfterSync": [
+     "finish-frontReturn-FM088"
+    ],
+    "doorsAfterSync": [
+     "finish-doorFinish-FM088"
+    ]
+   },
+   "revert": {
+    "afterRevert": {
+     "revert": false,
+     "activeTab": "tab-walls",
+     "spec": "M300 · 1000 kg · 1600×1400 mm · JC-002",
+     "side": [
+      "finish-sideWall-TI-DARK"
+     ],
+     "mismatch": "Front HS-002 → TI-DARK · Doors HS-002 → TI-DARK"
+    },
+    "revertDiff": 0,
+    "mismatch2": {
+     "text": "Front HS-001 → TI-DARK · Doors HS-002 → TI-DARK",
+     "revert": true
+    }
+   },
+   "camKeys": {
+    "camSeq": {
+     "1": [
+      "cam-hero-34"
+     ],
+     "2": [
+      "cam-interior-wide"
+     ],
+     "3": [
+      "cam-cop-closeup"
+     ],
+     "4": [
+      "cam-ceiling-detail"
+     ],
+     "5": [
+      "cam-door-lobby"
+     ]
+    },
+    "afterCtrl2": [
+     "cam-hero-34"
+    ]
+   },
+   "themeDoorKeys": {
+    "themeT": "Boardroom Dark",
+    "themeT2": "Gallery Light",
+    "doorD": "Doors Closed",
+    "doorD2": "Doors Open"
+   },
+   "presentation": {
+    "presState": {
+     "hasTopbar": false,
+     "hasDock": false,
+     "camVisible": true
+    },
+    "presCam": [
+     "cam-cop-closeup"
+    ],
+    "restRects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1342,
+      "h": 52,
+      "right": 1354,
+      "bottom": 64
+     },
+     "dock": {
+      "x": 1014,
+      "y": 76,
+      "w": 340,
+      "h": 680,
+      "right": 1354,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 670,
+      "w": 492.5,
+      "h": 86,
+      "right": 504.5,
+      "bottom": 756
+     }
+    }
+   },
+   "tabs": {
+    "tabsWalk": {
+     "start": "tab-walls",
+     "ArrowRight": {
+      "focus": "tab-ceiling-floor",
+      "selected": "tab-ceiling-floor",
+      "panelVisible": true
+     },
+     "End": {
+      "focus": "tab-specs",
+      "selected": "tab-specs",
+      "panelVisible": true
+     },
+     "ArrowLeft": {
+      "focus": "tab-fixtures",
+      "selected": "tab-fixtures",
+      "panelVisible": true
+     },
+     "Home": {
+      "focus": "tab-presets",
+      "selected": "tab-presets",
+      "panelVisible": true
+     }
+    },
+    "tablistInfo": {
+     "tablist": true,
+     "tabs": [
+      {
+       "id": "tab-presets",
+       "selected": "true",
+       "tabindex": "0",
+       "controls": "dock-panel-presets"
+      },
+      {
+       "id": "tab-walls",
+       "selected": "false",
+       "tabindex": "-1",
+       "controls": "dock-panel-walls"
+      },
+      {
+       "id": "tab-ceiling-floor",
+       "selected": "false",
+       "tabindex": "-1",
+       "controls": "dock-panel-ceiling-floor"
+      },
+      {
+       "id": "tab-fixtures",
+       "selected": "false",
+       "tabindex": "-1",
+       "controls": "dock-panel-fixtures"
+      },
+      {
+       "id": "tab-specs",
+       "selected": "false",
+       "tabindex": "-1",
+       "controls": "dock-panel-specs"
+      }
+     ]
+    }
+   },
+   "listbox": {
+    "lbOpen": {
+     "expanded": "true",
+     "listbox": true,
+     "opts": [
+      "capacity-m300-630",
+      "capacity-m300-800",
+      "capacity-m300-1000*",
+      "capacity-m300-1600"
+     ],
+     "focused": "capacity-m300-1000",
+     "activeDesc": null
+    },
+    "lbDown": "capacity-m300-1600",
+    "lbSelected": {
+     "expanded": "false",
+     "focus": "capacity-dropdown",
+     "label": "1600 kg 2000×1500 mm",
+     "m": {
+      "drawCalls": 24,
+      "triangles": 1248,
+      "textures": 24,
+      "geometries": 30,
+      "dpr": 1,
+      "carWidthM": 2,
+      "carDepthM": 1.5,
+      "carHeightM": 2.4
+     },
+     "spec": "M300 · 1600 kg · 2000×1500 mm · JC-002"
+    },
+    "lbEsc": {
+     "expanded": "false",
+     "focus": "capacity-dropdown",
+     "options": 0
+    },
+    "lbUp1": "capacity-m300-1000",
+    "lbUp2": "capacity-m300-800"
+   },
+   "cd400": {
+    "cdBefore": "false",
+    "cdAfter": "true",
+    "cdBack": "false",
+    "meanAbsDiff": 0.24
+   }
+  },
+  "embed": {
+   "dom": {
+    "embedControls": true,
+    "modelButtons": true,
+    "capacitySelect": true,
+    "theme": true,
+    "door": true,
+    "locale": true,
+    "topbarBits": false
+   },
+   "topbar": null,
+   "dock": {
+    "x": 1014,
+    "y": 12,
+    "w": 340,
+    "h": 744,
+    "right": 1354,
+    "bottom": 756
+   },
+   "camBar": {
+    "x": 12,
+    "y": 670,
+    "w": 492.5,
+    "h": 86,
+    "right": 504.5,
+    "bottom": 756
+   },
+   "luma": 188.59,
+   "stdRGB": 72.45,
+   "presetDiff": 6.48,
+   "capAfterM670": [
+    "m670-1000",
+    "m670-1350",
+    "m670-1600-bed",
+    "m670-2000"
+   ],
+   "embBed": {
+    "v": "m670-1600-bed",
+    "m": {
+     "drawCalls": 24,
+     "triangles": 4032,
+     "textures": 18,
+     "geometries": 31,
+     "dpr": 1,
+     "carWidthM": 1.4,
+     "carDepthM": 2.4,
+     "carHeightM": 2.4
+    },
+    "spec": "M670 · 1600 kg · 1400×2400 mm · JR-104"
+   },
+   "embBack": {
+    "v": "m300-1600",
+    "opts": [
+     "m300-630",
+     "m300-800",
+     "m300-1000",
+     "m300-1600"
+    ],
+    "m": {
+     "drawCalls": 25,
+     "triangles": 4044,
+     "textures": 18,
+     "geometries": 31,
+     "dpr": 1,
+     "carWidthM": 2,
+     "carDepthM": 1.5,
+     "carHeightM": 2.4
+    }
+   },
+   "themeDiff": 127.74,
+   "camDiff": 104.08,
+   "doorDiff": 5.6,
+   "embDoorBefore": "true",
+   "embDoorAfter": "false",
+   "textStart": "SJEC · M300 MRL\n\nCabin Configurator\nJR-104\nM300 MRL\nM670 Mini-MR\n630 kg · 1100×1"
+  }
+ },
+ "initial": {
+  "w": 1366,
+  "h": 768,
+  "meanLuma": 186.84,
+  "stdLuma": 72.65,
+  "stdRGB": 71.94,
+  "lumaBins": 28,
+  "hash": "e4925461"
+ },
+ "initialMetrics": {
+  "drawCalls": 24,
+  "triangles": 1248,
+  "textures": 19,
+  "geometries": 30,
+  "dpr": 1,
+  "carWidthM": 1.6,
+  "carDepthM": 1.4,
+  "carHeightM": 2.3
+ },
+ "layout": {
+  "1366x768-en": {
+   "audit": {
+    "viewport": {
+     "w": 1366,
+     "h": 768
+    },
+    "scroll": {
+     "sw": 1366,
+     "sh": 768,
+     "iw": 1366,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "rects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1342,
+      "h": 52,
+      "right": 1354,
+      "bottom": 64
+     },
+     "dock": {
+      "x": 1014,
+      "y": 76,
+      "w": 340,
+      "h": 680,
+      "right": 1354,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 670,
+      "w": 492.5,
+      "h": 86,
+      "right": 504.5,
+      "bottom": 756
+     }
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    },
+    "dockScroll": {
+     "sh": 678,
+     "ch": 678,
+     "sw": 338,
+     "cw": 338
+    },
+    "clipped": []
+   },
+   "tabs": [
+    {
+     "tab": "presets",
+     "dockOverflowY": 0,
+     "scroller": {
+      "sh": 738,
+      "ch": 560,
+      "canScroll": true
+     },
+     "horizontalSpillPx": 0
+    },
+    {
+     "tab": "walls",
+     "dockOverflowY": 0,
+     "scroller": {
+      "sh": 640,
+      "ch": 560,
+      "canScroll": true
+     },
+     "horizontalSpillPx": 0
+    },
+    {
+     "tab": "ceiling-floor",
+     "dockOverflowY": 0,
+     "scroller": {
+      "sh": 931,
+      "ch": 560,
+      "canScroll": true
+     },
+     "horizontalSpillPx": 0
+    },
+    {
+     "tab": "fixtures",
+     "dockOverflowY": 0,
+     "scroller": {
+      "sh": 862,
+      "ch": 560,
+      "canScroll": true
+     },
+     "horizontalSpillPx": 0
+    },
+    {
+     "tab": "specs",
+     "dockOverflowY": 0,
+     "scroller": {
+      "sh": 1718,
+      "ch": 560,
+      "canScroll": true
+     },
+     "horizontalSpillPx": 0
+    }
+   ]
+  },
+  "1366x768-id": {
+   "audit": {
+    "viewport": {
+     "w": 1366,
+     "h": 768
+    },
+    "scroll": {
+     "sw": 1366,
+     "sh": 768,
+     "iw": 1366,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "rects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1342,
+      "h": 52,
+      "right": 1354,
+      "bottom": 64
+     },
+     "dock": {
+      "x": 1014,
+      "y": 76,
+      "w": 340,
+      "h": 680,
+      "right": 1354,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 670,
+      "w": 490.4,
+      "h": 86,
+      "right": 502.4,
+      "bottom": 756
+     }
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    },
+    "dockScroll": {
+     "sh": 678,
+     "ch": 678,
+     "sw": 338,
+     "cw": 338
+    },
+    "clipped": []
+   },
+   "tabs": [
+    {
+     "tab": "presets",
+     "dockOverflowY": 0,
+     "scroller": {
+      "sh": 738,
+      "ch": 560,
+      "canScroll": true
+     },
+     "horizontalSpillPx": 0
+    },
+    {
+     "tab": "walls",
+     "dockOverflowY": 0,
+     "scroller": {
+      "sh": 640,
+      "ch": 560,
+      "canScroll": true
+     },
+     "horizontalSpillPx": 0
+    },
+    {
+     "tab": "ceiling-floor",
+     "dockOverflowY": 0,
+     "scroller": {
+      "sh": 931,
+      "ch": 560,
+      "canScroll": true
+     },
+     "horizontalSpillPx": 0
+    },
+    {
+     "tab": "fixtures",
+     "dockOverflowY": 0,
+     "scroller": {
+      "sh": 862,
+      "ch": 560,
+      "canScroll": true
+     },
+     "horizontalSpillPx": 0
+    },
+    {
+     "tab": "specs",
+     "dockOverflowY": 0,
+     "scroller": {
+      "sh": 1752,
+      "ch": 560,
+      "canScroll": true
+     },
+     "horizontalSpillPx": 0
+    }
+   ]
+  },
+  "1024x768-en": {
+   "audit": {
+    "viewport": {
+     "w": 1024,
+     "h": 768
+    },
+    "scroll": {
+     "sw": 1024,
+     "sh": 768,
+     "iw": 1024,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "rects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1000,
+      "h": 52,
+      "right": 1012,
+      "bottom": 64
+     },
+     "dock": {
+      "x": 712,
+      "y": 76,
+      "w": 300,
+      "h": 680,
+      "right": 1012,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 670,
+      "w": 492.5,
+      "h": 86,
+      "right": 504.5,
+      "bottom": 756
+     }
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    },
+    "dockScroll": {
+     "sh": 678,
+     "ch": 678,
+     "sw": 298,
+     "cw": 298
+    },
+    "clipped": []
+   },
+   "tabs": [
+    {
+     "tab": "presets",
+     "dockOverflowY": 0,
+     "scroller": {
+      "sh": 738,
+      "ch": 560,
+      "canScroll": true
+     },
+     "horizontalSpillPx": 0
+    },
+    {
+     "tab": "walls",
+     "dockOverflowY": 0,
+     "scroller": {
+      "sh": 656,
+      "ch": 560,
+      "canScroll": true
+     },
+     "horizontalSpillPx": 0
+    },
+    {
+     "tab": "ceiling-floor",
+     "dockOverflowY": 0,
+     "scroller": {
+      "sh": 931,
+      "ch": 560,
+      "canScroll": true
+     },
+     "horizontalSpillPx": 0
+    },
+    {
+     "tab": "fixtures",
+     "dockOverflowY": 0,
+     "scroller": {
+      "sh": 894,
+      "ch": 560,
+      "canScroll": true
+     },
+     "horizontalSpillPx": 0
+    },
+    {
+     "tab": "specs",
+     "dockOverflowY": 0,
+     "scroller": {
+      "sh": 1839,
+      "ch": 560,
+      "canScroll": true
+     },
+     "horizontalSpillPx": 0
+    }
+   ]
+  },
+  "1024x768-id": {
+   "audit": {
+    "viewport": {
+     "w": 1024,
+     "h": 768
+    },
+    "scroll": {
+     "sw": 1024,
+     "sh": 768,
+     "iw": 1024,
+     "ih": 768,
+     "overflowX": false,
+     "overflowY": false
+    },
+    "rects": {
+     "topbar": {
+      "x": 12,
+      "y": 12,
+      "w": 1000,
+      "h": 52,
+      "right": 1012,
+      "bottom": 64
+     },
+     "dock": {
+      "x": 712,
+      "y": 76,
+      "w": 300,
+      "h": 680,
+      "right": 1012,
+      "bottom": 756
+     },
+     "camBar": {
+      "x": 12,
+      "y": 670,
+      "w": 490.4,
+      "h": 86,
+      "right": 502.4,
+      "bottom": 756
+     }
+    },
+    "overlaps": {
+     "topbar_dock": 0,
+     "topbar_camBar": 0,
+     "dock_camBar": 0
+    },
+    "inViewport": {
+     "topbar": true,
+     "dock": true,
+     "camBar": true
+    },
+    "dockScroll": {
+     "sh": 678,
+     "ch": 678,
+     "sw": 298,
+     "cw": 298
+    },
+    "clipped": []
+   },
+   "tabs": [
+    {
+     "tab": "presets",
+     "dockOverflowY": 0,
+     "scroller": {
+      "sh": 756,
+      "ch": 560,
+      "canScroll": true
+     },
+     "horizontalSpillPx": 0
+    },
+    {
+     "tab": "walls",
+     "dockOverflowY": 0,
+     "scroller": {
+      "sh": 656,
+      "ch": 560,
+      "canScroll": true
+     },
+     "horizontalSpillPx": 0
+    },
+    {
+     "tab": "ceiling-floor",
+     "dockOverflowY": 0,
+     "scroller": {
+      "sh": 931,
+      "ch": 560,
+      "canScroll": true
+     },
+     "horizontalSpillPx": 0
+    },
+    {
+     "tab": "fixtures",
+     "dockOverflowY": 0,
+     "scroller": {
+      "sh": 879,
+      "ch": 560,
+      "canScroll": true
+     },
+     "horizontalSpillPx": 0
+    },
+    {
+     "tab": "specs",
+     "dockOverflowY": 0,
+     "scroller": {
+      "sh": 1842,
+      "ch": 560,
+      "canScroll": true
+     },
+     "horizontalSpillPx": 0
+    }
+   ]
+  }
+ },
+ "finishedAt": "2026-12-21T08:45:45.402Z",
+ "warnings": [
+  "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+  "[.WebGL-0x4cf403df2400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x4cf403df2400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no lo"
+ ],
+ "requestFailed": [],
+ "verdict": "NEEDS_FIX_CYCLE",
+ "checks": [
+  {
+   "id": "canvas-coverage",
+   "desc": "Canvas covers >= 90% viewport width & height",
+   "ok": true,
+   "level": "P0",
+   "detail": "100.0% x 100.0% (1366x768)",
+   "owner": "B1 (src/scene/)",
+   "file": "src/scene/",
+   "fix": "Make the R3F Canvas wrapper fill the studio shell (h-full w-full)."
+  },
+  {
+   "id": "non-blank-luma",
+   "desc": "Mean canvas luminance within [20, 240]",
+   "ok": true,
+   "level": "P0",
+   "detail": "meanLuma=186.84 (stdRGB=71.94, bins=28)",
+   "owner": "B1 (src/scene/)",
+   "file": "src/scene/",
+   "fix": "Fix lighting/exposure/tone-mapping so the default hero frame is mid-tone, not black or blown out."
+  },
+  {
+   "id": "non-blank-variance",
+   "desc": "RGB std across sampled grid > 12 (real shaded geometry)",
+   "ok": true,
+   "level": "P0",
+   "detail": "stdRGB=71.94, stdLuma=72.65",
+   "owner": "B1 (src/scene/)",
+   "file": "src/scene/",
+   "fix": "Scene looks flat/empty: restore geometry, PBR lighting and environment reflections."
+  },
+  {
+   "id": "budget-drawcalls",
+   "desc": "drawCalls <= 45",
+   "ok": true,
+   "level": "P1",
+   "detail": "drawCalls=24",
+   "owner": "B1 (src/scene/)",
+   "file": "src/scene/",
+   "fix": "Merge static meshes / instance repeated parts (buttons, bolts, rail brackets) to cut draw calls."
+  },
+  {
+   "id": "budget-triangles",
+   "desc": "triangles <= 120000",
+   "ok": true,
+   "level": "P1",
+   "detail": "triangles=1248",
+   "owner": "B1 (src/scene/)",
+   "file": "src/scene/",
+   "fix": "Reduce segment counts on curved parts."
+  },
+  {
+   "id": "budget-textures",
+   "desc": "textures <= 24",
+   "ok": true,
+   "level": "P1",
+   "detail": "textures=19",
+   "owner": "B1 (src/scene/)",
+   "file": "src/scene/materials/",
+   "fix": "Reuse/cache generated CanvasTextures and dispose on swap so the live GPU texture count stays <= 24."
+  },
+  {
+   "id": "budget-dpr",
+   "desc": "DPR sane (<= 2)",
+   "ok": true,
+   "level": "P2",
+   "detail": "dpr=1",
+   "owner": "B1 (src/scene/)",
+   "file": "src/scene/",
+   "fix": "Clamp dpr to [1, 2]."
+  },
+  {
+   "id": "preset-swap-pixels",
+   "desc": "JC-002 -> JR-104 changes rendered canvas pixels (live PBR swap)",
+   "ok": true,
+   "level": "P1",
+   "detail": "meanAbsDiff=6.48, luma 174.59->171.64, triangles 1248->3872, textures 19->18",
+   "owner": "B1 (src/scene/)",
+   "file": "src/scene/",
+   "fix": "JR-104 preset must visibly swap wall/door/ceiling/floor materials, not only the UI selection."
+  },
+  {
+   "id": "texture-cycle-budget",
+   "desc": "Textures stay <= 24 across two 7-preset cycles and do not grow round-over-round",
+   "ok": true,
+   "level": "P1",
+   "detail": "R1=JC-002:19 -> JC-103:18 -> JR-001:14 -> JC-003B:16 -> JC-102:19 -> JH-001:15 -> JR-104:18 -> JC-002:19 (peak 19) · R2=JC-103:18 -> JR-001:14 -> JC-003B:16 -> JC-102:19 -> JH-001:15 -> JR-104:18 -> JC-002:19 (peak 19, final 19 vs start 19)",
+   "owner": "B1 (src/scene/)",
+   "file": "src/scene/materials/",
+   "fix": "Keep the finish material/texture cache bounded: cache CanvasTextures per finish code, dispose replaced preset materials, and never hold more than 24 live textures."
+  },
+  {
+   "id": "budget-triangles-cycle",
+   "desc": "Triangles & drawCalls stay within budget across preset cycles",
+   "ok": true,
+   "level": "P1",
+   "detail": "peak triangles=3872, peak drawCalls=24",
+   "owner": "B1 (src/scene/)",
+   "file": "src/scene/",
+   "fix": "Reduce segment counts / merge meshes."
+  },
+  {
+   "id": "texture-churn-budget",
+   "desc": "Textures stay <= 24 through theme/locale/custom-finish/resize/revert churn (incl. transients)",
+   "ok": false,
+   "level": "P1",
+   "detail": "churn=theme-dark:19 -> locale-id:24 -> theme-light:24 -> custom-wall-FM088:26 -> custom-wall-TI-GOLD:29 -> resize-1024:29 -> resize-1366:29 -> revert-preset:28 (peak 29)",
+   "owner": "B1 (src/scene/)",
+   "file": "src/scene/materials/",
+   "fix": "Evict finish textures created for preview edits/resizes; dispose on surface change so transient churn never exceeds the 24 texture budget."
+  },
+  {
+   "id": "model-dims-bed",
+   "desc": "M670 + 1600 kg hospital bed car => 1.40 x 2.40 m",
+   "ok": true,
+   "level": "P1",
+   "detail": "car=1.4x2.4x2.4 m, spec=\"M670 · 1600 kg · 1400×2400 mm · JC-002\", options=4",
+   "owner": "Lead",
+   "file": "src/store/",
+   "fix": "capacity-m670-1600-bed must set carWidthM=1.40, carDepthM=2.40 and refresh debug metrics."
+  },
+  {
+   "id": "model-switch-back",
+   "desc": "Switching M670 1600 kg bed car back to M300 maps to same-tonnage 1600 kg (2000×1500 mm), no silent downgrade",
+   "ok": true,
+   "level": "P2",
+   "detail": "after M670/1600 kg -> M300: car=2x1.5x2.4 m, spec=\"M300 · 1600 kg · 2000×1500 mm · JC-002\"",
+   "owner": "Lead",
+   "file": "src/store/",
+   "fix": "Map unavailable capacity ids to the same tonnage on the target model (already expected: M300 1600 kg = 2000×1500 mm)."
+  },
+  {
+   "id": "fixture-cd400",
+   "desc": "tab-fixtures + toggle-cd400 toggles state, re-renders, zero console errors",
+   "ok": true,
+   "level": "P1",
+   "detail": "aria-checked false->true, meanAbsDiff=0.25, metrics drawCalls=26 tris=1262 tex=28",
+   "owner": "B1 (src/scene/)",
+   "file": "src/scene/",
+   "fix": "CD-400 auxiliary COP toggle must mount/unmount the auxiliary panel mesh and update aria-checked without errors."
+  },
+  {
+   "id": "door-toggle",
+   "desc": "door-toggle closes then reopens doors cleanly (pixels change and return)",
+   "ok": true,
+   "level": "P1",
+   "detail": "label \"Doors Open\" -> \"Doors Closed\" -> \"Doors Open\", diff close=7.83, reopen-vs-open=0",
+   "owner": "B1 (src/scene/)",
+   "file": "src/scene/",
+   "fix": "Door animation must move the leaf meshes across the opening and return to the exact open pose; aria-pressed must track state."
+  },
+  {
+   "id": "locale-toggle",
+   "desc": "locale-toggle shows Indonesian UI (\"SPESIFIKASI\"/\"PLAFON & LANTAI\") and toggles back to EN",
+   "ok": true,
+   "level": "P1",
+   "detail": "ID markers=[SPESIFIKASI, PLAFON & LANTAI, PINTU TERBUKA, PRESET, DINDING], back to EN markers=[SPECS, CEILING & FLOOR, PRESETS, PANELS & DOORS]",
+   "owner": "B2 (src/i18n/)",
+   "file": "src/i18n/",
+   "fix": "Ensure all dock tabs, top bar labels and preset copy have Indonesian translations."
+  },
+  {
+   "id": "presentation-h",
+   "desc": "Pressing \"h\" hides TopBar & ConfigDock cleanly while CameraBar stays visible; second \"h\" restores them",
+   "ok": true,
+   "level": "P1",
+   "detail": "hidden: topbar=false, dock=false, camBar={\"rect\":{\"x\":18,\"y\":714,\"w\":92.890625,\"h\":36},\"visible\":true}; restored: topbar={\"x\":12,\"y\":12,\"w\":1342,\"h\":52,\"right\":1354,\"bottom\":64}, dock={\"x\":1014,\"y\":76,\"w\":340,\"h\":680,\"right\":1354,\"bottom\":756}, camBar={\"x\":12,\"y\":670,\"w\":492.5,\"h\":86,\"right\":504.5,\"bottom\":756}",
+   "owner": "B2 (src/ui/)",
+   "file": "src/",
+   "fix": "Toggle presentationMode on \"h\" keydown (ignore when typing or modifier-held) to hide TopBar and ConfigDock while keeping CameraBar mounted and clickable; restore on second press."
+  },
+  {
+   "id": "camera-presets",
+   "desc": "All 5 camera presets render distinct non-blank frames",
+   "ok": true,
+   "level": "P1",
+   "detail": "uniqueHashes=5/5, blankOrFlat=[], luma=[hero-34:178.51, interior-wide:140.02, cop-closeup:140.92, ceiling-detail:131.87, door-lobby:198.76]",
+   "owner": "B1 (src/scene/)",
+   "file": "src/scene/",
+   "fix": "Each preset must move the camera to a distinct, well-lit, non-blank framing."
+  },
+  {
+   "id": "theme-toggle",
+   "desc": "theme-toggle switches gallery-light <-> boardroom-dark visibly",
+   "ok": true,
+   "level": "P1",
+   "detail": "label=\"Boardroom Dark\", meanAbsDiff=130.77, luma 164.32 -> 34.84",
+   "owner": "B1 (src/scene/)",
+   "file": "src/scene/",
+   "fix": "Boardroom-dark must dim/tint the studio lighting and backdrop enough to read as a distinct dark showroom."
+  },
+  {
+   "id": "fonts-loaded",
+   "desc": "Self-hosted Inter & JetBrains Mono faces actually load",
+   "ok": true,
+   "level": "P2",
+   "detail": "{\"inter\":true,\"mono\":true,\"loaded\":[\"Inter Variable:100 900\",\"JetBrains Mono Variable:100 800\"]}",
+   "owner": "B2 (src/index.css)",
+   "file": "src/index.css",
+   "fix": "Import @fontsource Inter + JetBrains Mono faces and set font-family tokens so both families load locally without network."
+  },
+  {
+   "id": "walls-surface-switcher",
+   "desc": "Walls tab surface switcher (side/rear/front/doors) swaps right-hand finish grid to the matching 11-swatch list",
+   "ok": true,
+   "level": "P1",
+   "detail": "[{\"surf\":\"side\",\"count\":11,\"pressed\":[\"finish-sideWall-TI-DARK\"],\"surfPressed\":[\"wall-surface-side\"]},{\"surf\":\"rear\",\"count\":11,\"pressed\":[\"finish-rearWall-ES-003\"],\"surfPressed\":[\"wall-surface-rear\"]},{\"surf\":\"front\",\"count\":11,\"pressed\":[\"finish-frontReturn-HS-002\"],\"surfPressed\":[\"wall-surface-front\"]},{\"surf\":\"doors\",\"count\":11,\"pressed\":[\"finish-doorFinish-HS-002\"],\"surfPressed\":[\"wall-surface-doors\"]}]",
+   "owner": "B2 (src/ui/)",
+   "file": "src/ui/",
+   "fix": "Wire each wall-surface-* segmented button to the finish grid of its surface key (finish-sideWall/rearWall/frontReturn/doorFinish-*), with the active surface aria-pressed."
+  },
+  {
+   "id": "walls-custom-finish",
+   "desc": "Custom side finish (FM088) changes pixels, marks preset custom and offers Revert to JC-002",
+   "ok": true,
+   "level": "P1",
+   "detail": "meanAbsDiff=3.02, revert=\"Revert to JC-002\", mismatch=\"Front HS-002 → FM088 · Doors HS-002 → FM088\", spec=\"M300 · 1000 kg · 1600×1400 mm · Custom\"",
+   "owner": "Lead",
+   "file": "src/store/",
+   "fix": "Applying a finish outside the preset must set presetId=null, show revert-preset button, and flag front/doors mismatch versus side."
+  },
+  {
+   "id": "walls-sync-front-doors",
+   "desc": "Sync Front & Doors copies the selected side finish onto Front Return and Doors",
+   "ok": true,
+   "level": "P1",
+   "detail": "front=[finish-frontReturn-FM088], doors=[finish-doorFinish-FM088]",
+   "owner": "B2 (src/ui/)",
+   "file": "src/ui/",
+   "fix": "Sync button must call the store to copy sideWall into frontReturn (or the supported equivalent) and doorFinish, updating the swatches."
+  },
+  {
+   "id": "walls-revert-preset",
+   "desc": "Revert to preset restores side TI-DARK, hides revert control, returns pixels to baseline; mismatched front flags mismatch hint",
+   "ok": true,
+   "level": "P1",
+   "detail": "afterRevert={\"revert\":false,\"activeTab\":\"tab-walls\",\"spec\":\"M300 · 1000 kg · 1600×1400 mm · JC-002\",\"side\":[\"finish-sideWall-TI-DARK\"],\"mismatch\":\"Front HS-002 → TI-DARK · Doors HS-002 → TI-DARK\"}, revertDiff=0; mismatch-after-front-HS-001=\"Front HS-001 → TI-DARK · Doors HS-002 → TI-DARK\"",
+   "owner": "B2 (src/ui/)",
+   "file": "src/ui/",
+   "fix": "revert-preset must re-apply the last preset (presetId) and clear custom state; front/door divergence from the side finish must render a visible mismatch hint."
+  },
+  {
+   "id": "keyboard-cameras",
+   "desc": "Keys 1-5 switch cameras to door-lobby/ceiling/cop/interior/hero; Ctrl+2 is modifier-safe",
+   "ok": true,
+   "level": "P1",
+   "detail": "{\"camSeq\":{\"1\":[\"cam-hero-34\"],\"2\":[\"cam-interior-wide\"],\"3\":[\"cam-cop-closeup\"],\"4\":[\"cam-ceiling-detail\"],\"5\":[\"cam-door-lobby\"]},\"afterCtrl2\":[\"cam-hero-34\"]}",
+   "owner": "Lead",
+   "file": "src/",
+   "fix": "Bind digit keys 1-5 to camera presets in App keyboard handler only when no ctrl/meta/alt modifier and not typing in an input."
+  },
+  {
+   "id": "keyboard-theme-door",
+   "desc": "Keys T (theme) and D (doors) toggle theme and doors",
+   "ok": true,
+   "level": "P1",
+   "detail": "theme: \"Boardroom Dark\" -> \"Gallery Light\"; door: \"Doors Closed\" -> \"Doors Open\"",
+   "owner": "Lead",
+   "file": "src/",
+   "fix": "Bind T/D keys to theme and door toggles (modifier-safe, ignore inputs) and keep aria-pressed/labels in sync."
+  },
+  {
+   "id": "presentation-cam-keys",
+   "desc": "H hides TopBar & dock while CameraBar stays live (key 3 works in presentation); H restores",
+   "ok": true,
+   "level": "P1",
+   "detail": "presentation={\"hasTopbar\":false,\"hasDock\":false,\"camVisible\":true}, cam via 3=[cam-cop-closeup], luma=141.48; restored topbar={\"x\":12,\"y\":12,\"w\":1342,\"h\":52,\"right\":1354,\"bottom\":64}, dock={\"x\":1014,\"y\":76,\"w\":340,\"h\":680,\"right\":1354,\"bottom\":756}, camBar={\"x\":12,\"y\":670,\"w\":492.5,\"h\":86,\"right\":504.5,\"bottom\":756}",
+   "owner": "B2 (src/ui/)",
+   "file": "src/ui/",
+   "fix": "Presentation mode must unmount TopBar and ConfigDock but keep CameraBar mounted/visible and keyboard shortcuts active; H restores both."
+  },
+  {
+   "id": "tabs-roving-keys",
+   "desc": "Tablist supports ArrowRight/ArrowLeft/Home/End roving focus + selection with role=tab/aria-selected",
+   "ok": true,
+   "level": "P1",
+   "detail": "{\"tabsWalk\":{\"start\":\"tab-walls\",\"ArrowRight\":{\"focus\":\"tab-ceiling-floor\",\"selected\":\"tab-ceiling-floor\",\"panelVisible\":true},\"End\":{\"focus\":\"tab-specs\",\"selected\":\"tab-specs\",\"panelVisible\":true},\"ArrowLeft\":{\"focus\":\"tab-fixtures\",\"selected\":\"tab-fixtures\",\"panelVisible\":true},\"Home\":{\"focus\":\"tab-presets\",\"selected\":\"tab-presets\",\"panelVisible\":true}},\"tablist\":true,\"tabs\":[{\"id\":\"tab-presets\",\"selected\":\"true\",\"tabindex\":\"0\",\"controls\":\"dock-panel-presets\"},{\"id\":\"tab-walls\",\"selected\":\"false\",\"tabindex\":\"-1\",\"controls\":\"dock-panel-walls\"},{\"id\":\"tab-ceiling-floor\",\"selected\":\"false\",\"tabindex\":\"-1\",\"controls\":\"dock-panel-ceiling-floor\"},{\"id\":\"tab-fixtures\",\"selected\":\"false\",\"tabindex\":\"-1\",\"controls\":\"dock-panel-fixtures\"},{\"id\":\"tab-specs\",\"selected\":\"false\",\"tabindex\":\"-1\",\"controls\":\"dock-panel-specs\"}]}",
+   "owner": "B2 (src/ui/)",
+   "file": "src/ui/",
+   "fix": "Implement roving tabindex on role=tablist: Arrow keys/Home/End move focus and activate the tab, keep aria-selected & tabpanel linked."
+  },
+  {
+   "id": "capacity-listbox-keys",
+   "desc": "Capacity listbox: Arrow keys move active option, Enter selects (M300 1600 kg = 2000×1500), Escape closes & restores focus to trigger",
+   "ok": true,
+   "level": "P1",
+   "detail": "{\"lbOpen\":{\"expanded\":\"true\",\"listbox\":true,\"opts\":[\"capacity-m300-630\",\"capacity-m300-800\",\"capacity-m300-1000*\",\"capacity-m300-1600\"],\"focused\":\"capacity-m300-1000\",\"activeDesc\":null},\"lbDown\":\"capacity-m300-1600\",\"lbSelected\":{\"expanded\":\"false\",\"focus\":\"capacity-dropdown\",\"label\":\"1600 kg 2000×1500 mm\",\"m\":{\"drawCalls\":24,\"triangles\":1248,\"textures\":24,\"geometries\":30,\"dpr\":1,\"carWidthM\":2,\"carDepthM\":1.5,\"carHeightM\":2.4},\"spec\":\"M300 · 1600 kg · 2000×1500 mm · JC-002\"},\"lbEsc\":{\"expanded\":\"false\",\"focus\":\"capacity-dropdown\",\"options\":0},\"lbUp1\":\"capacity-m300-1000\",\"lbUp2\":\"capacity-m300-800\"}",
+   "owner": "B2 (src/ui/)",
+   "file": "src/ui/",
+   "fix": "Manage focus/activedescendant on the capacity listbox with ArrowUp/Down (wrap), Enter/Space to select and Escape to close returning focus to capacity-dropdown."
+  },
+  {
+   "id": "cd400-whole-card",
+   "desc": "CD-400 switch is a whole-card button: clicking card body toggles true/false and re-renders auxiliary panel",
+   "ok": true,
+   "level": "P1",
+   "detail": "aria-checked false->true->false, card=314x97.875, meanAbsDiff=0.24",
+   "owner": "B2 (src/ui/)",
+   "file": "src/ui/",
+   "fix": "Make the entire CD-400 row a button[role=switch] with aria-checked and an aria-label; clicking anywhere on the card toggles CD-400 and the scene mounts/unmounts the auxiliary COP."
+  },
+  {
+   "id": "layout-overflow-1366x768-en",
+   "desc": "[1366x768 EN] Zero horizontal page overflow",
+   "ok": true,
+   "level": "P1",
+   "detail": "scroll 1366x768 vs viewport 1366x768",
+   "owner": "B2 (src/index.css)",
+   "file": "src/index.css",
+   "fix": "Contain overlay panels with overflow-hidden / min-w-0 so nothing pushes the page wider than the viewport."
+  },
+  {
+   "id": "layout-overlap-1366x768-en",
+   "desc": "[1366x768 EN] TopBar / ConfigDock / CameraBar do not overlap",
+   "ok": true,
+   "level": "P1",
+   "detail": "overlaps={\"topbar_dock\":0,\"topbar_camBar\":0,\"dock_camBar\":0}, topbar={\"x\":12,\"y\":12,\"w\":1342,\"h\":52,\"right\":1354,\"bottom\":64}, dock={\"x\":1014,\"y\":76,\"w\":340,\"h\":680,\"right\":1354,\"bottom\":756}, camBar={\"x\":12,\"y\":670,\"w\":492.5,\"h\":86,\"right\":504.5,\"bottom\":756}",
+   "owner": "B2 (src/ui/)",
+   "file": "src/ui/",
+   "fix": "Reposition or compact TopBar/ConfigDock/CameraBar at this breakpoint so bounding boxes are disjoint and inside the viewport."
+  },
+  {
+   "id": "layout-tabs-1366x768-en",
+   "desc": "[1366x768 EN] Dock tab content fits/scrolls cleanly",
+   "ok": true,
+   "level": "P2",
+   "detail": "presets:0px walls:0px ceiling-floor:0px fixtures:0px specs:0px",
+   "owner": "Lead",
+   "file": "src/",
+   "fix": ""
+  },
+  {
+   "id": "layout-overflow-1366x768-id",
+   "desc": "[1366x768 ID] Zero horizontal page overflow",
+   "ok": true,
+   "level": "P1",
+   "detail": "scroll 1366x768 vs viewport 1366x768",
+   "owner": "B2 (src/index.css)",
+   "file": "src/index.css",
+   "fix": "Contain overlay panels with overflow-hidden / min-w-0 so nothing pushes the page wider than the viewport."
+  },
+  {
+   "id": "layout-overlap-1366x768-id",
+   "desc": "[1366x768 ID] TopBar / ConfigDock / CameraBar do not overlap",
+   "ok": true,
+   "level": "P1",
+   "detail": "overlaps={\"topbar_dock\":0,\"topbar_camBar\":0,\"dock_camBar\":0}, topbar={\"x\":12,\"y\":12,\"w\":1342,\"h\":52,\"right\":1354,\"bottom\":64}, dock={\"x\":1014,\"y\":76,\"w\":340,\"h\":680,\"right\":1354,\"bottom\":756}, camBar={\"x\":12,\"y\":670,\"w\":490.4,\"h\":86,\"right\":502.4,\"bottom\":756}",
+   "owner": "B2 (src/ui/)",
+   "file": "src/ui/",
+   "fix": "Reposition or compact TopBar/ConfigDock/CameraBar at this breakpoint so bounding boxes are disjoint and inside the viewport."
+  },
+  {
+   "id": "layout-tabs-1366x768-id",
+   "desc": "[1366x768 ID] Dock tab content fits/scrolls cleanly",
+   "ok": true,
+   "level": "P2",
+   "detail": "presets:0px walls:0px ceiling-floor:0px fixtures:0px specs:0px",
+   "owner": "Lead",
+   "file": "src/",
+   "fix": ""
+  },
+  {
+   "id": "layout-overflow-1024x768-en",
+   "desc": "[1024x768 EN] Zero horizontal page overflow",
+   "ok": true,
+   "level": "P1",
+   "detail": "scroll 1024x768 vs viewport 1024x768",
+   "owner": "B2 (src/index.css)",
+   "file": "src/index.css",
+   "fix": "Contain overlay panels with overflow-hidden / min-w-0 so nothing pushes the page wider than the viewport."
+  },
+  {
+   "id": "layout-overlap-1024x768-en",
+   "desc": "[1024x768 EN] TopBar / ConfigDock / CameraBar do not overlap",
+   "ok": true,
+   "level": "P1",
+   "detail": "overlaps={\"topbar_dock\":0,\"topbar_camBar\":0,\"dock_camBar\":0}, topbar={\"x\":12,\"y\":12,\"w\":1000,\"h\":52,\"right\":1012,\"bottom\":64}, dock={\"x\":712,\"y\":76,\"w\":300,\"h\":680,\"right\":1012,\"bottom\":756}, camBar={\"x\":12,\"y\":670,\"w\":492.5,\"h\":86,\"right\":504.5,\"bottom\":756}",
+   "owner": "B2 (src/ui/)",
+   "file": "src/ui/",
+   "fix": "Reposition or compact TopBar/ConfigDock/CameraBar at this breakpoint so bounding boxes are disjoint and inside the viewport."
+  },
+  {
+   "id": "layout-tabs-1024x768-en",
+   "desc": "[1024x768 EN] Dock tab content fits/scrolls cleanly",
+   "ok": true,
+   "level": "P2",
+   "detail": "presets:0px walls:0px ceiling-floor:0px fixtures:0px specs:0px",
+   "owner": "Lead",
+   "file": "src/",
+   "fix": ""
+  },
+  {
+   "id": "layout-overflow-1024x768-id",
+   "desc": "[1024x768 ID] Zero horizontal page overflow",
+   "ok": true,
+   "level": "P1",
+   "detail": "scroll 1024x768 vs viewport 1024x768",
+   "owner": "B2 (src/index.css)",
+   "file": "src/index.css",
+   "fix": "Contain overlay panels with overflow-hidden / min-w-0 so nothing pushes the page wider than the viewport."
+  },
+  {
+   "id": "layout-overlap-1024x768-id",
+   "desc": "[1024x768 ID] TopBar / ConfigDock / CameraBar do not overlap",
+   "ok": true,
+   "level": "P1",
+   "detail": "overlaps={\"topbar_dock\":0,\"topbar_camBar\":0,\"dock_camBar\":0}, topbar={\"x\":12,\"y\":12,\"w\":1000,\"h\":52,\"right\":1012,\"bottom\":64}, dock={\"x\":712,\"y\":76,\"w\":300,\"h\":680,\"right\":1012,\"bottom\":756}, camBar={\"x\":12,\"y\":670,\"w\":490.4,\"h\":86,\"right\":502.4,\"bottom\":756}",
+   "owner": "B2 (src/ui/)",
+   "file": "src/ui/",
+   "fix": "Reposition or compact TopBar/ConfigDock/CameraBar at this breakpoint so bounding boxes are disjoint and inside the viewport."
+  },
+  {
+   "id": "layout-tabs-1024x768-id",
+   "desc": "[1024x768 ID] Dock tab content fits/scrolls cleanly",
+   "ok": true,
+   "level": "P2",
+   "detail": "presets:0px walls:0px ceiling-floor:0px fixtures:0px specs:0px",
+   "owner": "Lead",
+   "file": "src/",
+   "fix": ""
+  },
+  {
+   "id": "embed-mode",
+   "desc": "?embed=1 strips TopBar, renders EmbedControls (model/capacity/theme/door/locale) and keeps canvas/presets/cameras/door live",
+   "ok": true,
+   "level": "P1",
+   "detail": "topbar=null, dom={\"embedControls\":true,\"modelButtons\":true,\"capacitySelect\":true,\"theme\":true,\"door\":true,\"locale\":true,\"topbarBits\":false}, luma=188.59, stdRGB=72.45, presetDiff=6.48, bed=1.4x2.4 (M670 · 1600 kg · 1400×2400 mm · JR-104), themeDiff=127.74, camDiff=104.08, doorDiff=5.6",
+   "owner": "B2 (src/ui/)",
+   "file": "src/ui/",
+   "fix": "In embed mode render EmbedControls (model segmented, capacity <select>, theme/door/locale buttons) inside the dock header instead of TopBar; keep preset/camera/door/theme state wired to the same store."
+  },
+  {
+   "id": "shot-01-hero-jc002-light.png",
+   "desc": "Screenshot 01-hero-jc002-light.png non-blank 3D render",
+   "ok": true,
+   "level": "P0",
+   "detail": "meanLuma=186.84, stdRGB=71.94, lumaBins=28",
+   "owner": "B1 (src/scene/)",
+   "file": "src/scene/",
+   "fix": "Fix this preset/camera framing so the 3D render is visible and well exposed."
+  },
+  {
+   "id": "shot-02-luxury-jr104-dark.png",
+   "desc": "Screenshot 02-luxury-jr104-dark.png non-blank 3D render",
+   "ok": true,
+   "level": "P0",
+   "detail": "meanLuma=31.39, stdRGB=33.23, lumaBins=27",
+   "owner": "B1 (src/scene/)",
+   "file": "src/scene/",
+   "fix": "Fix this preset/camera framing so the 3D render is visible and well exposed."
+  },
+  {
+   "id": "shot-03-interior-jh001.png",
+   "desc": "Screenshot 03-interior-jh001.png non-blank 3D render",
+   "ok": true,
+   "level": "P0",
+   "detail": "meanLuma=120.96, stdRGB=55.34, lumaBins=28",
+   "owner": "B1 (src/scene/)",
+   "file": "src/scene/",
+   "fix": "Fix this preset/camera framing so the 3D render is visible and well exposed."
+  },
+  {
+   "id": "shot-04-cop-closeup.png",
+   "desc": "Screenshot 04-cop-closeup.png non-blank 3D render",
+   "ok": true,
+   "level": "P0",
+   "detail": "meanLuma=132.94, stdRGB=65.58, lumaBins=30",
+   "owner": "B1 (src/scene/)",
+   "file": "src/scene/",
+   "fix": "Fix this preset/camera framing so the 3D render is visible and well exposed."
+  },
+  {
+   "id": "shot-05-ceiling-sc503-id.png",
+   "desc": "Screenshot 05-ceiling-sc503-id.png non-blank 3D render",
+   "ok": true,
+   "level": "P0",
+   "detail": "meanLuma=120.1, stdRGB=87.46, lumaBins=32",
+   "owner": "B1 (src/scene/)",
+   "file": "src/scene/",
+   "fix": "Fix this preset/camera framing so the 3D render is visible and well exposed."
+  },
+  {
+   "id": "shot-06-ipad-1024x768.png",
+   "desc": "Screenshot 06-ipad-1024x768.png non-blank 3D render",
+   "ok": true,
+   "level": "P0",
+   "detail": "meanLuma=170.86, stdRGB=76.72, lumaBins=28",
+   "owner": "B1 (src/scene/)",
+   "file": "src/scene/",
+   "fix": "Fix this preset/camera framing so the 3D render is visible and well exposed."
+  },
+  {
+   "id": "console-errors",
+   "desc": "Zero console.error / pageerror / WebGL context-loss during full run",
+   "ok": true,
+   "level": "P0",
+   "detail": "clean",
+   "owner": "Lead",
+   "file": "src/",
+   "fix": "Eliminate the logged runtime error(s) at their source."
+  }
+ ],
+ "visualTickets": [
+  {
+   "id": "VT-1-ceiling-top-clipped",
+   "level": "P2",
+   "title": "ceiling-detail still tucks the SC-503 top edge behind TopBar; 2 of 4 LEDs hidden and visible ones read round, not square",
+   "owner": "B1 (src/scene/)",
+   "file": "src/scene/ (ceiling-detail camera preset + SC-503 ceiling assembly)",
+   "symptom": "In verify/screenshots/05-ceiling-sc503-id.png the SC-503 backlit ribbed panel is now well exposed and readable (huge improvement over Cycle 1's clipped white rectangle), with the perimeter LED ring glowing and Indonesian UI active. However the panel's entire top edge still runs above y=64 behind the floating TopBar, the upper two of the four corner LED units are occluded, and the two visible corner units look circular (rings) although the SC-503 option label reads 'Perimeter Ring + 4 Square LEDs'. A small blown-out specular blob also glares on the dark lower-centre surface (~x 688, y 690).",
+   "fix": "Pitch the ceiling-detail camera down ~10-12 deg / back up ~8% and raise its look-at target so the full ceiling rectangle (all 4 corners) sits between y=76 and y=560 below the TopBar. Reconcile the SC-503 LED mesh with its '4 Square LEDs' label (square recessed units) and tame the ES-002 dark-surface specular hotspot (raise roughness or lower key intensity)."
+  },
+  {
+   "id": "VT-2-braille-dots-tiny",
+   "level": "P3",
+   "title": "Braille dot clusters beside COP buttons are only ~2-3 px at 1366x768 (present but barely legible)",
+   "owner": "B1 (src/scene/)",
+   "file": "src/scene/ (COP button plate / Braille dot geometry)",
+   "symptom": "4x crop of 04-cop-closeup.png confirms BS001 renders rounded-square caps and BC001 circular-ring caps (styles differ correctly) and both carry Braille dot clusters beside G/1/2/3. At native 1366x768 each cluster is a 2-3 px white speck, effectively invisible without zoom; the gate asks for readable LCD + Braille buttons.",
+   "fix": "Increase Braille dot radius/spacing ~1.6x, darken/recess the dots against the brushed plate or add a subtle emboss ring so clusters read as tactile 6-dot cells at 100% zoom in the cop-closeup framing."
+  },
+  {
+   "id": "VT-3-preset-list-hard-clip",
+   "level": "P3",
+   "title": "Auto-scrolled preset list hard-clips a card mid-row against the dock header in shots 02-04",
+   "owner": "B2 (src/ui/)",
+   "file": "src/ui/ (ConfigDock presets scroll container) + src/index.css",
+   "symptom": "In 02-luxury-jr104-dark.png the top visible preset card (JC-103) is sliced across its top border just under the PRESETS tab strip; in 03/04 the section heading has scrolled away and the first card is partially clipped at the top edge. It reads as an accidental crop rather than a scroll affordance.",
+   "fix": "Add scroll-padding-top (matching section gap) plus a short top/bottom gradient fade mask on the dock scroller, or snap the active card to center when auto-scrolling on preset apply, so no card is cut mid-border under the header."
+  },
+  {
+   "id": "VT-4-wall-pattern-regularity",
+   "level": "P3",
+   "title": "TI-GOLD/ES-002 etched micro-pattern still reads as a regular wallpaper lattice at close range",
+   "owner": "B1 (src/scene/)",
+   "file": "src/scene/ (finish micro-pattern textures for TI-GOLD/ES-002)",
+   "symptom": "The loud diamond wallpaper from Cycle 1 is fixed (now a fine low-contrast etched micro-pattern, subtle in 01/02 and passable in 05), but at the COP-closeup distance (04) the golden cross/lattice tile repetition is still noticeable as a printed pattern rather than brushed/etched titanium.",
+   "fix": "Optional polish: break the translational repetition (multi-scale noise / staggered motif or UV jitter) and slightly reduce pattern contrast in TI-GOLD/EI-GOLD-ET so close-ups read as etched metal."
+  }
+ ],
+ "counts": {
+  "P0": 0,
+  "P1": 1,
+  "P2": 1,
+  "P3": 3
+ }
+}

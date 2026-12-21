@@ -1,0 +1,38 @@
+[
+ {
+  "id": "VT-1-ceiling-top-clipped",
+  "level": "P2",
+  "title": "ceiling-detail still tucks the SC-503 top edge behind TopBar; 2 of 4 LEDs hidden and visible ones read round, not square",
+  "owner": "B1 (src/scene/)",
+  "file": "src/scene/ (ceiling-detail camera preset + SC-503 ceiling assembly)",
+  "symptom": "In verify/screenshots/05-ceiling-sc503-id.png the SC-503 backlit ribbed panel is now well exposed and readable (huge improvement over Cycle 1's clipped white rectangle), with the perimeter LED ring glowing and Indonesian UI active. However the panel's entire top edge still runs above y=64 behind the floating TopBar, the upper two of the four corner LED units are occluded, and the two visible corner units look circular (rings) although the SC-503 option label reads 'Perimeter Ring + 4 Square LEDs'. A small blown-out specular blob also glares on the dark lower-centre surface (~x 688, y 690).",
+  "fix": "Pitch the ceiling-detail camera down ~10-12 deg / back up ~8% and raise its look-at target so the full ceiling rectangle (all 4 corners) sits between y=76 and y=560 below the TopBar. Reconcile the SC-503 LED mesh with its '4 Square LEDs' label (square recessed units) and tame the ES-002 dark-surface specular hotspot (raise roughness or lower key intensity)."
+ },
+ {
+  "id": "VT-2-braille-dots-tiny",
+  "level": "P3",
+  "title": "Braille dot clusters beside COP buttons are only ~2-3 px at 1366x768 (present but barely legible)",
+  "owner": "B1 (src/scene/)",
+  "file": "src/scene/ (COP button plate / Braille dot geometry)",
+  "symptom": "4x crop of 04-cop-closeup.png confirms BS001 renders rounded-square caps and BC001 circular-ring caps (styles differ correctly) and both carry Braille dot clusters beside G/1/2/3. At native 1366x768 each cluster is a 2-3 px white speck, effectively invisible without zoom; the gate asks for readable LCD + Braille buttons.",
+  "fix": "Increase Braille dot radius/spacing ~1.6x, darken/recess the dots against the brushed plate or add a subtle emboss ring so clusters read as tactile 6-dot cells at 100% zoom in the cop-closeup framing."
+ },
+ {
+  "id": "VT-3-preset-list-hard-clip",
+  "level": "P3",
+  "title": "Auto-scrolled preset list hard-clips a card mid-row against the dock header in shots 02-04",
+  "owner": "B2 (src/ui/)",
+  "file": "src/ui/ (ConfigDock presets scroll container) + src/index.css",
+  "symptom": "In 02-luxury-jr104-dark.png the top visible preset card (JC-103) is sliced across its top border just under the PRESETS tab strip; in 03/04 the section heading has scrolled away and the first card is partially clipped at the top edge. It reads as an accidental crop rather than a scroll affordance.",
+  "fix": "Add scroll-padding-top (matching section gap) plus a short top/bottom gradient fade mask on the dock scroller, or snap the active card to center when auto-scrolling on preset apply, so no card is cut mid-border under the header."
+ },
+ {
+  "id": "VT-4-wall-pattern-regularity",
+  "level": "P3",
+  "title": "TI-GOLD/ES-002 etched micro-pattern still reads as a regular wallpaper lattice at close range",
+  "owner": "B1 (src/scene/)",
+  "file": "src/scene/ (finish micro-pattern textures for TI-GOLD/ES-002)",
+  "symptom": "The loud diamond wallpaper from Cycle 1 is fixed (now a fine low-contrast etched micro-pattern, subtle in 01/02 and passable in 05), but at the COP-closeup distance (04) the golden cross/lattice tile repetition is still noticeable as a printed pattern rather than brushed/etched titanium.",
+  "fix": "Optional polish: break the translational repetition (multi-scale noise / staggered motif or UV jitter) and slightly reduce pattern contrast in TI-GOLD/EI-GOLD-ET so close-ups read as etched metal."
+ }
+]
