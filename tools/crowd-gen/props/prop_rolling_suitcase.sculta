@@ -1,0 +1,11 @@
+# Rolling hardshell suitcase 380 W x 240 D x 560 H mm (shell), extended handle, 4 spinner wheels.
+# Axes: sculta X = world X, sculta +Y = world -Z. Handle on top, centred. Exported GLB Y-up, floor y=0.
+shell = [box(0.38,0.24,0.56, at=(0,0,0.355)) | bevel(vertical,0.05,8) | bevel(top_rim,0.02,3) | bevel(bottom_rim,0.02,3)] + [box(0.012,0.245,0.50, at=(x,0,0.355)) for x in [-0.12,-0.06,0.0,0.06,0.12]] | smooth(35) | mat("shell", color=(0.70,0.72,0.74), metallic=0.4, roughness=0.3)
+trim = [
+  cyl(0.009,0.50,segs=24, at=( 0.07,0.06,0.83)),
+  cyl(0.009,0.50,segs=24, at=(-0.07,0.06,0.83)),
+  box(0.18,0.03,0.028, at=(0,0.06,1.07)) | bevel(all,0.012,4),
+  box(0.11,0.03,0.022, at=(0,-0.125,0.47)) | bevel(all,0.008,3),
+  box(0.40,0.03,0.025, at=(0,0.0,0.075)) | bevel(all,0.008,3)
+] + [cyl(0.022,0.02,segs=48,axis=x, at=(sx,sy,0.022)) for (sx,sy) in [(0.15,0.09),(-0.15,0.09),(0.15,-0.09),(-0.15,-0.09)]] + [box(0.03,0.03,0.035, at=(sx,sy,0.06)) for (sx,sy) in [(0.15,0.09),(-0.15,0.09),(0.15,-0.09),(-0.15,-0.09)]] | smooth(40) | mat("trim", color=(0.08,0.08,0.09), roughness=0.6)
+guards = [box(0.06,0.25,0.05, at=(sx,0,sz)) | bevel(all,0.015,4) for (sx,sz) in [(0.165,0.10),(-0.165,0.10),(0.165,0.61),(-0.165,0.61)]] | smooth(40) | mat("trim2", color=(0.08,0.08,0.09), roughness=0.6)
