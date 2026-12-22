@@ -1,13 +1,15 @@
 /**
- * EscalatorRig — frozen contract §5 entry point, mounted by Q1 only when
+ * EscalatorRig — frozen contract §5 entry point, mounted only when
  * productMode === 'escalator'. Props-only (no store reads). Centered at the
- * origin per contract §4: bottom landing +Z, top landing −Z.
+ * origin per contract §3: bottom landing +Z, top landing −Z.
  *
- * Demand-frameloop discipline: paused (default) means zero per-frame work —
- * only EscalatorSteps owns a useFrame, and it early-returns while paused.
- * The soft floor shadow footprint is rendered inside EscalatorTruss.
- * Module budget: ≤ 15 draw calls (2 steps + ≤6 balustrade + 7 truss),
- * well under the 32-call rig cap; ~25k tris worst case; 1 texture.
+ * Paused by default (`config.running === false`): only EscalatorSteps owns a
+ * useFrame, and it early-returns while paused — zero per-frame work. Layout
+ * geometry is memoized on the geometric config fields only, so LED /
+ * balustrade / running toggles never rebuild truss or step geometry.
+ *
+ * Draw-call budget: steps 4 + balustrade ≤ 12 (incl. 4 NewelCapAssets) +
+ * truss ≤ 8 = ≤ 24 calls worst case; 2 tiny procedural textures.
  */
 import { memo, useMemo } from 'react';
 import type { JSX } from 'react';
@@ -33,9 +35,9 @@ export const EscalatorRig = memo(function EscalatorRig(props: {
 
   return (
     <group>
-      <EscalatorSteps layout={layout} config={config} />
-      <EscalatorBalustrade layout={layout} config={config} />
-      <EscalatorTruss layout={layout} config={config} xrayMode={xrayMode} />
+      <EscalatorSteps layout={layout} running={config.running === true} />
+      <EscalatorBalustrade layout={layout} xrayMode={xrayMode} config={config} />
+      <EscalatorTruss layout={layout} xrayMode={xrayMode} />
     </group>
   );
 });

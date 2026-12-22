@@ -1,18 +1,16 @@
 /**
- * EscalatorTruss — heavy painted-graphite Warren truss (thicker gauge on
- * FEH302), side cladding that fades to 0.10 opacity in xrayMode, and the
- * drive / tension / E-CON internals rendered in brighter satin steel.
- * Includes the soft floor contact-shadow footprint (1 tiny canvas texture).
- * ≤ 7 draw calls for the whole module.
+ * EscalatorTruss — painted-graphite steel Warren truss (heavier gauge on
+ * FEH302 heavy-duty), side cladding that cuts away in X-Ray mode to reveal
+ * the drive / tension / E-CON / auxiliary-brake internals in brighter satin
+ * steel, and a soft floor contact-shadow footprint (1 tiny canvas texture).
+ * ≤ 8 draw calls for the whole module.
  */
 import { memo, useEffect, useMemo } from 'react';
 import type { JSX } from 'react';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import type { EscalatorConfig } from '../../types/sjec';
 import type { EscalatorLayout } from './escalatorMath';
-
-const LANDING_Y = 0.03;
+import { ESCALATOR_LANDING_Y_M } from './escalatorMath';
 
 type P2 = { z: number; y: number };
 type V3 = [number, number, number];
@@ -57,7 +55,10 @@ function quad(a: V3, b: V3, c: V3, d: V3): THREE.BufferGeometry {
   g.setAttribute('position', new THREE.Float32BufferAttribute([...a, ...b, ...c, ...d], 3));
   g.setAttribute(
     'normal',
-    new THREE.Float32BufferAttribute([n.x, n.y, n.z, n.x, n.y, n.z, n.x, n.y, n.z, n.x, n.y, n.z], 3),
+    new THREE.Float32BufferAttribute(
+      [n.x, n.y, n.z, n.x, n.y, n.z, n.x, n.y, n.z, n.x, n.y, n.z],
+      3,
+    ),
   );
   g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2));
   g.setIndex([0, 1, 2, 0, 2, 3]);
@@ -65,9 +66,15 @@ function quad(a: V3, b: V3, c: V3, d: V3): THREE.BufferGeometry {
 }
 
 function merge(parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
+  if (parts.length === 0) return new THREE.BufferGeometry();
+  const fallback = parts[0].clone();
   const merged = mergeGeometries(parts, false);
   parts.forEach((p) => p.dispose());
-  return merged ?? new THREE.BufferGeometry();
+  if (merged) {
+    fallback.dispose();
+    return merged;
+  }
+  return fallback;
 }
 
 /** Soft elliptical contact-shadow gradient — the module's only texture (128×64). */
@@ -97,8 +104,8 @@ function makeShadowTexture(): THREE.CanvasTexture | null {
 function buildAssets(layout: EscalatorLayout) {
   const W = layout.stepWidthM;
   const H = layout.topY;
-  const yBot = LANDING_Y;
-  const heavy = layout.modelId === 'FEH302';
+  const yBot = layout.landingYM || ESCALATOR_LANDING_Y_M;
+  const heavy = layout.heavyDuty ?? layout.modelId === 'FEH302';
   const depth = heavy ? 0.92 : 0.72; // truss depth below the top chord
   const gauge = heavy ? 0.11 : 0.075; // chord gauge
   const web = heavy ? 0.07 : 0.05; // diagonal / vertical gauge
@@ -141,21 +148,23 @@ function buildAssets(layout: EscalatorLayout) {
       members.push(beamAt(x, top[i], bot[i], web * 0.8, web * 0.8));
     }
   }
+  // Transverse floor ties + top portal ties (cutaway keeps these visible)
   for (let i = 0; i <= n; i += 2) {
     members.push(box(2 * xTruss, gauge * 0.8, gauge * 0.8, 0, bot[i].y, bot[i].z));
+    members.push(box(2 * xTruss, gauge * 0.55, gauge * 0.55, 0, top[i].y, top[i].z));
   }
   const memberGeo = merge(members);
 
-  // ── Side cladding panels following landing → incline → landing ──
-  const clad: THREE.BufferGeometry[] = [];
+  // ── Side cladding panels split per side so X-Ray can cut away the near (+X) face ──
   const edgePts: P2[] = [
     { z: zStart + 0.05, y: yTopAt(zStart + 0.05) },
-    { z: zBi, y: yBot - 0.1 },
-    { z: zTi, y: H - 0.1 },
+    { z: zBi, y: yTopAt(zBi) },
+    { z: zTi, y: yTopAt(zTi) },
     { z: zEnd - 0.05, y: yTopAt(zEnd - 0.05) },
   ];
-  for (const s of [-1, 1]) {
+  const makeCladding = (s: number): THREE.BufferGeometry => {
     const x = s * xClad;
+    const clad: THREE.BufferGeometry[] = [];
     for (let i = 0; i < edgePts.length - 1; i++) {
       const p1 = edgePts[i];
       const p2 = edgePts[i + 1];
@@ -168,29 +177,34 @@ function buildAssets(layout: EscalatorLayout) {
         ),
       );
     }
-  }
-  const claddingGeo = merge(clad);
+    return merge(clad);
+  };
+  const claddingPosGeo = makeCladding(1);
+  const claddingNegGeo = makeCladding(-1);
 
-  // ── Internals (brighter satin steel, revealed by xray cladding) ──
+  // ── Internals (brighter satin steel, revealed by the X-Ray cutaway) ──
   const internals: THREE.BufferGeometry[] = [];
   const driveZ = zTi - 0.1;
   const driveY = H - 0.35;
   const tensZ = zBi + 0.15;
   const tensY = 0.35;
 
-  // Drive: main shaft + twin sprockets + motor block + aux brake disc
+  // Drive: main shaft + twin sprockets + motor block + gearbox + aux brake disc
   internals.push(cylX(0.045, W + 0.24, 0, driveY, driveZ));
   internals.push(cylX(0.3, 0.06, -(W / 2 - 0.03), driveY, driveZ, 24));
   internals.push(cylX(0.3, 0.06, W / 2 - 0.03, driveY, driveZ, 24));
+  internals.push(cylX(0.13, 0.14, W / 2 - 0.07, driveY, driveZ, 18));
   internals.push(box(0.3, 0.26, 0.36, -0.2, H - 0.58, zTi - 0.48));
+  internals.push(box(0.2, 0.2, 0.22, 0.22, H - 0.55, zTi - 0.48));
   internals.push(cylX(0.17, 0.03, W / 2 + 0.085, driveY, driveZ, 24));
 
-  // Tension carriage + bottom sprockets + spring rods
+  // Tension carriage + bottom sprockets + spring rods + adjusters
   internals.push(box(W + 0.16, 0.1, 0.4, 0, 0.2, tensZ));
   internals.push(cylX(0.22, 0.06, -(W / 2 - 0.03), tensY, tensZ, 24));
   internals.push(cylX(0.22, 0.06, W / 2 - 0.03, tensY, tensZ, 24));
   internals.push(cylZ(0.02, 0.45, -(W / 2 - 0.08), 0.2, tensZ + 0.38));
   internals.push(cylZ(0.02, 0.45, W / 2 - 0.08, 0.2, tensZ + 0.38));
+  internals.push(cylX(0.03, W + 0.2, 0, 0.2, tensZ));
 
   // Step-chain loops wrapping drive + tension sprockets (both sides)
   const r1 = 0.3;
@@ -240,6 +254,8 @@ function buildAssets(layout: EscalatorLayout) {
   const stripGeo = box(0.3, 0.03, 0.012, 0.15, cabY + 0.18, cabZ + 0.145);
   // Tiny crimson accent: the aux main-shaft brake caliper
   const caliperGeo = box(0.1, 0.16, 0.12, W / 2 + 0.085, driveY + 0.17, driveZ);
+  // Cutaway access hatch frame edge left on the +X face in X-Ray
+  const shadowGeo = new THREE.PlaneGeometry(layout.trussLengthM + 0.6, layout.outerWidthM + 0.6);
 
   // ── Materials ──
   const memberMat = new THREE.MeshStandardMaterial({ color: '#3a3f45', metalness: 0.6, roughness: 0.5 });
@@ -281,11 +297,13 @@ function buildAssets(layout: EscalatorLayout) {
 
   return {
     memberGeo,
-    claddingGeo,
+    claddingPosGeo,
+    claddingNegGeo,
     internalsGeo,
     cabinetGeo,
     stripGeo,
     caliperGeo,
+    shadowGeo,
     memberMat,
     claddingMat,
     claddingXrayMat,
@@ -300,7 +318,6 @@ function buildAssets(layout: EscalatorLayout) {
 
 export const EscalatorTruss = memo(function EscalatorTruss(props: {
   layout: EscalatorLayout;
-  config: EscalatorConfig;
   xrayMode: boolean;
 }): JSX.Element {
   const { layout, xrayMode } = props;
@@ -309,11 +326,13 @@ export const EscalatorTruss = memo(function EscalatorTruss(props: {
   useEffect(() => {
     return () => {
       a.memberGeo.dispose();
-      a.claddingGeo.dispose();
+      a.claddingPosGeo.dispose();
+      a.claddingNegGeo.dispose();
       a.internalsGeo.dispose();
       a.cabinetGeo.dispose();
       a.stripGeo.dispose();
       a.caliperGeo.dispose();
+      a.shadowGeo.dispose();
       a.memberMat.dispose();
       a.claddingMat.dispose();
       a.claddingXrayMat.dispose();
@@ -329,8 +348,12 @@ export const EscalatorTruss = memo(function EscalatorTruss(props: {
   return (
     <group>
       <mesh geometry={a.memberGeo} material={a.memberMat} castShadow={false} />
+      {/* Near (+X) cladding cuts away in X-Ray; far side ghosts at 0.10 opacity */}
+      {!xrayMode && (
+        <mesh geometry={a.claddingPosGeo} material={a.claddingMat} castShadow={false} />
+      )}
       <mesh
-        geometry={a.claddingGeo}
+        geometry={a.claddingNegGeo}
         material={xrayMode ? a.claddingXrayMat : a.claddingMat}
         castShadow={false}
       />
@@ -342,12 +365,11 @@ export const EscalatorTruss = memo(function EscalatorTruss(props: {
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
         position={[0, 0.005, 0]}
+        geometry={a.shadowGeo}
         material={a.shadowMat}
         castShadow={false}
         receiveShadow={false}
-      >
-        <planeGeometry args={[layout.trussLengthM + 0.6, layout.outerWidthM + 0.6]} />
-      </mesh>
+      />
     </group>
   );
 });

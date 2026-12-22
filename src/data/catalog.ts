@@ -13,6 +13,8 @@ import type {
   ModelId,
   ProductMode,
   StepWidthMm,
+  UseCaseId,
+  FocusTargetId,
 } from '../types/sjec';
 
 export interface CapacitySpec {
@@ -318,6 +320,158 @@ export function getHotspotById(id: HotspotId): HotspotDef | undefined {
 
 export function getHotspotsByProduct(product: ProductMode): HotspotDef[] {
   return hotspots.filter((h) => h.product === product);
+}
+
+/* ───────────────────────── Pass 2.5 additive catalog (use cases + machine explainer) ───────────────────────── */
+
+export interface LocalizedText {
+  en: string;
+  id: string;
+}
+
+export interface UseCasePreset {
+  id: Exclude<UseCaseId, 'studio'>;
+  title: LocalizedText;
+  pitch: LocalizedText;
+  productMode: ProductMode;
+  modelId: ModelId;
+  capacityId: string;
+  presetId: string;
+  specs: [LocalizedText, LocalizedText, LocalizedText, LocalizedText];
+  wardrobe: string[];
+  focusTarget: FocusTargetId;
+}
+
+export const USE_CASE_PRESETS: Record<Exclude<UseCaseId, 'studio'>, UseCasePreset> = {
+  office: {
+    id: 'office',
+    title: { en: 'Office Tower', id: 'Menara Kantor' },
+    pitch: {
+      en: 'Quiet, fast vertical transport for daily commuters — no rooftop plant room.',
+      id: 'Transportasi vertikal yang tenang dan cepat untuk pekerja harian — tanpa ruang mesin di atap.',
+    },
+    productMode: 'elevator',
+    modelId: 'sjec-m300',
+    capacityId: 'm300-1000',
+    presetId: 'JC-002',
+    specs: [
+      { en: 'Fits 13 people', id: 'Muat 13 orang' },
+      { en: 'No rooftop plant room', id: 'Tanpa ruang mesin di atap' },
+      { en: 'Whisper 52 dB', id: 'Senyap 52 dB' },
+      { en: '30% less power', id: '30% lebih hemat daya' },
+    ],
+    wardrobe: ['#1f2a44', '#2b2d33', '#8b8d91', '#d8c9b0', '#5a4636'],
+    focusTarget: 'lobby',
+  },
+  mall: {
+    id: 'mall',
+    title: { en: 'Shopping Mall', id: 'Pusat Perbelanjaan' },
+    pitch: {
+      en: 'Smooth, high-traffic escalators connecting every retail level effortlessly.',
+      id: 'Eskalator mulus untuk lalu lintas padat yang menghubungkan setiap lantai ritel.',
+    },
+    productMode: 'escalator',
+    modelId: 'sjec-m300',
+    capacityId: 'm300-1600',
+    presetId: 'JR-001',
+    specs: [
+      { en: '30° smooth ride', id: 'Kemiringan nyaman 30°' },
+      { en: 'Up to 5.2 m rise', id: 'Naik hingga 5,2 m' },
+      { en: '1000 mm step width', id: 'Lebar pijakan 1000 mm' },
+      { en: 'EN 115 safety', id: 'Standar keselamatan EN 115' },
+    ],
+    wardrobe: ['#c8b8a4', '#3f4a5a', '#e6ddd0', '#7d6b5d', '#2d2a28'],
+    focusTarget: 'esc-hero',
+  },
+  hospital: {
+    id: 'hospital',
+    title: { en: 'Hospital', id: 'Rumah Sakit' },
+    pitch: {
+      en: 'Wide, sanitary cabins sized for beds, stretchers and care teams.',
+      id: 'Kabinet luas dan higienis untuk tempat tidur, tandu, dan tim medis.',
+    },
+    productMode: 'elevator',
+    modelId: 'sjec-m670',
+    capacityId: 'm670-1600-bed',
+    presetId: 'JC-003B',
+    specs: [
+      { en: 'Fits a full bed + team', id: 'Muat ranjang + tim medis' },
+      { en: '21 people / 1600 kg', id: '21 orang / 1600 kg' },
+      { en: 'Easy-clean steel walls', id: 'Dinding baja mudah dibersihkan' },
+      { en: 'EN 81-70 accessible', id: 'Aksesibel EN 81-70' },
+    ],
+    wardrobe: ['#1f7a78', '#2b8a87', '#d7e3e2', '#41556b', '#8aa6a3'],
+    focusTarget: 'lobby',
+  },
+  hotel: {
+    id: 'hotel',
+    title: { en: '5-Star Hotel', id: 'Hotel Bintang 5' },
+    pitch: {
+      en: 'Boutique walnut interiors and silent rides that feel like arrival.',
+      id: 'Interior kayu walnut butik dan perjalanan senyap layaknya penyambutan.',
+    },
+    productMode: 'elevator',
+    modelId: 'sjec-m670',
+    capacityId: 'm670-1000',
+    presetId: 'JH-001',
+    specs: [
+      { en: 'Boutique walnut finish', id: 'Finis walnut butik' },
+      { en: 'Whisper 52 dB', id: 'Senyap 52 dB' },
+      { en: '13 people / 1000 kg', id: '13 orang / 1000 kg' },
+      { en: '40% regen braking', id: 'Pengereman regen 40%' },
+    ],
+    wardrobe: ['#b6895b', '#4a5568', '#e8dccb', '#6b4f3a', '#22252a'],
+    focusTarget: 'lobby',
+  },
+};
+
+export interface MachineExplainerCard {
+  id: 'm300-mrl' | 'm670-mini-mr';
+  modelId: ModelId;
+  model: string;
+  title: LocalizedText;
+  summary: LocalizedText;
+  bullets: LocalizedText[];
+}
+
+export const MACHINE_EXPLAINER: MachineExplainerCard[] = [
+  {
+    id: 'm300-mrl',
+    modelId: 'sjec-m300',
+    model: 'M300 MRL',
+    title: { en: 'M300 · Machine-Room-Less', id: 'M300 · Tanpa Ruang Mesin' },
+    summary: {
+      en: 'Compact permanent-magnet gearless traction tucked inside the hoistway — no rooftop machine room.',
+      id: 'Traksi gearless magnet permanen ringkas di dalam hoistway — tanpa ruang mesin di atap.',
+    },
+    bullets: [
+      { en: 'PM gearless traction for quiet, efficient rides', id: 'Traksi PM gearless untuk perjalanan senyap dan efisien' },
+      { en: 'Flat roof slab — saves rooftop space and structure', id: 'Atap datar — hemat ruang dan struktur bangunan' },
+      { en: '20–40% regenerative braking energy recovered', id: 'Energi pengereman regeneratif 20–40% dimanfaatkan kembali' },
+      { en: '90% standby savings with auto-wakeup', id: 'Hemat 90% saat siaga dengan auto-wakeup' },
+    ],
+  },
+  {
+    id: 'm670-mini-mr',
+    modelId: 'sjec-m670',
+    model: 'M670 Mini-MR',
+    title: { en: 'M670 · Mini Machine Room', id: 'M670 · Ruang Mesin Mini' },
+    summary: {
+      en: 'Dedicated walk-in machine room directly above the shaft for heavy-duty service access and ceiling loads.',
+      id: 'Ruang mesin khusus di atas shaft untuk akses servis beban berat dan kapasitas angkat tinggi.',
+    },
+    bullets: [
+      { en: 'PM gearless traction rated up to 2000 kg', id: 'Traksi PM gearless hingga 2000 kg' },
+      { en: 'Walk-in machine slab with service platform', id: 'Pelat ruang mesin dengan platform servis' },
+      { en: 'Easy servicing access to motor, brake and controller', id: 'Akses servis mudah ke motor, rem, dan kontroler' },
+      { en: 'Same 20–40% regen braking and 90% standby savings', id: 'Pengereman regen 20–40% dan hemat siaga 90% yang sama' },
+    ],
+  },
+];
+
+export function getUseCasePreset(id: UseCaseId): UseCasePreset | undefined {
+  if (id === 'studio') return undefined;
+  return USE_CASE_PRESETS[id];
 }
 
 export type { CabinConfig };

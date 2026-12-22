@@ -1,0 +1,122 @@
+# SJEC / Prawita Karya stylized corporate editorial figure (~1.70 m)
+# Local geometry is authored around each part's joint pivot at the origin.
+# Sculta authoring axes: X = figure left(+X)/right(-X), Y = back(+)/forward(-), Z = up.
+# Exported GLB: Y-up, facing +Z, feet origin at (0,0,0), height ~1.70 m.
+# Scene inst transforms mirror FIGURE_REST_POSE so the raw GLB stands assembled
+# while each mesh/geometry accessor remains pivot-local.
+
+def ring(rx, ry, z, n=28, ox=0, oy=0) = [(ox + rx*cos(2*pi*i/n), oy + ry*sin(2*pi*i/n)) for i in range(n)]
+
+# ── torso: pivot at waist/pelvis center ──
+p_torso = loft([
+  (-0.075, ring(0.125,0.085,-0.075,32)),
+  (-0.045, ring(0.150,0.100,-0.045,32)),
+  ( 0.000, ring(0.150,0.100, 0.000,32)),
+  ( 0.070, ring(0.140,0.095, 0.070,32)),
+  ( 0.150, ring(0.140,0.096, 0.150,32)),
+  ( 0.260, ring(0.156,0.104, 0.260,32)),
+  ( 0.360, ring(0.178,0.112, 0.360,32)),
+  ( 0.435, ring(0.198,0.116, 0.435,32)),
+  ( 0.475, ring(0.188,0.110, 0.475,32)),
+  ( 0.505, ring(0.145,0.092, 0.505,32)),
+  ( 0.522, ring(0.090,0.070, 0.522,32))
+]) | smooth(42) | mat("figure_jacket", color=(0.16,0.24,0.32), metallic=0, roughness=0.52)
+
+# ── head: pivot at neck base, no facial features (smooth editorial ovoid) ──
+p_head = loft([
+  (-0.035, ring(0.048,0.050,-0.035,32)),
+  ( 0.015, ring(0.044,0.046, 0.015,32)),
+  ( 0.050, ring(0.047,0.050, 0.050,32)),
+  ( 0.068, ring(0.056,0.062, 0.068,32)),
+  ( 0.092, ring(0.074,0.083, 0.092,32)),
+  ( 0.125, ring(0.086,0.096, 0.125,32)),
+  ( 0.165, ring(0.091,0.102, 0.165,32)),
+  ( 0.205, ring(0.086,0.099, 0.205,32)),
+  ( 0.238, ring(0.070,0.086, 0.238,32)),
+  ( 0.258, ring(0.043,0.056, 0.258,32)),
+  ( 0.265, ring(0.012,0.016, 0.265,32))
+]) | smooth(42) | mat("figure_skin", color=(0.74,0.52,0.38), metallic=0, roughness=0.62)
+
+# ── hair: pivot at neck base (same head pivot), sculpted swept-back volume ──
+p_hair = loft([
+  (0.078, ring(0.060,0.058,0.078,32,0.000,0.045)),
+  (0.105, ring(0.085,0.075,0.105,32,0.000,0.038)),
+  (0.140, ring(0.097,0.088,0.140,32,0.002,0.030)),
+  (0.180, ring(0.101,0.100,0.180,32,0.004,0.022)),
+  (0.215, ring(0.100,0.104,0.215,32,0.006,0.010)),
+  (0.245, ring(0.091,0.104,0.245,32,0.008,0.000)),
+  (0.266, ring(0.068,0.084,0.266,32,0.008,0.004)),
+  (0.276, ring(0.038,0.052,0.276,32,0.008,0.008)),
+  (0.280, ring(0.010,0.014,0.280,32,0.008,0.008))
+]) | smooth(42) | mat("figure_hair", color=(0.15,0.095,0.070), metallic=0, roughness=0.44)
+
+# ── arms: pivot at shoulder joint, sculpted sleeve + rounded hand ──
+arm_prof = [
+  (0.000, 0.035),(0.030, 0.030),(0.052, 0.016),(0.064,-0.010),
+  (0.066,-0.045),(0.060,-0.110),(0.052,-0.210),(0.047,-0.320),
+  (0.045,-0.390),(0.046,-0.445),(0.043,-0.520),(0.038,-0.565),
+  (0.040,-0.588),(0.042,-0.615),(0.038,-0.648),(0.024,-0.668),(0.000,-0.675)
+]
+arm_prof_r = [
+  (0.000, 0.035),(0.030, 0.030),(0.052, 0.016),(0.064,-0.010),
+  (0.066,-0.045),(0.060,-0.110),(0.052,-0.210),(0.047,-0.320),
+  (0.045,-0.390),(0.046,-0.445),(0.043,-0.518),(0.038,-0.562),
+  (0.040,-0.586),(0.042,-0.613),(0.038,-0.645),(0.024,-0.664),(0.000,-0.670)
+]
+p_arm_l = revolve(arm_prof, segs=28) | scale(1,0.90,1) | smooth(42) | mat("figure_jacket", color=(0.16,0.24,0.32), metallic=0, roughness=0.52)
+p_arm_r = revolve(arm_prof_r, segs=28) | scale(1,0.90,1) | smooth(42) | mat("figure_jacket", color=(0.16,0.24,0.32), metallic=0, roughness=0.52)
+
+# ── legs: pivot at hip joint, tapered trousers flowing into rounded shoe ──
+p_leg_l = loft([
+  ( 0.045, ring(0.070,0.078, 0.045,28,0,-0.000)),
+  ( 0.015, ring(0.090,0.098, 0.015,28,0, 0.000)),
+  (-0.060, ring(0.094,0.100,-0.060,28,0, 0.000)),
+  (-0.160, ring(0.088,0.094,-0.160,28,0, 0.000)),
+  (-0.300, ring(0.079,0.084,-0.300,28,0, 0.000)),
+  (-0.430, ring(0.070,0.075,-0.430,28,0, 0.000)),
+  (-0.560, ring(0.065,0.068,-0.560,28,0,-0.002)),
+  (-0.700, ring(0.058,0.060,-0.700,28,0,-0.004)),
+  (-0.800, ring(0.050,0.053,-0.800,28,0,-0.008)),
+  (-0.838, ring(0.047,0.050,-0.838,28,0,-0.010)),
+  (-0.858, ring(0.052,0.060,-0.858,28,0,-0.010)),
+  (-0.885, ring(0.057,0.092,-0.885,28,0,-0.040)),
+  (-0.912, ring(0.058,0.110,-0.912,28,0,-0.058)),
+  (-0.930, ring(0.052,0.104,-0.930,28,0,-0.058))
+]) | smooth(42) | mat("figure_trousers", color=(0.17,0.185,0.215), metallic=0, roughness=0.60)
+p_leg_r = loft([
+  ( 0.045, ring(0.068,0.077, 0.045,28,0,-0.000)),
+  ( 0.015, ring(0.088,0.098, 0.015,28,0, 0.000)),
+  (-0.060, ring(0.093,0.100,-0.060,28,0, 0.000)),
+  (-0.160, ring(0.086,0.094,-0.160,28,0, 0.000)),
+  (-0.300, ring(0.078,0.084,-0.300,28,0, 0.000)),
+  (-0.430, ring(0.071,0.076,-0.430,28,0, 0.000)),
+  (-0.560, ring(0.064,0.068,-0.560,28,0,-0.002)),
+  (-0.700, ring(0.057,0.061,-0.700,28,0,-0.004)),
+  (-0.800, ring(0.050,0.054,-0.800,28,0,-0.008)),
+  (-0.838, ring(0.046,0.051,-0.838,28,0,-0.010)),
+  (-0.858, ring(0.051,0.061,-0.858,28,0,-0.010)),
+  (-0.885, ring(0.056,0.094,-0.885,28,0,-0.040)),
+  (-0.912, ring(0.057,0.112,-0.912,28,0,-0.058)),
+  (-0.930, ring(0.051,0.106,-0.930,28,0,-0.058))
+]) | smooth(42) | mat("figure_trousers", color=(0.17,0.185,0.215), metallic=0, roughness=0.60)
+
+# ── briefcase: pivot at handle grip top, hangs down along -Z ──
+bc_body = box(0.360,0.085,0.290, at=(0,0,-0.215)) | bevel(all,0.018,3) | smooth(38)
+bc_handle = torus(0.040,0.008,segs=32,rings=12) | rot(90,0,0) | move(0,0,-0.048) | smooth(38)
+bc_flap = box(0.300,0.006,0.135, at=(0,-0.0415,-0.125)) | bevel(all,0.0026,2) | smooth(38)
+bc_clasp = box(0.046,0.008,0.026, at=(0,-0.0455,-0.108)) | bevel(all,0.0030,2) | smooth(38)
+p_briefcase = [bc_body, bc_handle, bc_flap, bc_clasp] | mat("figure_leather", color=(0.55,0.32,0.16), metallic=0, roughness=0.48)
+
+# ── assemble raw GLB scene at FIGURE_REST_POSE (sculta at = [x, -z_glb, y_glb]) ──
+inst(p_torso, at=( 0.000, 0.000, 0.940), name="torso")
+inst(p_head,  at=( 0.000, 0.000, 1.425), name="head")
+inst(p_hair,  at=( 0.000, 0.000, 1.425), name="hair")
+inst(p_arm_l, at=( 0.205, 0.000, 1.375), rot=(0,-6.875,0), name="arm_l")
+inst(p_arm_r, at=(-0.205, 0.000, 1.375), rot=(0, 6.875,0), name="arm_r")
+inst(p_leg_l, at=( 0.095, 0.000, 0.930), name="leg_l")
+inst(p_leg_r, at=(-0.095, 0.000, 0.930), name="leg_r")
+inst(p_briefcase, at=(-0.286,-0.005,0.730), name="briefcase")
+
+del("p_torso"); del("p_head"); del("p_hair")
+del("p_arm_l"); del("p_arm_r"); del("p_leg_l"); del("p_leg_r"); del("p_briefcase")
+del("bc_body"); del("bc_handle"); del("bc_flap"); del("bc_clasp")

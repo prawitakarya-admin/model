@@ -1,0 +1,81 @@
+{
+  "url": "http://127.0.0.1:4173/",
+  "overlayVisible": true,
+  "officeMetrics": {
+    "drawCalls": 59,
+    "triangles": 82547,
+    "textures": 18,
+    "geometries": 64,
+    "dpr": 1,
+    "carWidthM": 1.6,
+    "carDepthM": 1.4,
+    "carHeightM": 2.3,
+    "mechSource": "sculta-glb",
+    "productMode": "elevator",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 8
+  },
+  "metrics": {
+    "drawCalls": 48,
+    "triangles": 51976,
+    "textures": 9,
+    "geometries": 59,
+    "dpr": 1,
+    "carWidthM": 1.6,
+    "carDepthM": 1.4,
+    "carHeightM": 2.3,
+    "mechSource": "sculta-glb",
+    "productMode": "escalator",
+    "simMode": "idle",
+    "simPhase": 0,
+    "escalatorRunning": false,
+    "hotspotCount": 6
+  },
+  "contextLost": false,
+  "consoleErrors": [],
+  "consoleErrorCount": 0,
+  "warningCount": 1,
+  "glbBytes": 816928,
+  "glbKB": 798,
+  "glbFiles": [
+    [
+      "button-round.glb",
+      67824
+    ],
+    [
+      "button-square.glb",
+      33460
+    ],
+    [
+      "car-balustrade.glb",
+      84332
+    ],
+    [
+      "cop-bezel.glb",
+      36352
+    ],
+    [
+      "corporate-figure.glb",
+      128184
+    ],
+    [
+      "fob340.glb",
+      73552
+    ],
+    [
+      "newel-cap.glb",
+      49044
+    ],
+    [
+      "pm-traction.glb",
+      139988
+    ],
+    [
+      "stretcher.glb",
+      204192
+    ]
+  ],
+  "pass": true
+}

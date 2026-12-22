@@ -25,6 +25,26 @@ export type StepWidthMm = 600 | 800 | 1000;
 export type BalustradeType = 'slim-glass' | 'inclined-ss';
 export type SimMode = 'idle' | 'ard' | 'seismic';
 
+/* ───────────────────────── Pass 2.5 additive contracts (backwards-compatible) ───────────────────────── */
+
+export type UseCaseId = 'office' | 'mall' | 'hospital' | 'hotel' | 'studio';
+export type ExperienceMode = 'guided' | 'engineer';
+export type GuidedStepId = 'machine' | 'cabin' | 'touch' | 'tech';
+export type FocusTargetId =
+  | 'hero'
+  | 'lobby'
+  | 'machine-top'
+  | 'walls'
+  | 'ceiling'
+  | 'floor'
+  | 'cop'
+  | 'buttons'
+  | 'handrail'
+  | 'xray'
+  | 'esc-hero'
+  | 'esc-truss'
+  | 'esc-comb';
+
 export interface EscalatorConfig {
   modelId: EscalatorModelId;
   riseMm: number;
@@ -118,6 +138,14 @@ export interface SjecDebugBridge {
   setSimMode: (mode: SimMode) => void;
   selectHotspot: (id: HotspotId | null) => void;
   setEscalatorConfig: (partial: Partial<EscalatorConfig>) => void;
+  // Pass 2.5
+  setUseCase: (u: UseCaseId) => void;
+  dismissUseCasePicker: () => void;
+  setExperienceMode: (m: ExperienceMode) => void;
+  setGuidedStep: (s: GuidedStepId) => void;
+  focusPart: (t: FocusTargetId, instant?: boolean) => void;
+  setCrowdEnabled: (on: boolean) => void;
+  setMechMotion: (on: boolean) => void;
 }
 
 declare global {

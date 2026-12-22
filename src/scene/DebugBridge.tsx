@@ -58,6 +58,17 @@ export function DebugBridge(): null {
       setSimMode: (mode) => useAppStore.getState().setSimMode(mode),
       selectHotspot: (id) => useAppStore.getState().selectHotspot(id),
       setEscalatorConfig: (partial) => useAppStore.getState().patchEscalatorConfig(partial),
+      // ── Pass-2.5 bridge actions ──
+      setUseCase: (u) => useAppStore.getState().selectUseCase(u),
+      dismissUseCasePicker: () => useAppStore.getState().dismissUseCasePicker(),
+      setExperienceMode: (m) => useAppStore.getState().setExperienceMode(m),
+      setGuidedStep: (s) => useAppStore.getState().setGuidedStep(s),
+      focusPart: (t, instant) => {
+        sceneCommands.cameraInstant = !!instant;
+        useAppStore.getState().focusPart(t);
+      },
+      setCrowdEnabled: (on) => useAppStore.getState().setCrowdEnabled(on),
+      setMechMotion: (on) => useAppStore.getState().setMechMotion(on),
       forceRender: () => {
         invalidate();
         gl.render(scene, camera);
