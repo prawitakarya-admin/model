@@ -1,0 +1,33 @@
+# SJEC COP bezel — slim full-height chamfered stainless frame
+# Authoring frame: x = width, y = height, z = depth (0 mount back .. front), then rot x90
+# Exported GLB: Y-up, front +Z, mount-back plane at z = 0 (centered x/y on mount).
+
+frame0 = box(0.140,0.720,0.032, at=(0,0,0.016)) | bevel(all,0.006,2)
+pocket = box(0.112,0.105,0.034, at=(0,0.245,0.023)) | bevel(all,0.0022,1)
+slot = box(0.084,0.0062,0.024, at=(0,0,0.020)) | bevel(all,0.0014,1)
+
+frame = frame0 | cut(pocket)
+frame = frame | cut(slot, at=(0,-0.165,0))
+frame = frame | cut(slot, at=(0,-0.1775,0))
+frame = frame | cut(slot, at=(0,-0.1900,0))
+frame = frame | cut(slot, at=(0,-0.2025,0))
+frame = frame | cut(slot, at=(0,-0.2150,0))
+frame = frame | cut(slot, at=(0,-0.2275,0))
+frame = frame | cut(slot, at=(0,-0.2400,0))
+frame = frame | rot(90,0,0) | smooth(35) | mat("cop_stainless", color=(0.72,0.735,0.75), metallic=0.92, roughness=0.28)
+
+# Recessed stepped inner display trim (dark anodized)
+trim0 = box(0.1114,0.1044,0.012, at=(0,0.245,0.021)) | bevel(all,0.0012,1)
+trimc = box(0.1056,0.0986,0.024, at=(0,0.245,0.021))
+trim = trim0 | cut(trimc)
+trim = trim | rot(90,0,0) | smooth(35) | mat("cop_trim_dark", color=(0.12,0.13,0.145), metallic=0.75, roughness=0.34)
+
+# Deep recessed display glass slab
+display = box(0.1050,0.0980,0.0042, at=(0,0.245,0.0088)) | bevel(all,0.0012,1)
+display = display | rot(90,0,0) | smooth(35) | mat("cop_display_glass", color=(0.015,0.022,0.03), metallic=0.15, roughness=0.08)
+
+# Subtle violet-blue standby line at pocket base (separate emissive sliver)
+led = box(0.074,0.0018,0.0016, at=(0,0.202,0.0104)) | bevel(all,0.0005,1)
+led = led | rot(90,0,0) | mat("cop_standby_led", color=(0.25,0.42,0.55), metallic=0, roughness=0.3, emissive=(0.18,0.42,0.62))
+
+del("frame0"); del("pocket"); del("slot"); del("trim0"); del("trimc")

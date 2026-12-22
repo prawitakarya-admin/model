@@ -11,6 +11,7 @@ import { getDoorMaterial, getKickplateMaterial, sharedMaterials } from '../mater
 const FRONT_T = 0.055;
 const DOOR_T = 0.032;
 const DOOR_Z_OFFSET = 0.014; // panels recessed behind the return faces
+const REVEAL = 0.008; // 8 mm crisp panel / corner reveal
 
 interface DoorGeos {
   returns: THREE.BufferGeometry;
@@ -19,6 +20,58 @@ interface DoorGeos {
   dark: THREE.BufferGeometry;
   panel: THREE.BufferGeometry;
   panel2: THREE.BufferGeometry;
+}
+
+/** Split front returns into crisp cassette panels with 8 mm shadow reveals. */
+function buildReturnSide(
+  x0: number,
+  width: number,
+  H: number,
+  zf: number,
+  panels: THREE.BufferGeometry[],
+  dark: THREE.BufferGeometry[],
+): void {
+  const n = width > 0.15 ? 2 : 1;
+  const pw = (width - (n - 1) * REVEAL) / n;
+  for (let i = 0; i < n; i++) {
+    const cx = x0 + pw / 2 + i * (pw + REVEAL);
+    panels.push(translate(boxGeo(pw, H, FRONT_T, 0.75), cx, H / 2, zf + FRONT_T / 2));
+    // raised beveled face frame (same finish, merged into the same draw call)
+    panels.push(
+      translate(boxGeo(Math.max(0.008, pw - 0.014), H - 0.03, 0.004, 0.75), cx, H / 2, zf + FRONT_T + 0.001),
+    );
+    if (i < n - 1) {
+      const gx = cx + pw / 2 + REVEAL / 2;
+      dark.push(translate(boxGeo(REVEAL, H, 0.02, 0.7), gx, H / 2, zf + FRONT_T - 0.012));
+    }
+  }
+}
+
+/** Crisp framed door leaf: slab + proud stiles / rails, one material, one draw call. */
+function buildDoorLeaf(panelW: number, panelH: number): THREE.BufferGeometry {
+  const parts: THREE.BufferGeometry[] = [
+    translate(boxGeo(panelW, panelH, DOOR_T, 0.7), 0, panelH / 2, 0),
+  ];
+  const stileW = Math.min(0.022, Math.max(0.012, panelW * 0.14));
+  const insetX = Math.min(0.045, panelW * 0.18);
+  for (const s of [-1, 1]) {
+    parts.push(
+      translate(
+        boxGeo(stileW, panelH - 0.1, 0.004, 0.7),
+        s * (panelW / 2 - insetX),
+        panelH / 2,
+        DOOR_T / 2 + 0.0015,
+      ),
+    );
+  }
+  const railW = Math.max(0.05, panelW - insetX * 2 - stileW);
+  const railH = 0.024;
+  parts.push(translate(boxGeo(railW, railH, 0.004, 0.7), 0, panelH - 0.062, DOOR_T / 2 + 0.0015));
+  parts.push(translate(boxGeo(railW, railH, 0.004, 0.7), 0, 0.062, DOOR_T / 2 + 0.0015));
+  if (panelH > 1.8) {
+    parts.push(translate(boxGeo(0.012, panelH - 0.24, 0.004, 0.7), 0, panelH / 2, DOOR_T / 2 + 0.0015));
+  }
+  return mergeParts(parts);
 }
 
 function buildDoorGeometries(
@@ -32,11 +85,44 @@ function buildDoorGeometries(
   const zf = D / 2;
   const returnW = (W - doorW) / 2;
   const returns: THREE.BufferGeometry[] = [];
-  // front return panels flanking the opening
-  returns.push(translate(boxGeo(returnW, H, FRONT_T, 0.75), -(doorW / 2 + returnW / 2), H / 2, zf + FRONT_T / 2));
-  returns.push(translate(boxGeo(returnW, H, FRONT_T, 0.75), doorW / 2 + returnW / 2, H / 2, zf + FRONT_T / 2));
-  // overhead transom header
-  returns.push(translate(boxGeo(doorW, H - doorH, FRONT_T, 0.75), 0, (H + doorH) / 2, zf + FRONT_T / 2));
+  const dark: THREE.BufferGeometry[] = [];
+
+  // front return panels flanking the opening (multi-panel with 8 mm reveals)
+  buildReturnSide(-W / 2, returnW, H, zf, returns, dark);
+  buildReturnSide(doorW / 2, returnW, H, zf, returns, dark);
+
+  // overhead transom header split into crisp panels
+  const headerH = H - doorH;
+  const hn = doorW > 0.7 ? 3 : 2;
+  const hw = (doorW - (hn - 1) * REVEAL) / hn;
+  for (let i = 0; i < hn; i++) {
+    const cx = -doorW / 2 + hw / 2 + i * (hw + REVEAL);
+    returns.push(translate(boxGeo(hw, headerH, FRONT_T, 0.75), cx, doorH + headerH / 2, zf + FRONT_T / 2));
+    returns.push(
+      translate(
+        boxGeo(Math.max(0.008, hw - 0.014), Math.max(0.01, headerH - 0.028), 0.004, 0.75),
+        cx,
+        doorH + headerH / 2,
+        zf + FRONT_T + 0.001,
+      ),
+    );
+    if (i < hn - 1) {
+      const gx = cx + hw / 2 + REVEAL / 2;
+      dark.push(translate(boxGeo(REVEAL, headerH, 0.02, 0.7), gx, doorH + headerH / 2, zf + FRONT_T - 0.012));
+    }
+  }
+
+  // 8 mm recessed dark corner reveals at the front/side intersections
+  for (const sx of [-1, 1]) {
+    dark.push(
+      translate(
+        boxGeo(REVEAL, H, REVEAL, 0.75),
+        sx * (W / 2 - REVEAL / 2),
+        H / 2,
+        D / 2 - REVEAL / 2,
+      ),
+    );
+  }
 
   const jambs: THREE.BufferGeometry[] = [];
   if (doorType === 'CO-SPLAY') {
@@ -56,18 +142,15 @@ function buildDoorGeometries(
 
   // extruded aluminum sill with track grooves
   const sill = translate(boxGeo(doorW + 0.12, 0.022, 0.14, 0.6), 0, -0.004, zf + 0.04);
-  const dark: THREE.BufferGeometry[] = [];
   dark.push(translate(boxGeo(doorW + 0.1, 0.005, 0.012, 0.6), 0, 0.0065, zf + 0.012));
   dark.push(translate(boxGeo(doorW + 0.1, 0.005, 0.012, 0.6), 0, 0.0065, zf + 0.066));
   // door guide shadow line under the transom
   dark.push(translate(boxGeo(doorW, 0.006, 0.04, 0.6), 0, doorH - 0.003, zf + 0.01));
 
   const panelW = doorType === 'SO-NARROW' ? doorW / 2 + 0.02 : doorW / 2 - 0.006;
-  const panel = translate(boxGeo(panelW, doorH - 0.012, DOOR_T, 0.7), 0, doorH / 2, 0);
-  const panel2 =
-    doorType === 'SO-NARROW'
-      ? translate(boxGeo(panelW, doorH - 0.012, DOOR_T, 0.7), 0, doorH / 2, 0)
-      : panel.clone();
+  const panelH = doorH - 0.012;
+  const panel = buildDoorLeaf(panelW, panelH);
+  const panel2 = doorType === 'SO-NARROW' ? buildDoorLeaf(panelW, panelH) : panel.clone();
 
   return {
     returns: mergeParts(returns),

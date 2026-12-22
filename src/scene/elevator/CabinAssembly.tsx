@@ -4,10 +4,10 @@ import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import { useAppStore } from '../../store/useAppStore';
 import type { CabinConfig } from '../../types/sjec';
+import { getWallFinish } from '../../data/catalog';
 import { boxGeo, mergeParts, plainBoxGeo, quarterReturnGeo, translate } from '../geometry';
 import { easeInOutCubic, useCabinDims, useDisposableList } from '../hooks';
 import type { CabinDims } from '../hooks';
-import { getCopMaterial, getCd400Material } from '../materials/copCanvasTex';
 import {
   getCornerAO,
   getFloorMaterial,
@@ -17,11 +17,15 @@ import {
   getWoodGripMaterial,
   sharedMaterials,
 } from '../materials/pbrLibrary';
-import { getCopPlacement, railSegments, rightWallExclusions } from '../placement';
+import { railSegments, rightWallExclusions } from '../placement';
+import { CopHardware3D } from './CopHardware3D';
 
 const PANEL_T = 0.03; // interior cassette panel thickness
-const REVEAL_W = 0.005; // 5 mm reveal channel
+const REVEAL_W = 0.008; // 8 mm crisp reveal channel
+const CORNER_REVEAL = 0.008; // 8 mm dark corner reveal
 const SHELL_T = 0.055; // 55 mm exterior structural shell
+
+type WallStyle = 'mirror' | 'slat' | 'panel';
 
 interface WallParts {
   panels: THREE.BufferGeometry[];
@@ -29,26 +33,74 @@ interface WallParts {
   kick: THREE.BufferGeometry[];
 }
 
-/** 3-panel cassette wall in local frame: inner face at z=0, outward = -Z. */
-function cassetteWall(span: number, height: number): WallParts {
+/** Classify catalog wall finishes into crisp architectural families. */
+function classifyWall(code: string): WallStyle {
+  const meta = getWallFinish(code);
+  const desc = `${meta.code} ${meta.label_en} ${meta.generator}`.toLowerCase();
+  if (/mirror|etch|reflect/.test(desc) || (meta.metalness >= 0.82 && meta.roughness <= 0.22)) return 'mirror';
+  if (/slat|flute|wood|walnut|timber|grain|groove|linear/.test(desc)) return 'slat';
+  return 'panel';
+}
+
+/** Multi-panel cassette wall in local frame: inner face at z=0, outward = -Z. */
+function cassetteWall(span: number, height: number, style: WallStyle): WallParts {
   const panels: THREE.BufferGeometry[] = [];
   const dark: THREE.BufferGeometry[] = [];
   const kick: THREE.BufferGeometry[] = [];
-  const pw = (span - 2 * REVEAL_W) / 3;
-  for (let i = 0; i < 3; i++) {
-    const cx = -span / 2 + pw / 2 + i * (pw + REVEAL_W);
-    panels.push(translate(boxGeo(pw, height, PANEL_T, 0.75), cx, height / 2, -PANEL_T / 2));
-    if (i < 2) {
-      const gx = cx + pw / 2 + REVEAL_W / 2;
-      // reveal channel recessed 8 mm from the panel face
-      dark.push(translate(boxGeo(REVEAL_W, height, 0.024, 0.75), gx, height / 2, -0.004));
+  const gap = REVEAL_W;
+
+  if (style === 'slat') {
+    const n = Math.max(5, Math.round(span / 0.078));
+    const slatGap = 0.006;
+    const slatW = (span - (n - 1) * slatGap) / n;
+    for (let i = 0; i < n; i++) {
+      const cx = -span / 2 + slatW / 2 + i * (slatW + slatGap);
+      panels.push(translate(boxGeo(slatW, height, PANEL_T, 0.75), cx, height / 2, -PANEL_T / 2));
+      // crisp raised face chamfer strip (same finish, no extra draw call)
+      panels.push(
+        translate(boxGeo(Math.max(0.008, slatW - 0.008), height, 0.004, 0.75), cx, height / 2, 0.001),
+      );
+    }
+    // dark recessed backing behind slat gaps
+    dark.push(translate(boxGeo(span, height, 0.006, 0.6), 0, height / 2, -PANEL_T + 0.008));
+  } else if (style === 'mirror') {
+    const n = Math.max(2, Math.round(span / 0.62));
+    const pw = (span - (n - 1) * gap) / n;
+    for (let i = 0; i < n; i++) {
+      const cx = -span / 2 + pw / 2 + i * (pw + gap);
+      panels.push(translate(boxGeo(pw, height, PANEL_T, 0.85), cx, height / 2, -PANEL_T / 2));
+      // fine beveled mirror cassette face frame
+      panels.push(
+        translate(boxGeo(Math.max(0.01, pw - 0.016), height - 0.03, 0.003, 0.85), cx, height / 2, 0.002),
+      );
+      if (i < n - 1) {
+        const gx = cx + pw / 2 + gap / 2;
+        dark.push(translate(boxGeo(gap, height, 0.024, 0.75), gx, height / 2, -0.006));
+        // slim brushed stainless reveal trims flanking the 8 mm shadow channel
+        kick.push(translate(boxGeo(0.004, height - 0.12, 0.006, 0.6), gx - gap * 0.5 - 0.002, height / 2, 0.002));
+        kick.push(translate(boxGeo(0.004, height - 0.12, 0.006, 0.6), gx + gap * 0.5 + 0.002, height / 2, 0.002));
+      }
+    }
+  } else {
+    const n = Math.max(3, Math.round(span / 0.42));
+    const pw = (span - (n - 1) * gap) / n;
+    for (let i = 0; i < n; i++) {
+      const cx = -span / 2 + pw / 2 + i * (pw + gap);
+      panels.push(translate(boxGeo(pw, height, PANEL_T, 0.75), cx, height / 2, -PANEL_T / 2));
+      panels.push(
+        translate(boxGeo(Math.max(0.01, pw - 0.014), height - 0.024, 0.004, 0.75), cx, height / 2, 0.002),
+      );
+      if (i < n - 1) {
+        const gx = cx + pw / 2 + gap / 2;
+        dark.push(translate(boxGeo(gap, height, 0.024, 0.75), gx, height / 2, -0.004));
+      }
     }
   }
-  // 4 mm shadow trim at ceiling junction + 15 mm floor shadow gap
+
+  // 6 mm top shadow trim + 9 mm floor shadow reveal + 100 mm brushed kickplate
   dark.push(translate(boxGeo(span, 0.006, 0.02, 0.75), 0, height - 0.003, -0.004));
-  dark.push(translate(boxGeo(span, 0.015, 0.02, 0.75), 0, 0.0075, -0.004));
-  // 100 mm brushed kickplate, 12 mm proud
-  kick.push(translate(boxGeo(span, 0.1, 0.012, 0.5), 0, 0.065, 0.006));
+  dark.push(translate(boxGeo(span, 0.009, 0.02, 0.75), 0, 0.0045, -0.004));
+  kick.push(translate(boxGeo(span, 0.1, 0.012, 0.5), 0, 0.062, 0.006));
   return { panels, dark, kick };
 }
 
@@ -68,14 +120,21 @@ interface CabinGeos {
   kick: THREE.BufferGeometry;
   shell: THREE.BufferGeometry;
   floor: THREE.BufferGeometry;
+  cove: THREE.BufferGeometry;
 }
 
-function buildCabinGeometries(W: number, D: number, H: number): CabinGeos {
+function buildCabinGeometries(
+  W: number,
+  D: number,
+  H: number,
+  sideStyle: WallStyle,
+  rearStyle: WallStyle,
+): CabinGeos {
   const sideSpan = D - PANEL_T;
   const sideCenterZ = PANEL_T / 2;
-  const rear = cassetteWall(W, H);
-  const left = cassetteWall(sideSpan, H);
-  const right = cassetteWall(sideSpan, H);
+  const rear = cassetteWall(W, H, rearStyle);
+  const left = cassetteWall(sideSpan, H, sideStyle);
+  const right = cassetteWall(sideSpan, H, sideStyle);
   orient(rear.panels, 0, 0, 0, -D / 2);
   orient(rear.dark, 0, 0, 0, -D / 2);
   orient(rear.kick, 0, 0, 0, -D / 2);
@@ -86,6 +145,19 @@ function buildCabinGeometries(W: number, D: number, H: number): CabinGeos {
   orient(right.dark, -Math.PI / 2, W / 2, 0, sideCenterZ);
   orient(right.kick, -Math.PI / 2, W / 2, 0, sideCenterZ);
 
+  // recessed 8 mm dark corner reveals at rear/side intersections
+  const darkParts = [...rear.dark, ...left.dark, ...right.dark];
+  for (const sx of [-1, 1]) {
+    darkParts.push(
+      translate(
+        boxGeo(CORNER_REVEAL, H, CORNER_REVEAL, 0.75),
+        sx * (W / 2 - CORNER_REVEAL / 2),
+        H / 2,
+        -D / 2 + CORNER_REVEAL / 2,
+      ),
+    );
+  }
+
   // Exterior structural graphite shell (55 mm) + header ring + plinth
   const shellParts: THREE.BufferGeometry[] = [];
   const shellH = H + 0.12;
@@ -94,25 +166,85 @@ function buildCabinGeometries(W: number, D: number, H: number): CabinGeos {
   shellParts.push(translate(boxGeo(SHELL_T, shellH, D, 1.2), -sx, shellY, 0));
   shellParts.push(translate(boxGeo(SHELL_T, shellH, D, 1.2), sx, shellY, 0));
   shellParts.push(translate(boxGeo(W + 2 * PANEL_T + 2 * SHELL_T, shellH, SHELL_T, 1.2), 0, shellY, -D / 2 - PANEL_T - SHELL_T / 2));
-  // top structural header ring
   const beamY = H + 0.06;
   const outerW = W + 2 * PANEL_T + 2 * SHELL_T;
   shellParts.push(translate(boxGeo(outerW, 0.12, SHELL_T, 1.2), 0, beamY, D / 2 + SHELL_T / 2));
   shellParts.push(translate(boxGeo(outerW, 0.12, SHELL_T, 1.2), 0, beamY, -D / 2 - PANEL_T - SHELL_T / 2));
   shellParts.push(translate(boxGeo(SHELL_T, 0.12, D, 1.2), -sx, beamY, 0));
   shellParts.push(translate(boxGeo(SHELL_T, 0.12, D, 1.2), sx, beamY, 0));
-  // steel base plinth 120 mm tall, top tucked under the floor slab (no coplanar z-fight)
   shellParts.push(translate(boxGeo(W + 0.22, 0.12, D + 0.22, 1.2), 0, -0.08, 0));
+
+  // recessed ceiling cove LED fixture lines (architectural wall-wash source)
+  const coveParts: THREE.BufferGeometry[] = [
+    translate(boxGeo(W - 0.16, 0.012, 0.022, 0.5), 0, H - 0.032, -D / 2 + 0.038),
+    translate(boxGeo(0.022, 0.012, D - 0.2, 0.5), -W / 2 + 0.038, H - 0.032, -0.02),
+    translate(boxGeo(0.022, 0.012, D - 0.2, 0.5), W / 2 - 0.038, H - 0.032, -0.02),
+  ];
 
   return {
     rear: mergeParts(rear.panels),
     left: mergeParts(left.panels),
     right: mergeParts(right.panels),
-    dark: mergeParts([...rear.dark, ...left.dark, ...right.dark]),
+    dark: mergeParts(darkParts),
     kick: mergeParts([...rear.kick, ...left.kick, ...right.kick]),
     shell: mergeParts(shellParts),
     floor: translate(plainBoxGeo(W, 0.02, D), 0, -0.01, 0),
+    cove: mergeParts(coveParts),
   };
+}
+
+/* ------------------------------------------------------------------ */
+/* Real interior architectural wall-wash lighting                      */
+/* ------------------------------------------------------------------ */
+
+function WallWashLights({ W, D, H }: { W: number; D: number; H: number }): JSX.Element {
+  const targets = useMemo(
+    () => ({
+      rear: new THREE.Object3D(),
+      left: new THREE.Object3D(),
+      right: new THREE.Object3D(),
+    }),
+    [],
+  );
+  const yTop = H - 0.105;
+  return (
+    <>
+      <primitive object={targets.rear} position={[0, H * 0.42, -D / 2 + 0.015]} />
+      <primitive object={targets.left} position={[-W / 2 + 0.015, H * 0.42, 0]} />
+      <primitive object={targets.right} position={[W / 2 - 0.015, H * 0.42, 0]} />
+      {/* soft grazing washes down the rear + side wall finishes */}
+      <spotLight
+        position={[0, yTop, -D / 2 + 0.42]}
+        target={targets.rear}
+        color="#fff0d6"
+        intensity={7.5}
+        distance={5.5}
+        decay={1.5}
+        angle={0.95}
+        penumbra={0.9}
+      />
+      <spotLight
+        position={[-W / 2 + 0.34, yTop, 0]}
+        target={targets.left}
+        color="#eaf1ff"
+        intensity={6}
+        distance={5}
+        decay={1.5}
+        angle={1.0}
+        penumbra={0.9}
+      />
+      <spotLight
+        position={[W / 2 - 0.34, yTop, 0]}
+        target={targets.right}
+        color="#eaf1ff"
+        intensity={6}
+        distance={5}
+        decay={1.5}
+        angle={1.0}
+        penumbra={0.9}
+      />
+    </>
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -310,7 +442,6 @@ function additivePlaneMat(color: string): THREE.MeshBasicMaterial {
 
 export function CabinAssembly(props?: { xrayOpacity?: number; emergencyPower?: boolean }): JSX.Element {
   const config = useAppStore((s) => s.config);
-  const locale = useAppStore((s) => s.locale);
   const simMode = useAppStore((s) => s.simMode);
   const xrayOpacity = props?.xrayOpacity ?? 1;
   const emergencyPower = props?.emergencyPower ?? false;
@@ -327,6 +458,8 @@ export function CabinAssembly(props?: { xrayOpacity?: number; emergencyPower?: b
   const floorMat = getFloorMaterial(config.floor);
   const kickMat = getKickplateMaterial();
   const shellMat = getShellMaterial();
+  const sideStyle = useMemo(() => classifyWall(config.sideWall), [config.sideWall]);
+  const rearStyle = useMemo(() => classifyWall(config.rearWall), [config.rearWall]);
 
   // X-Ray cutaway: clone the shared outer-shell/wall materials (clones reuse
   // the same texture objects — texture count is unchanged) into single-pass
@@ -391,6 +524,12 @@ export function CabinAssembly(props?: { xrayOpacity?: number; emergencyPower?: b
     [ledGeo, warmGeo],
   );
 
+  const coveMat = useMemo(
+    () => new THREE.MeshBasicMaterial({ color: '#f0cfa2', toneMapped: false }),
+    [],
+  );
+  useEffect(() => () => coveMat.dispose(), [coveMat]);
+
   const groupRef = useRef<THREE.Group>(null);
 
   // Static emergency state + transform reset when no simulation is running.
@@ -421,7 +560,10 @@ export function CabinAssembly(props?: { xrayOpacity?: number; emergencyPower?: b
     }
   });
 
-  const geos = useMemo(() => buildCabinGeometries(W, D, H), [W, D, H]);
+  const geos = useMemo(
+    () => buildCabinGeometries(W, D, H, sideStyle, rearStyle),
+    [W, D, H, sideStyle, rearStyle],
+  );
   useEffect(() => () => Object.values(geos).forEach((g) => g.dispose()), [geos]);
 
   // baked corner AO on floor + non-metal finishes
@@ -432,41 +574,10 @@ export function CabinAssembly(props?: { xrayOpacity?: number; emergencyPower?: b
     floorMat.needsUpdate = true;
   }, [floorMat]);
 
-  const cop = getCopPlacement(config, dims);
-  const copMat = getCopMaterial({
-    cop: config.cop,
-    display: config.display,
-    button: config.button,
-    modelId: config.modelId,
-    capacityId: config.capacityId,
-    locale,
-    faceW: cop.width - 0.008,
-    faceH: cop.height - 0.008,
-  });
-  const copGeos = useMemo(() => {
-    const body = boxGeo(cop.width, cop.height, 0.028, 0.5);
-    const face = new THREE.PlaneGeometry(cop.width - 0.008, cop.height - 0.008);
-    return { body, face };
-  }, [cop.width, cop.height]);
-  useEffect(() => () => Object.values(copGeos).forEach((g) => g.dispose()), [copGeos]);
-
-  const cdMat = config.auxiliaryDisabilityCop ? getCd400Material(locale) : null;
-  const cdGeos = useMemo(() => {
-    const body = boxGeo(0.42, 0.14, 0.026, 0.5);
-    const face = new THREE.PlaneGeometry(0.41, 0.13);
-    return { body, face };
-  }, []);
-  useEffect(() => () => Object.values(cdGeos).forEach((g) => g.dispose()), [cdGeos]);
-
-  const faceOffset = 0.015;
-  const copFacePos: [number, number, number] = [
-    cop.x + cop.normal[0] * faceOffset,
-    cop.y,
-    cop.z + cop.normal[2] * faceOffset,
-  ];
-
   return (
     <group ref={groupRef}>
+      <WallWashLights W={W} D={D} H={H} />
+
       <mesh geometry={geos.rear} material={cutMats ? cutMats.rear : rearMat} dispose={null} />
       <mesh geometry={geos.left} material={cutMats ? cutMats.side : sideMat} dispose={null} />
       <mesh geometry={geos.right} material={cutMats ? cutMats.side : sideMat} dispose={null} />
@@ -474,22 +585,12 @@ export function CabinAssembly(props?: { xrayOpacity?: number; emergencyPower?: b
       <mesh geometry={geos.kick} material={kickMat} dispose={null} />
       <mesh geometry={geos.shell} material={cutMats ? cutMats.shell : shellMat} dispose={null} />
       <mesh geometry={geos.floor} material={floorMat} dispose={null} />
+      <mesh geometry={geos.cove} material={coveMat} dispose={null} />
 
       <Handrails config={config} dims={dims} />
 
-      {/* COP */}
-      <group position={[cop.x, cop.y, cop.z]} rotation={[0, cop.rotY, 0]}>
-        <mesh geometry={copGeos.body} material={kickMat} dispose={null} />
-        <mesh geometry={copGeos.face} material={copMat} position={[0, 0, faceOffset]} dispose={null} />
-      </group>
-
-      {/* CD-400 disability auxiliary panel (EN 81-70) */}
-      {config.auxiliaryDisabilityCop && (
-        <group position={[-W / 2 + 0.013, 1.0, 0.1]} rotation={[0, Math.PI / 2, 0]}>
-          <mesh geometry={cdGeos.body} material={kickMat} dispose={null} />
-          <mesh geometry={cdGeos.face} material={cdMat ?? undefined} position={[0, 0, 0.014]} dispose={null} />
-        </group>
-      )}
+      {/* Real 3D tactile COP + optional EN 81-70 CD-400 side COP */}
+      <CopHardware3D interactive />
 
       {/* Pass-2 sim cues: emergency LED cove strips + warm ceiling glow.
           Mounted only during ARD / emergencyPower; no textures, no lights. */}

@@ -1,0 +1,14 @@
+# SJEC BC001 round car button — 40 mm precision beveled collar, recessed LED halo channel, proud dome cap
+# Authored x/y face plane, z=depth (0 mount back .. front), then rot x90.
+# Exported GLB: Y-up, front +Z, mount-back plane at z=0.
+
+collar_p = [(0.0162,0.0),(0.0190,0.0),(0.0200,0.0010),(0.0200,0.0096),(0.0190,0.0110),(0.0172,0.0110),(0.0162,0.0100),(0.0162,0.0)]
+collar = revolve(collar_p, segs=64) | rot(90,0,0) | smooth(35) | mat("btn_collar_stainless", color=(0.74,0.755,0.77), metallic=0.95, roughness=0.22)
+
+base = cyl(0.0168,0.0040,segs=48, at=(0,0,0.0020)) | rot(90,0,0) | smooth(35) | mat("btn_base_dark", color=(0.08,0.09,0.10), metallic=0.35, roughness=0.55)
+
+halo_p = [(0.0138,0.0042),(0.0160,0.0042),(0.0160,0.0068),(0.0138,0.0068),(0.0138,0.0042)]
+halo = revolve(halo_p, segs=64) | rot(90,0,0) | smooth(35) | mat("btn_led_halo", color=(0.28,0.72,0.92), metallic=0, roughness=0.3, emissive=(0.12,0.58,0.95))
+
+cap_p = [(0.0,0.0030),(0.0136,0.0030),(0.0136,0.0098),(0.0130,0.0112),(0.0118,0.0124),(0.0085,0.0137),(0.0045,0.0143),(0.0,0.0145)]
+cap = revolve(cap_p, segs=64) | rot(90,0,0) | smooth(35) | mat("btn_cap_satin", color=(0.55,0.57,0.60), metallic=0.88, roughness=0.26)

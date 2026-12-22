@@ -1,0 +1,49 @@
+# Q1 — SJEC elevator car-top inspection railing (PASS2_5 hero GLB)
+# Sculta-Pipe Z-up -> Y-up meters on export. Origin at roof mount center (z=0).
+# Safety-yellow tubular U-railing with rounded foot flanges + corner gussets,
+# plus a dark-steel crosshead beam on twin columns.
+
+# ── yellow tubular railing (top + mid rails, 6 stanchion posts, foot flanges) ─
+_post_rl = cyl(0.028,0.99,segs=12, at=(-0.60, 0.50,0.505)) | bevel(top_rim,0.007) | bevel(bottom_rim,0.005)
+_post_rr = cyl(0.028,0.99,segs=12, at=( 0.60, 0.50,0.505)) | bevel(top_rim,0.007) | bevel(bottom_rim,0.005)
+_post_ml = cyl(0.028,0.99,segs=12, at=(-0.60, 0.00,0.505)) | bevel(top_rim,0.007) | bevel(bottom_rim,0.005)
+_post_mr = cyl(0.028,0.99,segs=12, at=( 0.60, 0.00,0.505)) | bevel(top_rim,0.007) | bevel(bottom_rim,0.005)
+_post_fl = cyl(0.028,0.99,segs=12, at=(-0.60,-0.50,0.505)) | bevel(top_rim,0.007) | bevel(bottom_rim,0.005)
+_post_fr = cyl(0.028,0.99,segs=12, at=( 0.60,-0.50,0.505)) | bevel(top_rim,0.007) | bevel(bottom_rim,0.005)
+
+_rail_top_rear  = cyl(0.030,1.20,segs=14,axis=x, at=(0, 0.50,1.00)) | bevel(top_rim,0.0055) | bevel(bottom_rim,0.0055)
+_rail_top_left  = cyl(0.030,1.00,segs=14,axis=y, at=(-0.60,0,1.00)) | bevel(top_rim,0.0055) | bevel(bottom_rim,0.0055)
+_rail_top_right = cyl(0.030,1.00,segs=14,axis=y, at=( 0.60,0,1.00)) | bevel(top_rim,0.0055) | bevel(bottom_rim,0.0055)
+_rail_mid_rear  = cyl(0.025,1.20,segs=14,axis=x, at=(0, 0.50,0.54)) | bevel(top_rim,0.0048) | bevel(bottom_rim,0.0048)
+_rail_mid_left  = cyl(0.025,1.00,segs=14,axis=y, at=(-0.60,0,0.54)) | bevel(top_rim,0.0048) | bevel(bottom_rim,0.0048)
+_rail_mid_right = cyl(0.025,1.00,segs=14,axis=y, at=( 0.60,0,0.54)) | bevel(top_rim,0.0048) | bevel(bottom_rim,0.0048)
+
+_flange_rl = cyl(0.062,0.022,segs=14, at=(-0.60, 0.50,0.011)) | bevel(top_rim,0.004)
+_flange_rr = cyl(0.062,0.022,segs=14, at=( 0.60, 0.50,0.011)) | bevel(top_rim,0.004)
+_flange_ml = cyl(0.062,0.022,segs=14, at=(-0.60, 0.00,0.011)) | bevel(top_rim,0.004)
+_flange_mr = cyl(0.062,0.022,segs=14, at=( 0.60, 0.00,0.011)) | bevel(top_rim,0.004)
+_flange_fl = cyl(0.062,0.022,segs=14, at=(-0.60,-0.50,0.011)) | bevel(top_rim,0.004)
+_flange_fr = cyl(0.062,0.022,segs=14, at=( 0.60,-0.50,0.011)) | bevel(top_rim,0.004)
+
+# ── beveled triangular corner gussets under top rail ────────────────────────
+_gusset_rl = extrude2d([(0,0),(0,-0.15),(0.15,0)], 0, 0.014) | bevel(all,0.003) | rot(90,0,0) | move(-0.60,0.50,1.00)
+_gusset_rr = extrude2d([(0,0),(0,-0.15),(0.15,0)], 0, 0.014) | bevel(all,0.003) | rot(90,0,0) | rot(0,0,180) | move(0.60,0.486,1.00)
+_gusset_fl = extrude2d([(0,0),(0,-0.15),(0.15,0)], 0, 0.014) | bevel(all,0.003) | rot(90,0,0) | rot(0,0,90) | move(-0.614,-0.50,1.00)
+_gusset_fr = extrude2d([(0,0),(0,-0.15),(0.15,0)], 0, 0.014) | bevel(all,0.003) | rot(90,0,0) | rot(0,0,90) | move( 0.60,-0.50,1.00)
+
+railing_yellow = union([_post_rl,_post_rr,_post_ml,_post_mr,_post_fl,_post_fr,
+  _rail_top_rear,_rail_top_left,_rail_top_right,_rail_mid_rear,_rail_mid_left,_rail_mid_right,
+  _flange_rl,_flange_rr,_flange_ml,_flange_mr,_flange_fl,_flange_fr,
+  _gusset_rl,_gusset_rr,_gusset_fl,_gusset_fr]) | mat("safety_yellow", color=(0.97,0.72,0.06), metallic=0.15, roughness=0.42)
+
+# ── steel crosshead beam on twin columns with base plates + end blocks ──────
+_beam = box(1.48,0.12,0.14, at=(0,0.34,0.84)) | bevel(all,0.020)
+_end_l = box(0.035,0.16,0.18, at=(-0.7425,0.34,0.84)) | bevel(all,0.009)
+_end_r = box(0.035,0.16,0.18, at=( 0.7425,0.34,0.84)) | bevel(all,0.009)
+_col_l = box(0.09,0.12,0.76, at=(-0.42,0.34,0.398)) | bevel(all,0.014)
+_col_r = box(0.09,0.12,0.76, at=( 0.42,0.34,0.398)) | bevel(all,0.014)
+_collar_l = box(0.14,0.16,0.03, at=(-0.42,0.34,0.755)) | bevel(all,0.006)
+_collar_r = box(0.14,0.16,0.03, at=( 0.42,0.34,0.755)) | bevel(all,0.006)
+_plate_l = box(0.18,0.18,0.022, at=(-0.42,0.34,0.011)) | bevel(all,0.005)
+_plate_r = box(0.18,0.18,0.022, at=( 0.42,0.34,0.011)) | bevel(all,0.005)
+crosshead_steel = union([_beam,_end_l,_end_r,_col_l,_col_r,_collar_l,_collar_r,_plate_l,_plate_r]) | mat("dark_steel", color=(0.17,0.19,0.22), metallic=0.72, roughness=0.48)

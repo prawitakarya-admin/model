@@ -3,6 +3,7 @@ import type { JSX } from 'react';
 import { useEffect, useRef } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import {
+  Check,
   ClipboardList,
   Layers,
   LayoutGrid,
@@ -10,12 +11,17 @@ import {
   PanelRightClose,
   PanelRightOpen,
   RotateCcw,
+  Scan,
   SlidersHorizontal,
 } from 'lucide-react';
-import { getModelById } from '../data/catalog';
+import {
+  USE_CASE_PRESETS,
+  getModelById,
+} from '../data/catalog';
 import type { TranslationKey } from '../i18n/translations';
 import { localized, useT } from '../i18n/translations';
 import { useAppStore } from '../store/useAppStore';
+import type { UseCaseId } from '../types/sjec';
 import { EmbedControls } from './EmbedControls';
 import { HotspotDrawer } from './HotspotDrawer';
 import { CeilingFloorTab } from './tabs/CeilingFloorTab';
@@ -26,6 +32,14 @@ import { SpecsTab } from './tabs/SpecsTab';
 import { WallsTab } from './tabs/WallsTab';
 import { useUiStore } from './useUiStore';
 import type { DockTab } from './useUiStore';
+
+const DOCK_USE_CASES: UseCaseId[] = [
+  'office',
+  'mall',
+  'hospital',
+  'hotel',
+  'studio',
+];
 
 const TABS: {
   id: DockTab;
@@ -50,7 +64,7 @@ const TABS: {
   { id: 'specs', icon: ClipboardList, labelKey: 'tab.specs', testId: 'tab-specs' },
 ];
 
-export function ConfigDock(): JSX.Element {
+export function ConfigDock(): JSX.Element | null {
   const t = useT();
   const locale = t.locale;
 
@@ -60,6 +74,11 @@ export function ConfigDock(): JSX.Element {
   const productMode = useAppStore((s) => s.productMode);
   const activeHotspot = useAppStore((s) => s.activeHotspot);
   const escalatorModelId = useAppStore((s) => s.escalatorConfig.modelId);
+  const experienceMode = useAppStore((s) => s.experienceMode);
+  const useCase = useAppStore((s) => s.useCase);
+  const selectUseCase = useAppStore((s) => s.selectUseCase);
+  const xrayMode = useAppStore((s) => s.xrayMode);
+  const setXrayMode = useAppStore((s) => s.setXrayMode);
 
   const dockOpen = useUiStore((s) => s.dockOpen);
   const activeTab = useUiStore((s) => s.activeTab);
@@ -134,6 +153,10 @@ export function ConfigDock(): JSX.Element {
     tabRefs.current[nextIndex]?.focus();
   };
 
+  if (experienceMode === 'guided' && !embedMode) {
+    return null;
+  }
+
   if (!dockOpen) {
     return (
       <div className="pointer-events-none absolute right-3 top-1/2 z-30 -translate-y-1/2">
@@ -163,13 +186,13 @@ export function ConfigDock(): JSX.Element {
       <header className="flex items-start gap-2 px-3 pb-2.5 pt-3">
         <div className="min-w-0 flex-1">
           <p
-            className="ui-eyebrow truncate"
+            className="ui-eyebrow"
             title={eyebrowTitle}
           >
             SJEC · {eyebrowModel}
           </p>
           <div className="mt-1 flex min-w-0 items-center gap-2">
-            <h2 className="truncate text-[15px] font-semibold leading-tight tracking-[-0.02em] text-[var(--ink)]">
+            <h2 className="text-[15px] font-semibold leading-tight tracking-[-0.02em] text-[var(--ink)]">
               {dockTitle}
             </h2>
             {showElevatorTabs && config.presetId ? (
@@ -193,6 +216,17 @@ export function ConfigDock(): JSX.Element {
         </div>
         <button
           type="button"
+          data-testid="dock-xray-toggle"
+          aria-label={t('xray.aria')}
+          aria-pressed={xrayMode}
+          title={t('xray.toggle')}
+          onClick={() => setXrayMode(!xrayMode)}
+          className="control-btn is-state icon-btn flex-none"
+        >
+          <Scan size={16} strokeWidth={1.9} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
           data-testid="dock-collapse"
           aria-label={t('dock.collapse')}
           title={t('dock.collapse')}
@@ -204,6 +238,44 @@ export function ConfigDock(): JSX.Element {
       </header>
 
       {embedMode ? <EmbedControls /> : null}
+
+      <div
+        className="dock-env"
+        role="group"
+        aria-label={t('dock.envAria')}
+      >
+        <span className="ui-eyebrow dock-env-label">
+          {t('dock.useCase')}
+        </span>
+        <div className="dock-env-grid">
+          {DOCK_USE_CASES.map((id) => {
+            const active = useCase === id;
+            const label =
+              id === 'studio'
+                ? t('dock.studio')
+                : localized(
+                    locale,
+                    USE_CASE_PRESETS[id].title.en,
+                    USE_CASE_PRESETS[id].title.id,
+                  );
+            return (
+              <button
+                key={id}
+                type="button"
+                data-testid={`dock-usecase-${id}`}
+                aria-pressed={active}
+                onClick={() => selectUseCase(id)}
+                className="dock-env-btn"
+              >
+                {active ? (
+                  <Check size={12} strokeWidth={2.6} aria-hidden="true" />
+                ) : null}
+                <span>{label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
       {showElevatorTabs ? (
       <div

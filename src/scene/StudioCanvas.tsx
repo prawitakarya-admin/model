@@ -1,23 +1,12 @@
-import { Component, Suspense, useEffect, useMemo, useState } from 'react';
+import { Component, useEffect, useState } from 'react';
 import type { CSSProperties, ErrorInfo, JSX, ReactNode } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { getCapacitySpec } from '../data/catalog';
 import { useAppStore } from '../store/useAppStore';
-import type { EscalatorConfig, HotspotId, ProductMode, SimMode } from '../types/sjec';
-import { CameraRig } from './CameraRig';
-import { DebugBridge } from './DebugBridge';
-import { CabinAssembly } from './elevator/CabinAssembly';
-import { CeilingAssembly } from './elevator/CeilingAssembly';
-import { DoorAssembly } from './elevator/DoorAssembly';
-import { EscalatorRig } from './escalator/EscalatorRig';
 import { useInvalidateOnStoreChange } from './hooks';
 import { sweepCopCache } from './materials/copCanvasTex';
 import { bindSceneRef, sweepMaterialCaches } from './materials/pbrLibrary';
-import { SimController } from './sim/SimController';
 import { StudioStage } from './StudioStage';
-import { HotspotMarkers } from './xray/HotspotMarkers';
-import { ShaftXRayRig } from './xray/ShaftXRayRig';
 
 /* ------------------------------------------------------------------ */
 /* Fallback UI (self-contained inline styles — no CSS dependency)      */
@@ -121,7 +110,7 @@ function SceneEffects({ onContextLost }: { onContextLost: (lost: boolean) => voi
     return () => bindSceneRef(null);
   }, [scene]);
 
-  // demand frameloop: release stale unmounted finish/COP textures every frame
+  // demand frameloop: release stale unmounted finish/COP textures when a frame runs
   useFrame(() => {
     sweepMaterialCaches();
     sweepCopCache();
@@ -149,35 +138,60 @@ function SceneEffects({ onContextLost }: { onContextLost: (lost: boolean) => voi
 }
 
 /* ------------------------------------------------------------------ */
-/* Pass-2 demand invalidator                                           */
+/* Demand invalidator (Pass-2 + Pass-2.5)                              */
 /* ------------------------------------------------------------------ */
 
 /**
- * frameloop="demand": every Pass-2 store toggle (product / x-ray / sim /
- * escalator config / hotspot) must produce exactly one invalidation so the
- * new state renders once, then the GPU idles. Active motion (camera flights,
- * door travel, sim, running steps) drives its own per-frame invalidate.
+ * frameloop="demand": every discrete store toggle (product / x-ray / sim /
+ * escalator config / hotspot / use-case / guided step / focus / crowd /
+ * mechMotion / theme / config) produces exactly one invalidation so the new
+ * state renders once, then the GPU idles. Continuous motion (camera flights,
+ * door travel, sim, running steps, crowd, mechMotion) drives its own per-frame
+ * invalidate from inside the moving rig.
  */
-function Pass2Invalidator({
-  productMode,
-  xrayMode,
-  simMode,
-  escalatorConfig,
-  activeHotspot,
-}: {
-  productMode: ProductMode;
-  xrayMode: boolean;
-  simMode: SimMode;
-  escalatorConfig: EscalatorConfig;
-  activeHotspot: HotspotId | null;
-}): null {
+function Pass2Invalidator(): null {
   const invalidate = useThree((s) => s.invalidate);
+  const productMode = useAppStore((s) => s.productMode);
+  const xrayMode = useAppStore((s) => s.xrayMode);
+  const simMode = useAppStore((s) => s.simMode);
+  const activeHotspot = useAppStore((s) => s.activeHotspot);
+  const escalatorConfig = useAppStore((s) => s.escalatorConfig);
+  const doorOpen = useAppStore((s) => s.doorOpen);
+  const useCase = useAppStore((s) => s.useCase);
+  const experienceMode = useAppStore((s) => s.experienceMode);
+  const guidedStep = useAppStore((s) => s.guidedStep);
+  const focusTarget = useAppStore((s) => s.focusTarget);
+  const focusNonce = useAppStore((s) => s.focusNonce);
+  const crowdEnabled = useAppStore((s) => s.crowdEnabled);
+  const mechMotion = useAppStore((s) => s.mechMotion);
+  const pressedFloor = useAppStore((s) => s.pressedFloor);
+  const studioTheme = useAppStore((s) => s.studioTheme);
+  const config = useAppStore((s) => s.config);
+
   // NOTE: simPhase is intentionally NOT a dependency — SimController drives
   // per-frame invalidation while a sim runs, so the React tree never re-renders
   // on phase ticks (zero per-frame reconciliation, zero texture churn).
   useEffect(() => {
     invalidate();
-  }, [productMode, xrayMode, simMode, escalatorConfig, activeHotspot, invalidate]);
+  }, [
+    productMode,
+    xrayMode,
+    simMode,
+    escalatorConfig,
+    activeHotspot,
+    doorOpen,
+    useCase,
+    experienceMode,
+    guidedStep,
+    focusTarget,
+    focusNonce,
+    crowdEnabled,
+    mechMotion,
+    pressedFloor,
+    studioTheme,
+    config,
+    invalidate,
+  ]);
   return null;
 }
 
@@ -198,23 +212,6 @@ function CanvasHost(): JSX.Element {
   const [contextLost, setContextLost] = useState(false);
   const [webglOk] = useState(detectWebGL);
 
-  const productMode = useAppStore((s) => s.productMode);
-  const xrayMode = useAppStore((s) => s.xrayMode);
-  const simMode = useAppStore((s) => s.simMode);
-  const activeHotspot = useAppStore((s) => s.activeHotspot);
-  const escalatorConfig = useAppStore((s) => s.escalatorConfig);
-  const config = useAppStore((s) => s.config);
-  const selectHotspot = useAppStore((s) => s.selectHotspot);
-
-  const carDims = useMemo(() => {
-    const spec = getCapacitySpec(config.modelId, config.capacityId);
-    return {
-      widthM: spec.car_w_mm / 1000,
-      depthM: spec.car_d_mm / 1000,
-      heightM: spec.car_h_mm / 1000,
-    };
-  }, [config.modelId, config.capacityId]);
-
   if (!webglOk) {
     return (
       <div className="w-full h-full" style={{ position: 'relative' }}>
@@ -225,8 +222,6 @@ function CanvasHost(): JSX.Element {
       </div>
     );
   }
-
-  const elevator = productMode === 'elevator';
 
   return (
     <div className="w-full h-full" style={{ position: 'relative' }}>
@@ -250,45 +245,7 @@ function CanvasHost(): JSX.Element {
       >
         <SceneEffects onContextLost={setContextLost} />
         <StudioStage />
-
-        {elevator ? (
-          <>
-            <CabinAssembly xrayOpacity={xrayMode ? 0.28 : 1} emergencyPower={simMode !== 'idle'} />
-            <CeilingAssembly />
-            <DoorAssembly xrayOpacity={xrayMode ? 0.35 : 1} />
-          </>
-        ) : (
-          <Suspense fallback={null}>
-            <EscalatorRig config={escalatorConfig} xrayMode={xrayMode} />
-          </Suspense>
-        )}
-
-        {/* Always-on Pass-2 systems */}
-        <SimController />
-        <HotspotMarkers
-          productMode={productMode}
-          visible={xrayMode}
-          activeHotspot={activeHotspot}
-          onSelect={(id: HotspotId) => selectHotspot(id)}
-        />
-        <Suspense fallback={null}>
-          <ShaftXRayRig
-            visible={elevator && xrayMode}
-            carDims={carDims}
-            simMode={simMode}
-            simPhase={0}
-          />
-        </Suspense>
-
-        <CameraRig />
-        <DebugBridge />
-        <Pass2Invalidator
-          productMode={productMode}
-          xrayMode={xrayMode}
-          simMode={simMode}
-          escalatorConfig={escalatorConfig}
-          activeHotspot={activeHotspot}
-        />
+        <Pass2Invalidator />
       </Canvas>
       {contextLost && (
         <FallbackPanel

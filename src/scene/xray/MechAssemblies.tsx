@@ -5,6 +5,7 @@ import { BufferAttribute, BufferGeometry, Color, Group, Matrix4, Mesh, MeshStand
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import type { MechSource } from '../../types/sjec';
+import { CarBalustradeAsset } from '../assets/MechAssetLoader';
 
 /* ─────────────────────────────────────────────────────────────────────────────
  * Mechanical assemblies for the elevator X-Ray rig.
@@ -274,6 +275,11 @@ export function MechSeismicSensor(props: MechProps): JSX.Element {
   return <MechUnit id="seismic-sensor" {...props} fallback={<SeismicSensorProc />} />;
 }
 
+/** Q1 hero car-top balustrade asset, legacy-compatible wrapper. */
+export function MechCarBalustrade(props: { position?: [number, number, number]; scale?: number }): JSX.Element {
+  return <CarBalustradeAsset position={props.position} scale={props.scale ?? 1} />;
+}
+
 /* ─────────────────────────────────────────────────────────────────────────────
  * Combined cluster: all five props merged into ONE vertex-colored mesh → a single
  * draw call for the whole mechanical set in the X-Ray rig (vs 5 separate props).
@@ -340,6 +346,64 @@ export function MechCluster(): JSX.Element {
     <MechErrorBoundary fallback={<MechClusterFallback />}>
       <Suspense fallback={null}>
         <MechClusterInner />
+      </Suspense>
+    </MechErrorBoundary>
+  );
+}
+
+/* ── Auxiliary cluster (everything except pm-traction, which is now the Q1 PM hero GLB) ── */
+const MECH_AUX_IDS = ['ucmp-brake', 'governor', 'ecom-cabinet', 'seismic-sensor'] as const;
+
+function MechAuxClusterInner(): JSX.Element {
+  const gltfs = useGLTF(MECH_AUX_IDS.map((id) => `/models/mech/${id}.glb`));
+  const invalidate = useThree((s) => s.invalidate);
+  const geometry = useMemo(() => {
+    const parts: BufferGeometry[] = [];
+    gltfs.forEach((g, i) => {
+      const part = buildMergedGeometry(g.scene);
+      const a = MECH_ANCHORS[MECH_AUX_IDS[i]];
+      part.translate(a[0], a[1], a[2]);
+      parts.push(part);
+    });
+    const all = parts.length ? mergeGeometries(parts, false) : null;
+    parts.forEach((p) => p.dispose());
+    return all ?? new BufferGeometry();
+  }, [gltfs]);
+  useEffect(() => {
+    markMechGlbUsed();
+    invalidate();
+    return () => {
+      geometry.dispose();
+    };
+  }, [geometry, invalidate]);
+  return <mesh geometry={geometry} material={MECH_SHARED_MAT} castShadow={false} receiveShadow={false} />;
+}
+
+function MechAuxClusterFallback(): JSX.Element {
+  return (
+    <group>
+      <group position={MECH_ANCHORS['ucmp-brake']}>
+        <UcmpBrakeProc />
+      </group>
+      <group position={MECH_ANCHORS.governor}>
+        <GovernorProc />
+      </group>
+      <group position={MECH_ANCHORS['ecom-cabinet']}>
+        <EcomCabinetProc />
+      </group>
+      <group position={MECH_ANCHORS['seismic-sensor']}>
+        <SeismicSensorProc />
+      </group>
+    </group>
+  );
+}
+
+/** Brake, governor, E-COM cabinet + seismic sensor merged into one draw call. */
+export function MechAuxCluster(): JSX.Element {
+  return (
+    <MechErrorBoundary fallback={<MechAuxClusterFallback />}>
+      <Suspense fallback={null}>
+        <MechAuxClusterInner />
       </Suspense>
     </MechErrorBoundary>
   );

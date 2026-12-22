@@ -2,6 +2,7 @@ import type * as React from 'react';
 import type { JSX } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import {
+  Building2,
   Check,
   ChevronDown,
   DoorClosed,
@@ -28,12 +29,16 @@ export function TopBar(): JSX.Element {
   const studioTheme = useAppStore((s) => s.studioTheme);
   const doorOpen = useAppStore((s) => s.doorOpen);
   const productMode = useAppStore((s) => s.productMode);
+  const crowdEnabled = useAppStore((s) => s.crowdEnabled);
+  const experienceMode = useAppStore((s) => s.experienceMode);
 
   const setStudioTheme = useAppStore((s) => s.setStudioTheme);
   const toggleDoorOpen = useAppStore((s) => s.toggleDoorOpen);
   const setPresentationMode = useAppStore((s) => s.setPresentationMode);
   const setModel = useAppStore((s) => s.setModel);
   const setCapacity = useAppStore((s) => s.setCapacity);
+  const setCrowdEnabled = useAppStore((s) => s.setCrowdEnabled);
+  const setExperienceMode = useAppStore((s) => s.setExperienceMode);
 
   const dockOpen = useUiStore((s) => s.dockOpen);
   const toggleDock = useUiStore((s) => s.toggleDock);
@@ -83,8 +88,6 @@ export function TopBar(): JSX.Element {
       document.removeEventListener('pointerdown', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown);
     };
-    // The menu only opens/closes through capacityOpen; the selected option is
-    // read once on open and focus is roving inside the listbox afterwards.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [capacityOpen]);
 
@@ -169,175 +172,242 @@ export function TopBar(): JSX.Element {
           <ModeSwitch />
 
           {productMode === 'elevator' ? (
-          <div className="model-rail" role="group" aria-label={t('model.label')}>
-            {passengerModels.map((item) => {
-              const active = config.modelId === item.id;
-              const label = t(
-                item.id === 'sjec-m300' ? 'model.m300' : 'model.m670',
-              );
-              const itemSeries = localized(
-                locale,
-                item.series_en,
-                item.series_id,
-              );
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  data-testid={`model-${item.id}`}
-                  aria-pressed={active}
-                  title={`${label} — ${itemSeries}`}
-                  onClick={() => {
-                    setModel(item.id);
-                    setCapacityOpen(false);
-                  }}
-                  className="model-btn"
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
+            <div
+              className="model-rail topbar-model-rail"
+              role="group"
+              aria-label={t('model.label')}
+            >
+              {passengerModels.map((item) => {
+                const active = config.modelId === item.id;
+                const label = t(
+                  item.id === 'sjec-m300' ? 'model.m300' : 'model.m670',
+                );
+                const itemSeries = localized(
+                  locale,
+                  item.series_en,
+                  item.series_id,
+                );
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    data-testid={`model-${item.id}`}
+                    aria-pressed={active}
+                    title={`${label} — ${itemSeries}`}
+                    onClick={() => {
+                      setModel(item.id);
+                      setCapacityOpen(false);
+                    }}
+                    className="model-btn"
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
           ) : null}
 
           {productMode === 'elevator' ? (
-          <div ref={capacityRef} className="relative">
-            <button
-              ref={capacityTriggerRef}
-              type="button"
-              data-testid="capacity-dropdown"
-              aria-haspopup="listbox"
-              aria-expanded={capacityOpen}
-              aria-controls="capacity-listbox"
-              aria-label={t('capacity.selectAria')}
-              title={`${t('capacity.selectAria')} — ${modelBadge} · ${series}`}
-              onClick={() => setCapacityOpen((open) => !open)}
-              onKeyDown={(event) => {
-                if (
-                  !capacityOpen &&
-                  (event.key === 'ArrowDown' || event.key === 'ArrowUp')
-                ) {
-                  event.preventDefault();
-                  setCapacityOpen(true);
-                }
-              }}
-              className="control-btn capacity-trigger"
-            >
-              <Users size={14} strokeWidth={1.9} aria-hidden="true" />
-              <span className="font-mono text-[11.5px] font-semibold tracking-[-0.01em] text-[var(--ink)]">
-                {capacity.load_kg} kg
-              </span>
-              <span className="hidden text-[11px] font-medium text-[var(--muted)] xl:inline">
-                {capacity.car_w_mm}×{capacity.car_d_mm} mm
-              </span>
-              <ChevronDown
-                size={14}
-                strokeWidth={2}
-                aria-hidden="true"
-                className={`text-[var(--muted)] transition-transform duration-200 ${
-                  capacityOpen ? 'rotate-180' : ''
-                }`}
-              />
-            </button>
-
-            {capacityOpen ? (
-              <div
-                id="capacity-listbox"
-                className="ui-panel capacity-menu animate-pop-in absolute left-1/2 top-[calc(100%+8px)] z-50 w-[310px] -translate-x-1/2 p-1.5"
-                role="listbox"
-                aria-label={t('capacity.label')}
+            <div ref={capacityRef} className="relative">
+              <button
+                ref={capacityTriggerRef}
+                type="button"
+                data-testid="capacity-dropdown"
+                aria-haspopup="listbox"
+                aria-expanded={capacityOpen}
+                aria-controls="capacity-listbox"
+                aria-label={t('capacity.selectAria')}
+                title={`${t('capacity.selectAria')} — ${modelBadge} · ${series}`}
+                onClick={() => setCapacityOpen((open) => !open)}
+                onKeyDown={(event) => {
+                  if (
+                    !capacityOpen &&
+                    (event.key === 'ArrowDown' || event.key === 'ArrowUp')
+                  ) {
+                    event.preventDefault();
+                    setCapacityOpen(true);
+                  }
+                }}
+                className="control-btn capacity-trigger"
               >
-                <div className="flex items-center justify-between gap-2 px-2 pb-1.5 pt-1">
-                  <span
-                    className="ui-eyebrow min-w-0 truncate"
-                    title={`${modelBadge} — ${series}`}
-                  >
-                    {modelBadge} · {series}
-                  </span>
-                  <span className="ui-eyebrow flex-none">
-                    {t('capacity.carDims')}
-                  </span>
-                </div>
-                <div className="space-y-0.5">
-                  {model.capacities.map((spec, index) => {
-                    const selected = spec.id === capacity.id;
-                    return (
-                      <button
-                        key={spec.id}
-                        ref={(node) => {
-                          capacityOptionRefs.current[index] = node;
-                        }}
-                        type="button"
-                        role="option"
-                        aria-selected={selected}
-                        tabIndex={selected ? 0 : -1}
-                        data-testid={`capacity-${spec.id}`}
-                        onClick={() => {
-                          setCapacity(spec.id);
-                          closeCapacityMenu(true);
-                        }}
-                        onKeyDown={(event) =>
-                          handleOptionKeyDown(event, index)
-                        }
-                        className="capacity-option"
-                      >
-                        <span
-                          className="capacity-option-dot"
-                          aria-hidden="true"
-                        />
-                        <span className="min-w-0 flex-1">
-                          <span className="block font-mono text-[12px] font-semibold leading-none tracking-[-0.01em] text-[var(--ink)]">
-                            {spec.load_kg} kg
-                            <span className="ml-1.5 font-sans text-[11px] font-medium tracking-normal text-[var(--muted)]">
-                              · {t('capacity.persons', { n: spec.persons })}
+                <Users size={14} strokeWidth={1.9} aria-hidden="true" />
+                <span className="font-mono text-[11.5px] font-semibold tracking-[-0.01em] text-[var(--ink)]">
+                  {capacity.load_kg} kg
+                </span>
+                <span className="hidden text-[11px] font-medium text-[var(--muted)] 2xl:inline">
+                  {capacity.car_w_mm}×{capacity.car_d_mm} mm
+                </span>
+                <ChevronDown
+                  size={14}
+                  strokeWidth={2}
+                  aria-hidden="true"
+                  className={`text-[var(--muted)] transition-transform duration-200 ${
+                    capacityOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {capacityOpen ? (
+                <div
+                  id="capacity-listbox"
+                  className="ui-panel capacity-menu animate-pop-in absolute left-1/2 top-[calc(100%+8px)] z-50 w-[310px] -translate-x-1/2 p-1.5"
+                  role="listbox"
+                  aria-label={t('capacity.label')}
+                >
+                  <div className="flex items-center justify-between gap-2 px-2 pb-1.5 pt-1">
+                    <span
+                      className="ui-eyebrow min-w-0 leading-tight"
+                      title={`${modelBadge} — ${series}`}
+                    >
+                      {modelBadge} · {series}
+                    </span>
+                    <span className="ui-eyebrow flex-none">
+                      {t('capacity.carDims')}
+                    </span>
+                  </div>
+                  <div className="space-y-0.5">
+                    {model.capacities.map((spec, index) => {
+                      const selected = spec.id === capacity.id;
+                      return (
+                        <button
+                          key={spec.id}
+                          ref={(node) => {
+                            capacityOptionRefs.current[index] = node;
+                          }}
+                          type="button"
+                          role="option"
+                          aria-selected={selected}
+                          tabIndex={selected ? 0 : -1}
+                          data-testid={`capacity-${spec.id}`}
+                          onClick={() => {
+                            setCapacity(spec.id);
+                            closeCapacityMenu(true);
+                          }}
+                          onKeyDown={(event) =>
+                            handleOptionKeyDown(event, index)
+                          }
+                          className="capacity-option"
+                        >
+                          <span className="min-w-0 flex-1">
+                            <span className="block font-mono text-[12px] font-semibold leading-none tracking-[-0.01em] text-[var(--ink)]">
+                              {spec.load_kg} kg
+                              <span className="ml-1.5 font-sans text-[11px] font-medium tracking-normal text-[var(--muted)]">
+                                · {t('capacity.persons', { n: spec.persons })}
+                              </span>
                             </span>
                           </span>
-                        </span>
-                        <span className="ui-mono flex-none text-[11px] font-medium text-[var(--ink-2)]">
-                          {spec.car_w_mm} × {spec.car_d_mm} mm
-                        </span>
-                        {selected ? (
-                          <Check
-                            size={14}
-                            strokeWidth={2.4}
-                            className="flex-none text-[var(--ink)]"
-                            aria-hidden="true"
-                          />
-                        ) : (
-                          <span
-                            className="w-[14px] flex-none"
-                            aria-hidden="true"
-                          />
-                        )}
-                      </button>
-                    );
-                  })}
+                          <span className="ui-mono flex-none text-[11px] font-medium text-[var(--ink-2)]">
+                            {spec.car_w_mm} × {spec.car_d_mm} mm
+                          </span>
+                          {selected ? (
+                            <Check
+                              size={14}
+                              strokeWidth={2.4}
+                              className="flex-none text-[var(--ink)]"
+                              aria-hidden="true"
+                            />
+                          ) : (
+                            <span
+                              className="w-[14px] flex-none"
+                              aria-hidden="true"
+                            />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
-            ) : null}
-          </div>
+              ) : null}
+            </div>
           ) : null}
         </div>
 
         {/* Utility controls */}
         <div className="flex flex-1 items-center justify-end gap-1">
-          {productMode === 'elevator' ? (
           <button
             type="button"
-            data-testid="door-toggle"
-            aria-label={doorStateLabel}
-            aria-pressed={doorOpen}
-            title={doorActionLabel}
-            onClick={toggleDoorOpen}
-            className="control-btn is-state"
+            data-testid="crowd-toggle"
+            aria-label={t('topbar.peopleAria')}
+            aria-pressed={crowdEnabled}
+            title={t('topbar.peopleAria')}
+            onClick={() => setCrowdEnabled(!crowdEnabled)}
+            className="control-btn is-state topbar-people"
           >
-            {doorOpen ? (
-              <DoorOpen size={16} strokeWidth={1.9} aria-hidden="true" />
+            {crowdEnabled ? (
+              <Check size={13} strokeWidth={2.4} aria-hidden="true" />
             ) : (
-              <DoorClosed size={16} strokeWidth={1.9} aria-hidden="true" />
+              <Users size={15} strokeWidth={1.9} aria-hidden="true" />
             )}
-            <span className="hidden xl:inline">{doorStateLabel}</span>
+            <span className="hidden xl:inline">{t('topbar.people')}</span>
           </button>
+
+          <button
+            type="button"
+            data-testid="use-case-toggle"
+            aria-label={t('topbar.useCaseAria')}
+            title={t('topbar.useCaseAria')}
+            onClick={() => {
+              setCapacityOpen(false);
+              useAppStore.setState({ showUseCaseOverlay: true });
+            }}
+            className="control-btn topbar-usecase"
+          >
+            <Building2 size={15} strokeWidth={1.9} aria-hidden="true" />
+            <span>{t('topbar.useCase')}</span>
+          </button>
+
+          <div
+            className="experience-switch"
+            role="group"
+            aria-label={t('experience.label')}
+          >
+            <button
+              type="button"
+              data-testid="experience-guided"
+              aria-pressed={experienceMode === 'guided'}
+              aria-label={t('experience.guidedAria')}
+              title={t('experience.guidedAria')}
+              onClick={() => setExperienceMode('guided')}
+              className="experience-opt"
+            >
+              {experienceMode === 'guided' ? (
+                <Check size={12} strokeWidth={2.6} aria-hidden="true" />
+              ) : null}
+              <span>{t('mode.guided')}</span>
+            </button>
+            <button
+              type="button"
+              data-testid="experience-engineer"
+              aria-pressed={experienceMode === 'engineer'}
+              aria-label={t('experience.engineerAria')}
+              title={t('experience.engineerAria')}
+              onClick={() => setExperienceMode('engineer')}
+              className="experience-opt"
+            >
+              {experienceMode === 'engineer' ? (
+                <Check size={12} strokeWidth={2.6} aria-hidden="true" />
+              ) : null}
+              <span>{t('mode.engineer')}</span>
+            </button>
+          </div>
+
+          {productMode === 'elevator' ? (
+            <button
+              type="button"
+              data-testid="door-toggle"
+              aria-label={doorStateLabel}
+              aria-pressed={doorOpen}
+              title={doorActionLabel}
+              onClick={toggleDoorOpen}
+              className="control-btn is-state"
+            >
+              {doorOpen ? (
+                <DoorOpen size={16} strokeWidth={1.9} aria-hidden="true" />
+              ) : (
+                <DoorClosed size={16} strokeWidth={1.9} aria-hidden="true" />
+              )}
+              <span className="hidden 2xl:inline">{doorStateLabel}</span>
+            </button>
           ) : null}
 
           <button
@@ -352,7 +422,7 @@ export function TopBar(): JSX.Element {
             className="control-btn is-state"
           >
             <ThemeIcon size={16} strokeWidth={1.9} aria-hidden="true" />
-            <span className="hidden xl:inline">{themeLabel}</span>
+            <span className="hidden 2xl:inline">{themeLabel}</span>
           </button>
 
           <LocaleSwitch />
@@ -373,21 +443,31 @@ export function TopBar(): JSX.Element {
             <Maximize2 size={16} strokeWidth={1.9} aria-hidden="true" />
           </button>
 
-          <button
-            type="button"
-            data-testid="dock-toggle"
-            aria-label={dockOpen ? t('dock.collapse') : t('dock.expand')}
-            aria-expanded={dockOpen}
-            title={dockOpen ? t('dock.collapse') : t('dock.expand')}
-            onClick={toggleDock}
-            className="control-btn is-quiet icon-btn"
-          >
-            {dockOpen ? (
-              <PanelRightClose size={17} strokeWidth={1.8} aria-hidden="true" />
-            ) : (
-              <PanelRightOpen size={17} strokeWidth={1.8} aria-hidden="true" />
-            )}
-          </button>
+          {experienceMode === 'engineer' ? (
+            <button
+              type="button"
+              data-testid="dock-toggle"
+              aria-label={dockOpen ? t('dock.collapse') : t('dock.expand')}
+              aria-expanded={dockOpen}
+              title={dockOpen ? t('dock.collapse') : t('dock.expand')}
+              onClick={toggleDock}
+              className="control-btn is-quiet icon-btn"
+            >
+              {dockOpen ? (
+                <PanelRightClose
+                  size={17}
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
+              ) : (
+                <PanelRightOpen
+                  size={17}
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
+              )}
+            </button>
+          ) : null}
         </div>
       </div>
     </header>

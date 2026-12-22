@@ -77,6 +77,18 @@ export default function App() {
         store.toggleDoorOpen();
         return;
       }
+      if (key === 'g') {
+        store.setExperienceMode(store.experienceMode === 'guided' ? 'engineer' : 'guided');
+        return;
+      }
+      if (key === 'w') {
+        store.setCrowdEnabled(!store.crowdEnabled);
+        return;
+      }
+      if (key === 'm') {
+        store.setMechMotion(!store.mechMotion);
+        return;
+      }
       if (key === 'x') {
         store.toggleXrayMode();
         return;

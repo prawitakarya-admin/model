@@ -3,12 +3,16 @@ import {
   CabinConfig,
   CameraPresetId,
   EscalatorConfig,
+  ExperienceMode,
+  FocusTargetId,
+  GuidedStepId,
   HotspotId,
   Locale,
   ModelId,
   ProductMode,
   SimMode,
   StudioTheme,
+  UseCaseId,
 } from '../types/sjec';
 import {
   findCapacitySpec,
@@ -19,6 +23,7 @@ import {
   getPresetById,
   presetToConfig,
   sjecCatalog,
+  USE_CASE_PRESETS,
 } from '../data/catalog';
 
 interface AppState {
@@ -38,6 +43,17 @@ interface AppState {
   simPhase: number;
   activeHotspot: HotspotId | null;
   escalatorConfig: EscalatorConfig;
+
+  // ── Pass 2.5 additive state ──
+  showUseCaseOverlay: boolean;
+  useCase: UseCaseId;
+  experienceMode: ExperienceMode;
+  guidedStep: GuidedStepId;
+  focusTarget: FocusTargetId;
+  focusNonce: number;
+  crowdEnabled: boolean;
+  mechMotion: boolean;
+  pressedFloor: number;
 
   setLocale: (locale: Locale) => void;
   setStudioTheme: (theme: StudioTheme) => void;
@@ -60,12 +76,32 @@ interface AppState {
   selectHotspot: (id: HotspotId | null) => void;
   patchEscalatorConfig: (partial: Partial<EscalatorConfig>) => void;
   toggleEscalatorRunning: () => void;
+
+  // ── Pass 2.5 additive actions ──
+  selectUseCase: (id: UseCaseId) => void;
+  skipToEngineer: () => void;
+  dismissUseCasePicker: () => void;
+  setExperienceMode: (mode: ExperienceMode) => void;
+  setGuidedStep: (step: GuidedStepId) => void;
+  focusPart: (target: FocusTargetId) => void;
+  setCrowdEnabled: (on: boolean) => void;
+  setMechMotion: (on: boolean) => void;
+  setPressedFloor: (floor: number) => void;
 }
 
 function readEmbedMode(): boolean {
   if (typeof window === 'undefined') return false;
   try {
     return new URLSearchParams(window.location.search).get('embed') === '1';
+  } catch {
+    return false;
+  }
+}
+
+function readProMode(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return new URLSearchParams(window.location.search).get('mode') === 'pro';
   } catch {
     return false;
   }
@@ -94,6 +130,17 @@ export const useAppStore = create<AppState>((set) => ({
     combLed: true,
     running: false,
   },
+
+  // ── Pass 2.5 defaults ──
+  showUseCaseOverlay: !readProMode() && !readEmbedMode(),
+  useCase: 'office',
+  experienceMode: readProMode() ? 'engineer' : 'guided',
+  guidedStep: 'machine',
+  focusTarget: 'lobby',
+  focusNonce: 0,
+  crowdEnabled: true,
+  mechMotion: false,
+  pressedFloor: 8,
 
   setLocale: (locale) => set({ locale }),
 
@@ -225,6 +272,116 @@ export const useAppStore = create<AppState>((set) => ({
     set((s) => ({
       escalatorConfig: { ...s.escalatorConfig, running: !s.escalatorConfig.running },
     })),
+
+  // ── Pass 2.5 additive actions ──
+
+  selectUseCase: (id) =>
+    set((s) => {
+      const focusNonce = s.focusNonce + 1;
+      if (id === 'studio') {
+        return {
+          useCase: 'studio',
+          experienceMode: 'engineer',
+          showUseCaseOverlay: false,
+          focusTarget: 'hero' as FocusTargetId,
+          focusNonce,
+        };
+      }
+      const preset = USE_CASE_PRESETS[id];
+      const model = getModelById(preset.modelId);
+      const cap = model.capacities.find((c) => c.id === preset.capacityId) ?? model.capacities[0];
+      const speedMs = model.speed_options_ms.includes(1.75) ? 1.75 : model.speed_options_ms[0];
+      const base: CabinConfig = {
+        ...s.config,
+        modelId: preset.modelId,
+        capacityId: cap.id,
+        speedMs,
+        auxiliaryDisabilityCop: id === 'hospital',
+      };
+      const presetObj = getPresetById(preset.presetId) ?? getDefaultPreset();
+      const config = presetToConfig(presetObj, base);
+      const isEscalator = preset.productMode === 'escalator';
+      return {
+        useCase: id,
+        showUseCaseOverlay: false,
+        productMode: preset.productMode,
+        config,
+        xrayMode: false,
+        simMode: 'idle' as SimMode,
+        simPhase: 0,
+        activeHotspot: null,
+        mechMotion: false,
+        cameraPreset: (isEscalator ? 'esc-hero' : 'hero-34') as CameraPresetId,
+        cameraNonce: s.cameraNonce + 1,
+        focusTarget: preset.focusTarget,
+        focusNonce,
+      };
+    }),
+
+  skipToEngineer: () =>
+    set((s) => ({
+      showUseCaseOverlay: false,
+      experienceMode: 'engineer',
+      useCase: 'studio',
+      focusTarget: 'hero' as FocusTargetId,
+      focusNonce: s.focusNonce + 1,
+    })),
+
+  dismissUseCasePicker: () => set({ showUseCaseOverlay: false }),
+
+  setExperienceMode: (experienceMode) =>
+    set((s) => ({
+      experienceMode,
+      showUseCaseOverlay: experienceMode === 'engineer' ? false : s.showUseCaseOverlay,
+    })),
+
+  setGuidedStep: (guidedStep) =>
+    set((s) => {
+      const target: FocusTargetId =
+        guidedStep === 'machine'
+          ? 'machine-top'
+          : guidedStep === 'cabin'
+            ? 'walls'
+            : guidedStep === 'touch'
+              ? 'buttons'
+              : 'xray';
+      return {
+        guidedStep,
+        focusTarget: target,
+        focusNonce: s.focusNonce + 1,
+        ...(guidedStep === 'tech' ? { xrayMode: true } : {}),
+      };
+    }),
+
+  focusPart: (focusTarget) =>
+    set((s) => {
+      const base = { focusTarget, focusNonce: s.focusNonce + 1 };
+      if (focusTarget === 'xray') return { ...base, xrayMode: true };
+      if (focusTarget.startsWith('esc-')) {
+        return {
+          ...base,
+          productMode: 'escalator' as ProductMode,
+          cameraPreset: 'esc-hero' as CameraPresetId,
+          cameraNonce: s.cameraNonce + 1,
+        };
+      }
+      if (s.productMode === 'escalator') {
+        return {
+          ...base,
+          productMode: 'elevator' as ProductMode,
+          cameraPreset: 'hero-34' as CameraPresetId,
+          cameraNonce: s.cameraNonce + 1,
+        };
+      }
+      return base;
+    }),
+
+  setCrowdEnabled: (crowdEnabled) => set({ crowdEnabled }),
+
+  setMechMotion: (mechMotion) => set({ mechMotion }),
+
+  setPressedFloor: (floor) =>
+    set({ pressedFloor: Math.max(1, Math.min(12, Math.round(floor))) }),
 }));
 
 export { getDefaultPreset };

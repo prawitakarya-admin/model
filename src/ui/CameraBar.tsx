@@ -4,6 +4,7 @@ import {
   AlignJustify,
   ArrowUpRight,
   Box,
+  Check,
   CircleDot,
   DoorOpen,
   Eye,
@@ -134,6 +135,14 @@ export function CameraBar(): JSX.Element {
                 aria-hidden="true"
               />
               <span className="camera-btn-label">{label}</span>
+              {active ? (
+                <Check
+                  size={12}
+                  strokeWidth={2.5}
+                  aria-hidden="true"
+                  className="camera-btn-check"
+                />
+              ) : null}
             </button>
           );
         })}
