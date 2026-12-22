@@ -65,7 +65,15 @@ export function SimController(): null {
       r.startedAt = performance.now() - s.simPhase * SIM_MS;
       r.lastPublished = s.simPhase;
     }
-    if (s.simPhase < 1) invalidate();
+    if (s.simPhase < 0.02) {
+      // Publish an immediate first tick at commit (kept consistent with the
+      // wall-clock anchor) so the HUD progress rail responds even when the
+      // first sim frame stalls on shader compilation (software GL).
+      r.startedAt = performance.now() - 0.02 * SIM_MS;
+      s.setSimPhase(0.02);
+      r.lastPublished = 0.02;
+    }
+    if (useAppStore.getState().simPhase < 1) invalidate();
   }, [simMode, invalidate]);
 
   useFrame(() => {
