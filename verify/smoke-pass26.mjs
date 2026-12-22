@@ -29,38 +29,50 @@ try {
   const warnings = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); if (m.type() === 'warning') warnings.push(m.text()); });
   page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
+  // Measure a steady-state frame (flushes any pending shadow-map refresh first).
+  const readCleanMetrics = async () => {
+    await page.evaluate(() => window.__SJEC_DEBUG__?.forceRender?.());
+    await sleep(150);
+    return page.evaluate(() => window.__SJEC_DEBUG__?.getMetrics?.() ?? null);
+  };
   await page.goto(URL, { waitUntil: 'networkidle', timeout: 30000 });
   await sleep(1400);
   const overlayVisible = await page.locator('.uc-overlay').count();
   const cardCount = await page.locator('.uc-card').count();
-  const fir = await page.evaluate(() => window.__SJEC_DEBUG__?.getMetrics?.() ?? null);
+  const fir = await readCleanMetrics();
   await page.locator('[data-usecase="mall"]').click();
   await sleep(900);
-  const escState = await page.evaluate(() => ({
-    cat: document.querySelector('.studio-shell')?.getAttribute('data-category'),
-    product: document.querySelector('.studio-shell')?.getAttribute('data-product'),
-    wizardText: document.querySelector('.wizard-panel')?.textContent ?? '',
-    metrics: window.__SJEC_DEBUG__?.getMetrics?.() ?? null,
-  }));
+  const escState = {
+    ...(await page.evaluate(() => ({
+      cat: document.querySelector('.studio-shell')?.getAttribute('data-category'),
+      product: document.querySelector('.studio-shell')?.getAttribute('data-product'),
+      wizardText: document.querySelector('.wizard-panel')?.textContent ?? '',
+    }))),
+    metrics: await readCleanMetrics(),
+  };
   // Engineer mode + moving walks
   await page.getByRole('button', { name: 'Engineer' }).click();
   await sleep(250);
   await page.getByRole('button', { name: 'Moving Walks' }).click();
   await sleep(900);
-  const convState = await page.evaluate(() => ({
-    cat: document.querySelector('.studio-shell')?.getAttribute('data-category'),
-    dockText: document.querySelector('.dock-panel')?.textContent ?? '',
-    metrics: window.__SJEC_DEBUG__?.getMetrics?.() ?? null,
-  }));
+  const convState = {
+    ...(await page.evaluate(() => ({
+      cat: document.querySelector('.studio-shell')?.getAttribute('data-category'),
+      dockText: document.querySelector('.dock-panel')?.textContent ?? '',
+    }))),
+    metrics: await readCleanMetrics(),
+  };
   // Elevator guided flow
   await page.getByRole('button', { name: 'Guided' }).click();
   await page.getByRole('button', { name: 'Elevators' }).click();
   await page.waitForTimeout(900);
-  const elevState = await page.evaluate(() => ({
-    cat: document.querySelector('.studio-shell')?.getAttribute('data-category'),
-    wizardText: document.querySelector('.wizard-panel')?.textContent ?? '',
-    metrics: window.__SJEC_DEBUG__?.getMetrics?.() ?? null,
-  }));
+  const elevState = {
+    ...(await page.evaluate(() => ({
+      cat: document.querySelector('.studio-shell')?.getAttribute('data-category'),
+      wizardText: document.querySelector('.wizard-panel')?.textContent ?? '',
+    }))),
+    metrics: await readCleanMetrics(),
+  };
   await page.screenshot({ path: 'verify/screenshots-pass26.png' }).catch(() => {});
   const contextLost = await page.evaluate(() => {
     const c = document.querySelector('canvas');

@@ -36,8 +36,10 @@ export function computeEscalatorLayout(config: EscalatorConfig): EscalatorLayout
   const isHorizontalWalk = model.id === 'FEW';
   const isConveyor = model.category === 'conveyor';
   const riseM = isHorizontalWalk ? 0 : Math.max(0, config.riseMm / 1000);
+  // FEW interactive clamp 20–30 m: the enclosed studio room (camera bounds z ±16)
+  // cannot fit the brochure's full 20–120 m range; store clamps riseMm to match.
   const lengthM = isHorizontalWalk
-    ? Math.max(20, Math.min(120, config.riseMm / 1000))
+    ? Math.max(20, Math.min(30, config.riseMm / 1000))
     : Math.max(2.5, computeEscalatorLengthMm(model.id, config.riseMm) / 1000);
   const angleDeg = isHorizontalWalk ? 0 : model.angle_deg;
   const angleRad = (angleDeg * Math.PI) / 180;
@@ -45,9 +47,12 @@ export function computeEscalatorLayout(config: EscalatorConfig): EscalatorLayout
   const outerWidthM = outerWidthForStepWidth(model.id, config.stepWidthMm) / 1000;
   const lowerLandingZ = lengthM / 2;
   const upperLandingZ = -lengthM / 2;
+  // Split the flat/transition allowance (AA + BB) evenly so the rendered incline
+  // is exactly model.angle_deg: horizontal incline run = H / tan(angle).
+  const exactInclineRun = angleDeg > 0 ? riseM / Math.tan(angleRad) : 0;
   const landingRunM = isHorizontalWalk
     ? 0.4
-    : Math.max(0.65, Math.min(lengthM * 0.34, model.aa_mm / 1000));
+    : Math.max(0.4, (lengthM - exactInclineRun) / 2);
   const inclineBottomZ = lowerLandingZ - landingRunM;
   const inclineTopZ = upperLandingZ + landingRunM;
   const inclinedRun = Math.max(0.1, inclineBottomZ - inclineTopZ);
@@ -109,12 +114,13 @@ export function computeReactionForces(config: EscalatorConfig): ReactionForces {
     const R1 = coef * L2 + supA;
     const R2 = coef * L1 + supB;
     const R3 = r3Coef * L + r3Off;
+    const spanWarn = L1 > 10 ? ' Warning: L1/L2 exceeds the 10 m single-support limit; additional intermediate supports are required (consult SJEC).' : '';
     return {
       R1: fmt(R1),
       R2: fmt(R2),
       R3: fmt(R3),
       unit: 'kN',
-      note: `${model.family} one-support formula with L=${fmt(L)} m, assumed L1=L2=${fmt(L1)} m (L1/L2 ≤ 10 m limit). R1=${coef}×L2+${supA}; R2=${coef}×L1+${supB}; R3=${r3Coef}×L+${r3Off}.`,
+      note: `${model.family} one-support formula with L=${fmt(L)} m, assumed L1=L2=${fmt(L1)} m (L1/L2 ≤ 10 m limit). R1=${coef}×L2+${supA}; R2=${coef}×L1+${supB}; R3=${r3Coef}×L+${r3Off}.${spanWarn}`,
     };
   }
 
@@ -160,12 +166,13 @@ export function computeReactionForces(config: EscalatorConfig): ReactionForces {
       const R1 = 5.5 * L2 + 17.2;
       const R2 = 5.5 * L1 + 8.3;
       const R3 = 7.5 * L + 11.3;
+      const spanWarn = L1 > 15 ? ' Warning: support spacing exceeds the 15 m limit; additional intermediate supports are required (consult SJEC).' : '';
       return {
         R1: fmt(R1),
         R2: fmt(R2),
         R3: fmt(R3),
         unit: 'kN',
-        note: `FEH20 one-support (1000 mm) with L=${fmt(L)} m, assumed L1=L2=${fmt(L1)} m: R1=5.5×L2+17.2; R2=5.5×L1+8.3; R3=7.5×L+11.3. Support spacing must be < 15 m.`,
+        note: `FEH20 one-support (1000 mm) with L=${fmt(L)} m, assumed L1=L2=${fmt(L1)} m: R1=5.5×L2+17.2; R2=5.5×L1+8.3; R3=7.5×L+11.3. Support spacing must be < 15 m.${spanWarn}`,
       };
     }
     const R1 = t.c * L2 + t.supA;

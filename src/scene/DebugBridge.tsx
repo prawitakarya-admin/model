@@ -1,7 +1,9 @@
 import { useEffect } from 'react';
 import { useThree } from '@react-three/fiber';
 import { useAppStore } from '../store/useAppStore';
-import { getModelById, getCapacitySpec } from '../data/catalog';
+import { getModelById, getCapacitySpec, getHotspotsByProduct } from '../data/catalog';
+import { getMechSource } from './xray/MechAssemblies';
+import type { SceneMetrics } from '../types/sjec';
 
 export function DebugBridge(): null {
   const gl = useThree((s) => s.gl);
@@ -16,7 +18,7 @@ export function DebugBridge(): null {
         const model = getModelById(st.config.modelId);
         const cap = getCapacitySpec(st.config.modelId, st.config.capacityId);
         const dpr = state.viewport.dpr;
-        return {
+        const metrics: SceneMetrics & { modelId: string } = {
           drawCalls: gl.info.render.calls,
           triangles: gl.info.render.triangles,
           textures: gl.info.memory.textures,
@@ -25,15 +27,18 @@ export function DebugBridge(): null {
           carWidthM: Math.round((cap?.car_w_mm ?? 1600) / 1000 * 100) / 100,
           carDepthM: Math.round((cap?.car_d_mm ?? 1400) / 1000 * 100) / 100,
           carHeightM: Math.round((cap?.car_h_mm ?? 2300) / 1000 * 100) / 100,
-          mechSource: 'sculta-glb',
+          mechSource: getMechSource(),
           productMode: st.productMode,
           productCategory: st.productCategory,
           simMode: st.simMode,
           simPhase: st.simPhase,
           escalatorRunning: st.productCategory === 'conveyor' ? st.conveyorConfig.running : st.escalatorConfig.running,
-          hotspotCount: 0,
+          hotspotCount: getHotspotsByProduct(st.productMode).length,
+          peopleAvailable: st.peopleAvailable,
+          crowdEnabled: st.crowdEnabled,
           modelId: model.id,
-        } as any;
+        };
+        return metrics;
       },
       setCameraPreset: (preset) => {
         useAppStore.getState().setCameraPreset(preset);

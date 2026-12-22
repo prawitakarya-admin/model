@@ -13,7 +13,7 @@ _bolt1 = cyl(0.036,0.028,segs=6, at=(-0.49,-0.34,0.073)) | bevel(top_rim,0.004)
 _bolt2 = cyl(0.036,0.028,segs=6, at=( 0.49,-0.34,0.073)) | bevel(top_rim,0.004)
 _bolt3 = cyl(0.036,0.028,segs=6, at=(-0.49, 0.34,0.073)) | bevel(top_rim,0.004)
 _bolt4 = cyl(0.036,0.028,segs=6, at=( 0.49, 0.34,0.073)) | bevel(top_rim,0.004)
-mounting_bolts = union([_bolt1,_bolt2,_bolt3,_bolt4]) | mat("machined_steel", color=(0.72,0.74,0.77), metallic=0.92, roughness=0.28)
+mounting_bolts = union([_bolt1,_bolt2,_bolt3,_bolt4]) | mat("machined_steel", color=(0.74,0.76,0.79), metallic=0.94, roughness=0.25)
 
 # ── cast-aluminum finned stator housing + terminal box ──────────────────────
 _drum = cyl(0.295,0.40,segs=24,axis=y, at=(0,0.16,0.50)) | bevel(top_rim,0.010) | bevel(bottom_rim,0.010)

@@ -152,6 +152,8 @@ export interface SceneMetrics {
   simPhase?: number;
   escalatorRunning?: boolean;
   hotspotCount?: number;
+  peopleAvailable?: boolean;
+  crowdEnabled?: boolean;
 }
 
 export interface SjecDebugBridge {

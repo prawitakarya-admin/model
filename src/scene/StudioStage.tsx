@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef } from 'react';
+import { Suspense, useEffect } from 'react';
 import { Environment, Lightformer } from '@react-three/drei';
 import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
@@ -15,6 +15,36 @@ import { EscalatorRig } from './escalator/EscalatorRig';
 import { SimController } from './sim/SimController';
 import { RiggedPeople } from './crowd/RiggedPeople';
 
+type AppState = ReturnType<typeof useAppStore.getState>;
+
+// Store fields that can change what the 3D stage draws. Pure UI/camera fields
+// (overlay, experience mode, camera presets/nonce, focus) are excluded: camera
+// motion invalidates through CameraRig, UI-only changes need no GPU frame.
+const RENDER_KEYS: (keyof AppState)[] = [
+  'locale', 'studioTheme', 'doorOpen', 'config',
+  'productCategory', 'productMode', 'activeModel', 'xrayMode',
+  'simMode', 'simPhase', 'activeHotspot',
+  'escalatorConfig', 'conveyorConfig',
+  'useCase', 'guidedStep', 'crowdEnabled', 'mechMotion', 'pressedFloor', 'peopleAvailable',
+];
+
+// Subset that changes shadow-casting geometry/materials or lighting. Animation-only
+// state (simPhase, doorOpen mid-glide) and camera moves never dirty the shadow map;
+// doorOpen is refreshed once after its animation settles (see subscription below).
+const SHADOW_KEYS: (keyof AppState)[] = [
+  'studioTheme', 'config',
+  'productCategory', 'productMode', 'activeModel', 'xrayMode', 'simMode',
+  'escalatorConfig', 'conveyorConfig',
+  'useCase', 'guidedStep', 'crowdEnabled', 'mechMotion', 'pressedFloor', 'peopleAvailable',
+];
+
+function anyChanged(next: AppState, prev: AppState, keys: (keyof AppState)[]): boolean {
+  for (const k of keys) {
+    if (next[k] !== prev[k]) return true;
+  }
+  return false;
+}
+
 export function StudioStage() {
   const productMode = useAppStore((s) => s.productMode);
   const productCategory = useAppStore((s) => s.productCategory);
@@ -23,20 +53,48 @@ export function StudioStage() {
   const xrayMode = useAppStore((s) => s.xrayMode);
   const mechMotion = useAppStore((s) => s.mechMotion);
   const guidedStep = useAppStore((s) => s.guidedStep);
-  const productCategoryRef = useRef(productCategory);
-  productCategoryRef.current = productCategory;
+  const gl = useThree((s) => s.gl);
   const invalidate = useThree((s) => s.invalidate);
 
+  // Prime the static shadow map once on mount, then refresh only on major changes.
+  // Trailing refreshes catch Suspense'd GLB assets that arrive after the first frame.
   useEffect(() => {
-    const unsub = useAppStore.subscribe(() => {
+    gl.shadowMap.needsUpdate = true;
+    invalidate();
+    const t1 = window.setTimeout(() => {
+      gl.shadowMap.needsUpdate = true;
       invalidate();
-    });
-    return unsub;
-  }, [invalidate]);
+    }, 900);
+    const t2 = window.setTimeout(() => {
+      gl.shadowMap.needsUpdate = true;
+      invalidate();
+    }, 2600);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      gl.shadowMap.autoUpdate = true;
+    };
+  }, [gl, invalidate]);
 
   useEffect(() => {
-    invalidate();
-  }, [productMode, productCategory, escalatorConfig, conveyorConfig, xrayMode, mechMotion, guidedStep, invalidate]);
+    let doorTimer = 0;
+    const unsub = useAppStore.subscribe((next, prev) => {
+      if (anyChanged(next, prev, RENDER_KEYS)) invalidate();
+      if (anyChanged(next, prev, SHADOW_KEYS)) gl.shadowMap.needsUpdate = true;
+      if (next.doorOpen !== prev.doorOpen) {
+        // Doors animate; refresh shadows once the motion has settled, not per frame.
+        window.clearTimeout(doorTimer);
+        doorTimer = window.setTimeout(() => {
+          gl.shadowMap.needsUpdate = true;
+          invalidate();
+        }, 950);
+      }
+    });
+    return () => {
+      unsub();
+      window.clearTimeout(doorTimer);
+    };
+  }, [gl, invalidate]);
 
   const config = productCategory === 'conveyor' ? conveyorConfig : escalatorConfig;
 

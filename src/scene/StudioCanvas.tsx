@@ -39,6 +39,9 @@ export function StudioCanvas() {
             gl.outputColorSpace = THREE.SRGBColorSpace;
             gl.shadowMap.enabled = true;
             gl.shadowMap.type = THREE.PCFSoftShadowMap;
+            // Static shadow map: the light never moves, so re-render the shadow pass
+            // only when StudioStage marks needsUpdate (major config/product/theme changes).
+            gl.shadowMap.autoUpdate = false;
           }}
         >
           <Suspense fallback={null}>

@@ -23,7 +23,7 @@ export function TopBar() {
         </span>
       </div>
 
-      <nav className="product-pill" aria-label={t('brand.subtitle')}>
+      <nav className="product-pill" aria-label={t('product.navAria')}>
         <button
           type="button"
           className={activeGroup === 'elevator' ? 'is-active' : ''}

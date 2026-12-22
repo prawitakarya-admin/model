@@ -27,6 +27,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     root.style.colorScheme = studioTheme === 'gallery-light' ? 'light' : 'dark';
   }, [locale, studioTheme]);
 
+  useEffect(() => {
+    if (!presentationMode) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'h' && e.key !== 'H') return;
+      const el = e.target as HTMLElement | null;
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)) return;
+      setPresentationMode(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [presentationMode, setPresentationMode]);
+
   const overlayVisible = showUseCaseOverlay && !embedMode && !presentationMode;
   const chromeVisible = !presentationMode && !embedMode;
 

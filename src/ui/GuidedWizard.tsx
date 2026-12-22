@@ -2,7 +2,6 @@ import { useMemo } from 'react';
 import {
   buttons as buttonFinishes,
   ceilings,
-  conveyorModels,
   cops,
   displays,
   elevatorFunctions,
@@ -17,7 +16,7 @@ import {
   handrails,
   walls,
 } from '../data/catalog';
-import { localized, pickLabel, useT } from '../i18n/translations';
+import { localized, pickLabel, translateFunctionName, translateReactionNote, useT } from '../i18n/translations';
 import { useAppStore } from '../store/useAppStore';
 import type { EscalatorConfig, GuidedStepId, ModelId } from '../types/sjec';
 import { computeEscalatorLayout, computeReactionForces } from '../scene/escalator/escalatorMath';
@@ -237,8 +236,9 @@ function ElevatorSteps({
     { id: 'A100', dot: 'A1' },
   ];
   const curated = ['JC-002', 'JC-003B', 'JH-001', 'JR-001', 'JR-104', 'JC-102', 'VC-007', 'VC-008A'];
-  const wallOptions = walls.filter((w) => !w.code.startsWith('ES-') || true);
+  const wallOptions = walls;
   const stdItems = useMemo(() => elevatorFunctions.standard.slice(0, 3).flatMap((g) => g.items), []);
+  const stdTotal = useMemo(() => elevatorFunctions.standard.reduce((n, g) => n + g.items.length, 0), []);
   const optGroupCount = elevatorFunctions.optional.length;
 
   if (step === 'machine') {
@@ -439,7 +439,7 @@ function ElevatorSteps({
           active={mechMotion}
           dot="⚙"
           title={mechMotion ? t('wizard.stopMechanism') : t('wizard.runMechanism')}
-          sub="PM gearless · rope & counterweight"
+          sub={t('wizard.mechSub')}
           onClick={() => {
             setMechMotion(!mechMotion);
             focusPart('xray');
@@ -449,7 +449,7 @@ function ElevatorSteps({
           active={simMode === 'ard'}
           dot="↯"
           title={t('wizard.runArd')}
-          sub="Auto-wakeup · nearest floor · doors open"
+          sub={t('wizard.ardSub')}
           onClick={() => {
             setSimMode('ard');
             setXrayMode(true);
@@ -460,7 +460,7 @@ function ElevatorSteps({
           active={simMode === 'seismic'}
           dot="≈"
           title={t('wizard.runSeismic')}
-          sub="Earthquake sensor · nearest floor stop"
+          sub={t('wizard.seismicSub')}
           onClick={() => {
             setSimMode('seismic');
             setXrayMode(true);
@@ -471,7 +471,7 @@ function ElevatorSteps({
           active={xrayMode}
           dot="◇"
           title={t('wizard.xray')}
-          sub="Hoistway cutaway · guide rails · traction"
+          sub={t('wizard.xraySub')}
           onClick={() => {
             setXrayMode(!xrayMode);
             focusPart('xray');
@@ -484,12 +484,12 @@ function ElevatorSteps({
         </div>
       ) : null}
       <div className="badge-row">
-        <span className="badge crimson">{t('wizard.standardCount')}</span>
+        <span className="badge crimson">{t('wizard.standardCountN', { n: stdTotal })}</span>
         <span className="badge">{t('wizard.optionalFeatures')}: {optGroupCount}</span>
       </div>
       <div className="feature-list">
         {stdItems.slice(0, 9).map((item, i) => (
-          <div className="feature-row" key={i}><span>{item}</span><span className="feature-code">●</span></div>
+          <div className="feature-row" key={i}><span>{translateFunctionName(item, locale)}</span><span className="feature-code">●</span></div>
         ))}
       </div>
     </>
@@ -550,7 +550,7 @@ function EscalatorSteps({
                     active={activeModel === id}
                     dot={m.family.slice(0, 3)}
                     title={`${m.id} · ${m.angle_deg}°${m.id === 'FEW' ? ' · 0–6°' : ''}`}
-                    sub={`${isConv ? t('wizard.conveyor') : t('wizard.public')} · ${m.speed_ms} m/s · ${m.id === 'FEW' ? '20–120 m' : `${m.rise_min_m}–${m.rise_max_m} m`}`}
+                    sub={`${isConv ? (m.family === 'FEB' ? t('wizard.trolley') : t('wizard.conveyor')) : t('wizard.public')} · ${m.speed_ms} m/s · ${m.id === 'FEW' ? '20–120 m' : `${m.rise_min_m}–${m.rise_max_m} m`}`}
                     onClick={() => onModel(m.id)}
                   />
                 );
@@ -611,12 +611,12 @@ function EscalatorSteps({
           <div className="stat-card">
             <div className="stat-label">{isFEW ? t('wizard.length') : t('wizard.rise')}</div>
             <div className="stat-value mono">{layout.lengthM.toFixed(2)} m</div>
-            <div className="stat-sub">{isFEW ? 'L walk' : `L = AA + H×${model.cc_factor} + BB`}</div>
+            <div className="stat-sub">{isFEW ? t('wizard.walkLength') : `L = AA + H×${model.cc_factor} + BB`}</div>
           </div>
           <div className="stat-card">
             <div className="stat-label">{t('wizard.steps')}</div>
             <div className="stat-value mono">{layout.stepCount}</div>
-            <div className="stat-sub">{model.angle_deg > 0 ? `${model.angle_deg}° · 400 mm pitch` : '400 mm pallet pitch'}</div>
+            <div className="stat-sub">{model.angle_deg > 0 ? `${model.angle_deg}° · 400 mm pitch` : t('wizard.palletPitch')}</div>
           </div>
         </div>
         <div>
@@ -641,7 +641,7 @@ function EscalatorSteps({
               </div>
             ) : null}
           </div>
-          <div className="note-box" style={{ marginTop: 6 }}>{reactions.note}</div>
+          <div className="note-box" style={{ marginTop: 6 }}>{translateReactionNote(reactions.note, locale)}</div>
         </div>
         {isFEW ? <div className="note-box">{t('wizard.fewNote')}</div> : null}
       </>
@@ -663,14 +663,14 @@ function EscalatorSteps({
               active={config.balustrade === 'slim-glass'}
               dot="◌"
               title={t('wizard.balustrade.glass')}
-              sub="FES / FEH / FET / FEW"
+              sub={t('wizard.balustradeGlassSub')}
               onClick={() => patch({ balustrade: 'slim-glass' })}
             />
             <OptionButton
               active={config.balustrade === 'inclined-ss'}
               dot="▰"
               title={t('wizard.balustrade.ss')}
-              sub="Stainless steel cladding option"
+              sub={t('wizard.balustradeSsSub')}
               onClick={() => patch({ balustrade: 'inclined-ss' })}
             />
           </div>
@@ -748,14 +748,14 @@ function EscalatorSteps({
           active={config.running}
           dot={config.running ? '■' : '▶'}
           title={config.running ? t('wizard.pause') : t('wizard.play')}
-          sub="Step chain · 400 mm pitch · 0.5 m/s"
+          sub={t('wizard.escRunSub')}
           onClick={onToggleRun}
         />
         <OptionButton
           active={xrayMode}
           dot="◇"
           title={t('wizard.xray')}
-          sub="Warren truss · drive sprocket · main shaft brake"
+          sub={t('wizard.escXraySub')}
           onClick={() => {
             onXray(!xrayMode);
             onFocus('esc-truss');

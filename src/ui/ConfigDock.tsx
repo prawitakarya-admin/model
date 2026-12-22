@@ -19,7 +19,7 @@ import {
   handrails,
   walls,
 } from '../data/catalog';
-import { pickLabel, useT } from '../i18n/translations';
+import { pickLabel, translateFunctionName, translateReactionNote, useT } from '../i18n/translations';
 import { useAppStore } from '../store/useAppStore';
 import type { EscalatorConfig, ModelId } from '../types/sjec';
 import { computeEscalatorLayout, computeReactionForces } from '../scene/escalator/escalatorMath';
@@ -121,7 +121,7 @@ export function ConfigDock() {
                     onChange={(e) => setActiveModel(e.target.value as ModelId)}
                   >
                     {elevatorModels.map((m) => (
-                      <option key={m.id} value={m.id}>{m.id} · {m.category}</option>
+                      <option key={m.id} value={m.id}>{m.id} · {t(`cat.${m.category}`)}</option>
                     ))}
                   </select>
                 </label>
@@ -157,15 +157,15 @@ export function ConfigDock() {
               </div>
               <div className="dock-stat-list">
                 <div className="dock-stat-line"><span>{t('dock.dim')}</span><span>{getCapacitySpec(config.modelId, config.capacityId)?.car_layout}</span></div>
-                <div className="dock-stat-line"><span>Series</span><span>{locale === 'id' ? model.series_id : model.series_en}</span></div>
-                <div className="dock-stat-line"><span>ARD / Drive</span><span>{model.standard_ard ? 'ARD ●' : 'ARD ○'} · PM Gearless</span></div>
+                <div className="dock-stat-line"><span>{t('dock.series')}</span><span>{locale === 'id' ? model.series_id : model.series_en}</span></div>
+                <div className="dock-stat-line"><span>{t('dock.ardDrive')}</span><span>{model.standard_ard ? 'ARD ●' : 'ARD ○'} · PM Gearless</span></div>
               </div>
             </div>
 
             <div className="dock-section">
               <div className="dock-section-title">
-                <strong>{t('dock.cabinBlocks') || t('dock.carStyles')}</strong>
-                <span>{cabinPresets.length}</span>
+                <strong>{t('dock.cabinBlocks')}</strong>
+                <span>{t('dock.presetsCount', { n: cabinPresets.length })}</span>
               </div>
               <div className="dock-preset-grid" style={{ maxHeight: 152, overflowY: 'auto' }}>
                 {cabinPresets.map((p) => (
@@ -184,7 +184,7 @@ export function ConfigDock() {
             </div>
 
             <div className="dock-section">
-              <div className="dock-section-title"><strong>{t('dock.elevCabin')}</strong><span>{cabinPresets.length} presets</span></div>
+              <div className="dock-section-title"><strong>{t('dock.elevCabin')}</strong><span>{t('dock.finishCounts', { walls: walls.length, ceilings: ceilings.length, floors: floors.length })}</span></div>
               <div className="dock-grid">
                 <label className="field">
                   <span className="field-label">{t('dock.wallFinish')}</span>
@@ -231,7 +231,7 @@ export function ConfigDock() {
                 <label className="field">
                   <span className="field-label">{t('dock.cop')}</span>
                   <select className="select" value={config.cop} onChange={(e) => patchConfig({ cop: e.target.value as any })}>
-                    {cops.map((c) => <option key={c.code} value={c.code}>{c.code} · {c.placement}</option>)}
+                    {cops.map((c) => <option key={c.code} value={c.code}>{c.code} · {t(`dock.copPlacement.${c.placement}`)}</option>)}
                   </select>
                 </label>
                 <label className="field">
@@ -261,34 +261,36 @@ export function ConfigDock() {
                 >
                   CD-400 · {config.auxiliaryDisabilityCop ? t('common.on') : t('common.off')}
                 </button>
-                <span className="chip" style={{ pointerEvents: 'none' }}>FOB340 · FOB310 · FOB650 · FOB700</span>
+              </div>
+              <div className="dock-stat-list">
+                <div className="dock-stat-line"><span>{t('dock.fob')}</span><span>{fobs.map((f) => f.code).join(' · ')}</span></div>
               </div>
             </div>
 
             <div className="dock-section">
               <div className="dock-section-title">
-                <strong>{t('dock.functions')}</strong>
-                <span>{stdCount} std</span>
+                <strong>{t('dock.functionsN', { n: stdCount })}</strong>
+                <span>{t('dock.stdCount', { n: stdCount })}</span>
               </div>
               <div className="note-box">{t('dock.functionsSummary', { std: stdCount, grp: elevatorFunctions.optional.length })}</div>
               <div className="feature-list">
                 {elevatorFunctions.standard.map((g) => (
                   <details key={g.group} style={{ borderBottom: '1px dashed var(--line)', paddingBottom: 4 }}>
                     <summary style={{ cursor: 'pointer', fontSize: 9.5, fontWeight: 650, padding: '3px 0' }}>
-                      {g.group} · {g.items.length}
+                      {translateFunctionName(g.group, locale)} · {g.items.length}
                     </summary>
                     {g.items.map((item) => (
-                      <div key={item} className="feature-row"><span>{item}</span><span className="feature-code">●</span></div>
+                      <div key={item} className="feature-row"><span>{translateFunctionName(item, locale)}</span><span className="feature-code">●</span></div>
                     ))}
                   </details>
                 ))}
                 {elevatorFunctions.optional.map((g) => (
                   <details key={g.group} style={{ borderBottom: '1px dashed var(--line)', paddingBottom: 4 }}>
                     <summary style={{ cursor: 'pointer', fontSize: 9.5, fontWeight: 600, padding: '3px 0', color: 'var(--muted)' }}>
-                      {g.group} · {g.items.length} opt
+                      {translateFunctionName(g.group, locale)} · {g.items.length} {t('dock.optSuffix')}
                     </summary>
                     {g.items.map((item) => (
-                      <div key={item} className="feature-row"><span>{item}</span><span className="feature-code" style={{ color: 'var(--warn)' }}>○</span></div>
+                      <div key={item} className="feature-row"><span>{translateFunctionName(item, locale)}</span><span className="feature-code" style={{ color: 'var(--warn)' }}>○</span></div>
                     ))}
                   </details>
                 ))}
@@ -300,7 +302,7 @@ export function ConfigDock() {
             <div className="dock-section">
               <div className="dock-section-title">
                 <strong>{t('dock.escModels')}</strong>
-                <span>{escalatorModels.length} SKUs</span>
+                <span>{t('dock.skuCount', { n: escalatorModels.length })}</span>
               </div>
               <div className="field">
                 <span className="field-label">{t('dock.model')}</span>
@@ -325,7 +327,7 @@ export function ConfigDock() {
                     onClick={() => setActiveModel(m.id)}
                   >
                     <b>{m.id}</b>
-                    <span>{m.family} · {m.category}</span>
+                    <span>{m.family} · {t(`cat.${m.category}`)}</span>
                   </button>
                 ))}
               </div>
@@ -341,7 +343,7 @@ export function ConfigDock() {
                     type="number"
                     min={escModel.id === 'FEW' ? 20000 : escModel.rise_min_m * 1000}
                     max={escModel.id === 'FEW' ? 30000 : escModel.rise_max_m * 1000}
-                    step={50}
+                    step={escModel.id === 'FEW' ? 500 : 50}
                     value={escConfig.riseMm}
                     onChange={(e) => patchEsc({ riseMm: Number(e.target.value) || 0 })}
                   />
@@ -398,14 +400,14 @@ export function ConfigDock() {
                 </button>
               </div>
               <div className="dock-stat-list">
-                <div className="dock-stat-line"><span>{t('wizard.inclination')}</span><span>{escModel.angle_deg}° · {escModel.id === 'FEW' ? '0–6°' : `${escModel.angle_deg}°`}</span></div>
+                <div className="dock-stat-line"><span>{t('wizard.inclination')}</span><span>{escModel.id === 'FEW' ? '0–6°' : `${escModel.angle_deg}°`}</span></div>
                 <div className="dock-stat-line"><span>{t('wizard.speed')}</span><span>{escModel.speed_ms} m/s</span></div>
                 <div className="dock-stat-line"><span>{t('wizard.length')} L</span><span>{escLayout.lengthM.toFixed(3)} m</span></div>
                 <div className="dock-stat-line"><span>{t('wizard.steps')}</span><span>{escLayout.stepCount} × 400 mm</span></div>
-                <div className="dock-stat-line"><span>{t('wizard.width')} / outer</span><span>{escLayout.widthM.toFixed(2)} / {escLayout.outerWidthM.toFixed(3)} m</span></div>
-                <div className="dock-stat-line"><span>R1 / R2 / R3</span><span>{reactions.R1} / {reactions.R2} / {reactions.R3} kN{reactions.R4 != null ? ` · R4 ${reactions.R4}` : ''}</span></div>
+                <div className="dock-stat-line"><span>{t('dock.widthOuter')}</span><span>{escLayout.widthM.toFixed(2)} / {escLayout.outerWidthM.toFixed(3)} m</span></div>
+                <div className="dock-stat-line"><span>R1 / R2 / R3</span><span>{reactions.R1.toFixed(1)} / {reactions.R2.toFixed(1)} / {reactions.R3.toFixed(1)} kN{reactions.R4 != null ? ` · R4 ${reactions.R4.toFixed(1)}` : ''}</span></div>
               </div>
-              <div className="note-box">{reactions.note}</div>
+              <div className="note-box">{translateReactionNote(reactions.note, locale)}</div>
               {escModel.id === 'FEW' ? <div className="note-box">{t('wizard.fewNote')}</div> : null}
             </div>
 
@@ -421,7 +423,7 @@ export function ConfigDock() {
                   <thead>
                     <tr>
                       <th>#</th>
-                      <th style={{ textAlign: 'left' }}>Function</th>
+                      <th style={{ textAlign: 'left' }}>{t('dock.matrixFunction')}</th>
                       <th>FES</th>
                       <th>FEH</th>
                       <th>FEH20</th>
