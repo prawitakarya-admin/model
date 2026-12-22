@@ -1,0 +1,458 @@
+{
+  "$schema": "crowd-manifest/v1",
+  "units": "metres, Y-up, characters face +Z, feet at y=0; offsets are in the actor local frame",
+  "codec": "EXT_meshopt_compression",
+  "scenes": {
+    "office": [
+      {
+        "id": "office_exec_m",
+        "glbPath": "/models/people/office_exec_m.glb",
+        "role": "executive",
+        "clips": [
+          "Idle",
+          "Walking"
+        ],
+        "heightM": 1.8,
+        "bboxTopM": 1.81,
+        "walkSpeedMps": 1.64
+      },
+      {
+        "id": "office_exec_f",
+        "glbPath": "/models/people/office_exec_f.glb",
+        "role": "executive",
+        "clips": [
+          "Idle",
+          "Walking"
+        ],
+        "heightM": 1.68,
+        "bboxTopM": 1.69,
+        "walkSpeedMps": 1.53
+      },
+      {
+        "id": "office_architect_m",
+        "glbPath": "/models/people/office_architect_m.glb",
+        "role": "architect",
+        "clips": [
+          "Idle",
+          "Walking"
+        ],
+        "heightM": 1.78,
+        "bboxTopM": 1.79,
+        "walkSpeedMps": 1.62
+      },
+      {
+        "id": "office_staff_f",
+        "glbPath": "/models/people/office_staff_f.glb",
+        "role": "office staff",
+        "clips": [
+          "Idle",
+          "Walking"
+        ],
+        "heightM": 1.65,
+        "bboxTopM": 1.66,
+        "walkSpeedMps": 1.5
+      },
+      {
+        "id": "office_wheelchair_guest",
+        "glbPath": "/models/people/office_wheelchair_guest.glb",
+        "role": "guest (wheelchair user)",
+        "clips": [
+          "Sitting_Idle"
+        ],
+        "heightM": 1.76,
+        "bboxTopM": 1.43,
+        "walkSpeedMps": 0,
+        "attachedProp": {
+          "glbPath": "/models/props/prop_wheelchair.glb",
+          "offset": [
+            0,
+            0,
+            0.14
+          ]
+        }
+      }
+    ],
+    "mall": [
+      {
+        "id": "mall_shopper_f1",
+        "glbPath": "/models/people/mall_shopper_f1.glb",
+        "role": "shopper",
+        "clips": [
+          "Idle",
+          "Walking"
+        ],
+        "heightM": 1.66,
+        "bboxTopM": 1.67,
+        "walkSpeedMps": 1.51
+      },
+      {
+        "id": "mall_shopper_m1",
+        "glbPath": "/models/people/mall_shopper_m1.glb",
+        "role": "shopper",
+        "clips": [
+          "Idle",
+          "Walking"
+        ],
+        "heightM": 1.77,
+        "bboxTopM": 1.78,
+        "walkSpeedMps": 1.61
+      },
+      {
+        "id": "mall_trolley_pusher",
+        "glbPath": "/models/people/mall_trolley_pusher.glb",
+        "role": "shopper with trolley",
+        "clips": [
+          "Idle",
+          "Pushing"
+        ],
+        "heightM": 1.7,
+        "bboxTopM": 1.71,
+        "walkSpeedMps": 1.55,
+        "attachedProp": {
+          "glbPath": "/models/props/prop_mall_trolley.glb",
+          "offset": [
+            0,
+            0,
+            0.799
+          ]
+        }
+      },
+      {
+        "id": "mall_teen_m",
+        "glbPath": "/models/people/mall_teen_m.glb",
+        "role": "teen",
+        "clips": [
+          "Idle",
+          "Walking"
+        ],
+        "heightM": 1.72,
+        "bboxTopM": 1.73,
+        "walkSpeedMps": 1.56
+      },
+      {
+        "id": "mall_parent_f",
+        "glbPath": "/models/people/mall_parent_f.glb",
+        "role": "parent",
+        "clips": [
+          "Idle",
+          "Walking"
+        ],
+        "heightM": 1.64,
+        "bboxTopM": 1.65,
+        "walkSpeedMps": 1.49
+      }
+    ],
+    "hospital": [
+      {
+        "id": "hosp_doctor_m",
+        "glbPath": "/models/people/hosp_doctor_m.glb",
+        "role": "doctor",
+        "clips": [
+          "Idle",
+          "Walking"
+        ],
+        "heightM": 1.79,
+        "bboxTopM": 1.8,
+        "walkSpeedMps": 1.63
+      },
+      {
+        "id": "hosp_nurse_f",
+        "glbPath": "/models/people/hosp_nurse_f.glb",
+        "role": "nurse",
+        "clips": [
+          "Idle",
+          "Pushing"
+        ],
+        "heightM": 1.63,
+        "bboxTopM": 1.64,
+        "walkSpeedMps": 1.48,
+        "attachedProp": {
+          "glbPath": "/models/props/prop_hospital_stretcher.glb",
+          "offset": [
+            0,
+            0,
+            1.478
+          ]
+        }
+      },
+      {
+        "id": "hosp_orderly_m",
+        "glbPath": "/models/people/hosp_orderly_m.glb",
+        "role": "orderly",
+        "clips": [
+          "Idle",
+          "Pushing"
+        ],
+        "heightM": 1.82,
+        "bboxTopM": 1.82,
+        "walkSpeedMps": 1.65,
+        "attachedProp": {
+          "glbPath": "/models/props/prop_wheelchair.glb",
+          "offset": [
+            0,
+            0,
+            0.793
+          ],
+          "seatedCharacter": {
+            "glbPath": "/models/people/hosp_patient_seated.glb",
+            "offset": [
+              0,
+              0,
+              -0.14
+            ]
+          }
+        }
+      },
+      {
+        "id": "hosp_patient_seated",
+        "glbPath": "/models/people/hosp_patient_seated.glb",
+        "role": "patient",
+        "clips": [
+          "Sitting_Idle"
+        ],
+        "heightM": 1.63,
+        "bboxTopM": 1.36,
+        "walkSpeedMps": 0,
+        "attachedProp": {
+          "glbPath": "/models/props/prop_wheelchair.glb",
+          "offset": [
+            0,
+            0,
+            0.14
+          ]
+        }
+      },
+      {
+        "id": "hosp_visitor_f",
+        "glbPath": "/models/people/hosp_visitor_f.glb",
+        "role": "visitor",
+        "clips": [
+          "Idle",
+          "Walking"
+        ],
+        "heightM": 1.64,
+        "bboxTopM": 1.65,
+        "walkSpeedMps": 1.49
+      }
+    ],
+    "hotel": [
+      {
+        "id": "hotel_bellhop_m",
+        "glbPath": "/models/people/hotel_bellhop_m.glb",
+        "role": "bellhop",
+        "clips": [
+          "Idle",
+          "Pushing"
+        ],
+        "heightM": 1.75,
+        "bboxTopM": 1.76,
+        "walkSpeedMps": 1.59,
+        "attachedProp": {
+          "glbPath": "/models/props/prop_luggage_cart.glb",
+          "offset": [
+            0,
+            0,
+            0.873
+          ]
+        }
+      },
+      {
+        "id": "hotel_guest_m",
+        "glbPath": "/models/people/hotel_guest_m.glb",
+        "role": "hotel guest",
+        "clips": [
+          "Idle",
+          "Walking"
+        ],
+        "heightM": 1.81,
+        "bboxTopM": 1.82,
+        "walkSpeedMps": 1.65
+      },
+      {
+        "id": "hotel_guest_f",
+        "glbPath": "/models/people/hotel_guest_f.glb",
+        "role": "hotel guest",
+        "clips": [
+          "Idle",
+          "Walking"
+        ],
+        "heightM": 1.7,
+        "bboxTopM": 1.71,
+        "walkSpeedMps": 1.55
+      },
+      {
+        "id": "office_exec_f",
+        "glbPath": "/models/people/office_exec_f.glb",
+        "role": "executive",
+        "clips": [
+          "Idle",
+          "Walking"
+        ],
+        "heightM": 1.68,
+        "bboxTopM": 1.69,
+        "walkSpeedMps": 1.53
+      },
+      {
+        "id": "transit_traveler_m",
+        "glbPath": "/models/people/transit_traveler_m.glb",
+        "role": "traveller",
+        "clips": [
+          "Idle",
+          "Walking"
+        ],
+        "heightM": 1.76,
+        "bboxTopM": 1.77,
+        "walkSpeedMps": 1.6
+      }
+    ],
+    "transit": [
+      {
+        "id": "transit_traveler_m",
+        "glbPath": "/models/people/transit_traveler_m.glb",
+        "role": "traveller",
+        "clips": [
+          "Idle",
+          "Walking"
+        ],
+        "heightM": 1.76,
+        "bboxTopM": 1.77,
+        "walkSpeedMps": 1.6
+      },
+      {
+        "id": "transit_traveler_f",
+        "glbPath": "/models/people/transit_traveler_f.glb",
+        "role": "traveller with suitcase",
+        "clips": [
+          "Idle",
+          "Pushing",
+          "Walking"
+        ],
+        "heightM": 1.67,
+        "bboxTopM": 1.68,
+        "walkSpeedMps": 1.52,
+        "attachedProp": {
+          "glbPath": "/models/props/prop_rolling_suitcase.glb",
+          "offset": [
+            0,
+            0,
+            0.462
+          ]
+        }
+      },
+      {
+        "id": "office_exec_m",
+        "glbPath": "/models/people/office_exec_m.glb",
+        "role": "executive",
+        "clips": [
+          "Idle",
+          "Walking"
+        ],
+        "heightM": 1.8,
+        "bboxTopM": 1.81,
+        "walkSpeedMps": 1.64
+      },
+      {
+        "id": "mall_teen_m",
+        "glbPath": "/models/people/mall_teen_m.glb",
+        "role": "teen",
+        "clips": [
+          "Idle",
+          "Walking"
+        ],
+        "heightM": 1.72,
+        "bboxTopM": 1.73,
+        "walkSpeedMps": 1.56
+      },
+      {
+        "id": "mall_shopper_f1",
+        "glbPath": "/models/people/mall_shopper_f1.glb",
+        "role": "shopper",
+        "clips": [
+          "Idle",
+          "Walking"
+        ],
+        "heightM": 1.66,
+        "bboxTopM": 1.67,
+        "walkSpeedMps": 1.51
+      }
+    ],
+    "cargo": [
+      {
+        "id": "cargo_operator_m",
+        "glbPath": "/models/people/cargo_operator_m.glb",
+        "role": "pallet-jack operator",
+        "clips": [
+          "Idle",
+          "Pushing"
+        ],
+        "heightM": 1.74,
+        "bboxTopM": 1.76,
+        "walkSpeedMps": 1.58,
+        "attachedProp": {
+          "glbPath": "/models/props/prop_pallet_jack.glb",
+          "offset": [
+            0,
+            0,
+            0.993
+          ]
+        }
+      },
+      {
+        "id": "cargo_supervisor_f",
+        "glbPath": "/models/people/cargo_supervisor_f.glb",
+        "role": "supervisor",
+        "clips": [
+          "Idle",
+          "Walking"
+        ],
+        "heightM": 1.66,
+        "bboxTopM": 1.67,
+        "walkSpeedMps": 1.51
+      },
+      {
+        "id": "cargo_mover_m",
+        "glbPath": "/models/people/cargo_mover_m.glb",
+        "role": "mover",
+        "clips": [
+          "Idle",
+          "Pushing"
+        ],
+        "heightM": 1.78,
+        "bboxTopM": 1.78,
+        "walkSpeedMps": 1.62,
+        "attachedProp": {
+          "glbPath": "/models/props/prop_hand_truck.glb",
+          "offset": [
+            0,
+            0,
+            0.41
+          ]
+        }
+      },
+      {
+        "id": "office_architect_m",
+        "glbPath": "/models/people/office_architect_m.glb",
+        "role": "architect",
+        "clips": [
+          "Idle",
+          "Walking"
+        ],
+        "heightM": 1.78,
+        "bboxTopM": 1.79,
+        "walkSpeedMps": 1.62
+      },
+      {
+        "id": "cargo_tech_m",
+        "glbPath": "/models/people/cargo_tech_m.glb",
+        "role": "maintenance technician",
+        "clips": [
+          "Idle",
+          "Walking"
+        ],
+        "heightM": 1.75,
+        "bboxTopM": 1.77,
+        "walkSpeedMps": 1.59
+      }
+    ]
+  }
+}
