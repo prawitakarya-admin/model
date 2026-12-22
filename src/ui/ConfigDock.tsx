@@ -1,355 +1,455 @@
-import type * as React from 'react';
-import type { JSX } from 'react';
-import { useEffect, useRef } from 'react';
-import type { LucideIcon } from 'lucide-react';
+import { useState } from 'react';
 import {
-  Check,
-  ClipboardList,
-  Layers,
-  LayoutGrid,
-  Lightbulb,
-  PanelRightClose,
-  PanelRightOpen,
-  RotateCcw,
-  Scan,
-  SlidersHorizontal,
-} from 'lucide-react';
-import {
-  USE_CASE_PRESETS,
-  getModelById,
+  buttons,
+  cabinPresets,
+  ceilings,
+  conveyorModels,
+  cops,
+  displays,
+  doors,
+  elevatorFunctions,
+  elevatorModels,
+  escalatorFeatures,
+  escalatorModels,
+  fobs,
+  floors,
+  getCapacitySpec,
+  getEscalatorModel,
+  handrailColors,
+  handrails,
+  walls,
 } from '../data/catalog';
-import type { TranslationKey } from '../i18n/translations';
-import { localized, useT } from '../i18n/translations';
+import { pickLabel, useT } from '../i18n/translations';
 import { useAppStore } from '../store/useAppStore';
-import type { UseCaseId } from '../types/sjec';
-import { EmbedControls } from './EmbedControls';
-import { HotspotDrawer } from './HotspotDrawer';
-import { CeilingFloorTab } from './tabs/CeilingFloorTab';
-import { EscalatorTab } from './tabs/EscalatorTab';
-import { FixturesTab } from './tabs/FixturesTab';
-import { PresetsTab } from './tabs/PresetsTab';
-import { SpecsTab } from './tabs/SpecsTab';
-import { WallsTab } from './tabs/WallsTab';
-import { useUiStore } from './useUiStore';
-import type { DockTab } from './useUiStore';
+import type { EscalatorConfig, ModelId } from '../types/sjec';
+import { computeEscalatorLayout, computeReactionForces } from '../scene/escalator/escalatorMath';
 
-const DOCK_USE_CASES: UseCaseId[] = [
-  'office',
-  'mall',
-  'hospital',
-  'hotel',
-  'studio',
-];
-
-const TABS: {
-  id: DockTab;
-  icon: LucideIcon;
-  labelKey: TranslationKey;
-  testId: string;
-}[] = [
-  { id: 'presets', icon: LayoutGrid, labelKey: 'tab.presets', testId: 'tab-presets' },
-  { id: 'walls', icon: Layers, labelKey: 'tab.walls', testId: 'tab-walls' },
-  {
-    id: 'ceiling-floor',
-    icon: Lightbulb,
-    labelKey: 'tab.ceilingFloor',
-    testId: 'tab-ceiling-floor',
-  },
-  {
-    id: 'fixtures',
-    icon: SlidersHorizontal,
-    labelKey: 'tab.fixtures',
-    testId: 'tab-fixtures',
-  },
-  { id: 'specs', icon: ClipboardList, labelKey: 'tab.specs', testId: 'tab-specs' },
-];
-
-export function ConfigDock(): JSX.Element | null {
+export function ConfigDock() {
   const t = useT();
-  const locale = t.locale;
-
-  const config = useAppStore((s) => s.config);
-  const embedMode = useAppStore((s) => s.embedMode);
-  const applyPreset = useAppStore((s) => s.applyPreset);
-  const productMode = useAppStore((s) => s.productMode);
-  const activeHotspot = useAppStore((s) => s.activeHotspot);
-  const escalatorModelId = useAppStore((s) => s.escalatorConfig.modelId);
+  const locale = useAppStore((s) => s.locale);
   const experienceMode = useAppStore((s) => s.experienceMode);
-  const useCase = useAppStore((s) => s.useCase);
-  const selectUseCase = useAppStore((s) => s.selectUseCase);
+  const presentationMode = useAppStore((s) => s.presentationMode);
+  const productMode = useAppStore((s) => s.productMode);
+  const productCategory = useAppStore((s) => s.productCategory);
+  const activeModel = useAppStore((s) => s.activeModel);
+  const config = useAppStore((s) => s.config);
+  const escalatorConfig = useAppStore((s) => s.escalatorConfig);
+  const conveyorConfig = useAppStore((s) => s.conveyorConfig);
   const xrayMode = useAppStore((s) => s.xrayMode);
+  const [open, setOpen] = useState(true);
+
+  const setActiveModel = useAppStore((s) => s.setActiveModel);
+  const setCapacity = useAppStore((s) => s.setCapacity);
+  const patchConfig = useAppStore((s) => s.patchConfig);
+  const applyPreset = useAppStore((s) => s.applyPreset);
+  const patchEscalatorConfig = useAppStore((s) => s.patchEscalatorConfig);
+  const patchConveyorConfig = useAppStore((s) => s.patchConveyorConfig);
+  const setProductCategory = useAppStore((s) => s.setProductCategory);
   const setXrayMode = useAppStore((s) => s.setXrayMode);
+  const toggleEscalatorRunning = useAppStore((s) => s.toggleEscalatorRunning);
+  const toggleConveyorRunning = useAppStore((s) => s.toggleConveyorRunning);
 
-  const dockOpen = useUiStore((s) => s.dockOpen);
-  const activeTab = useUiStore((s) => s.activeTab);
-  const lastPresetId = useUiStore((s) => s.lastPresetId);
-  const setDockOpen = useUiStore((s) => s.setDockOpen);
-  const setActiveTab = useUiStore((s) => s.setActiveTab);
+  if (experienceMode !== 'engineer' || presentationMode) return null;
 
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const scrollRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (activeTab !== 'presets' && scrollRef.current) {
-      scrollRef.current.scrollTop = 0;
-    }
-  }, [activeTab]);
-
-  // Fresh scroll position whenever the dock swaps product or hotspot context.
-  useEffect(() => {
-    if (scrollRef.current) scrollRef.current.scrollTop = 0;
-  }, [productMode, activeHotspot]);
-
-  // A hotspot selected from the 3D scene must always land in an open dock.
-  useEffect(() => {
-    if (activeHotspot !== null) setDockOpen(true);
-  }, [activeHotspot, setDockOpen]);
-
-  useEffect(() => {
-    if (config.presetId) useUiStore.getState().setLastPresetId(config.presetId);
-  }, [config.presetId]);
-
-  const isHotspot = activeHotspot !== null;
-  const isEscalator = productMode === 'escalator';
-  const showElevatorTabs = !isHotspot && !isEscalator;
-
-  const model = getModelById(config.modelId);
-  const modelShort =
-    config.modelId === 'sjec-m300' ? t('model.m300') : t('model.m670');
-  const series = localized(locale, model.series_en, model.series_id);
-  const eyebrowModel = isEscalator ? escalatorModelId : modelShort;
-  const eyebrowTitle = isEscalator
-    ? escalatorModelId
-    : `${modelShort} — ${series}`;
-  const dockTitle = isHotspot
-    ? t('dock.hotspotTitle')
-    : isEscalator
-      ? t('esc.tabTitle')
-      : t('dock.title');
-  const panelId = isHotspot
-    ? 'dock-panel-hotspot'
-    : isEscalator
-      ? 'dock-panel-escalator'
-      : `dock-panel-${activeTab}`;
-
-  const handleTabKeyDown = (
-    event: React.KeyboardEvent<HTMLButtonElement>,
-    index: number,
-  ) => {
-    let nextIndex: number | null = null;
-    if (event.key === 'ArrowRight') {
-      nextIndex = (index + 1) % TABS.length;
-    } else if (event.key === 'ArrowLeft') {
-      nextIndex = (index - 1 + TABS.length) % TABS.length;
-    } else if (event.key === 'Home') {
-      nextIndex = 0;
-    } else if (event.key === 'End') {
-      nextIndex = TABS.length - 1;
-    }
-    if (nextIndex === null) return;
-
-    event.preventDefault();
-    setActiveTab(TABS[nextIndex].id);
-    tabRefs.current[nextIndex]?.focus();
-  };
-
-  if (experienceMode === 'guided' && !embedMode) {
-    return null;
-  }
-
-  if (!dockOpen) {
+  if (!open) {
     return (
-      <div className="pointer-events-none absolute right-3 top-1/2 z-30 -translate-y-1/2">
-        <button
-          type="button"
-          data-testid="dock-reopen"
-          aria-label={t('dock.expand')}
-          title={t('dock.expand')}
-          onClick={() => setDockOpen(true)}
-          className="ui-panel pointer-events-auto flex flex-col items-center gap-2 rounded-xl px-2 py-3 text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
-        >
-          <PanelRightOpen size={16} strokeWidth={1.9} aria-hidden="true" />
-          <span className="dock-reopen font-bold uppercase">
-            {t('dock.short')}
-          </span>
-        </button>
-      </div>
+      <button type="button" className="dock-reopen" onClick={() => setOpen(true)}>
+        ⚙ {t('dock.expand')}
+      </button>
     );
   }
 
+  const model = elevatorModels.find((m) => m.id === config.modelId) ?? elevatorModels[0];
+  const escConfig = productCategory === 'conveyor' ? conveyorConfig : escalatorConfig;
+  const escLayout = computeEscalatorLayout(escConfig);
+  const reactions = computeReactionForces(escConfig);
+  const escModel = getEscalatorModel(escLayout.model.id);
+  const patchEsc = productCategory === 'conveyor' ? patchConveyorConfig : patchEscalatorConfig;
+
+  const stdCount = elevatorFunctions.standard.reduce((n, g) => n + g.items.length, 0);
+
   return (
-    <aside
-      className="config-dock ui-panel animate-dock-in pointer-events-auto flex flex-col"
-      data-testid="config-dock"
-      aria-label={dockTitle}
-    >
-      <header className="flex items-start gap-2 px-3 pb-2.5 pt-3">
-        <div className="min-w-0 flex-1">
-          <p
-            className="ui-eyebrow"
-            title={eyebrowTitle}
-          >
-            SJEC · {eyebrowModel}
-          </p>
-          <div className="mt-1 flex min-w-0 items-center gap-2">
-            <h2 className="text-[15px] font-semibold leading-tight tracking-[-0.02em] text-[var(--ink)]">
-              {dockTitle}
-            </h2>
-            {showElevatorTabs && config.presetId ? (
-              <span className="series-pill flex-none">
-                <span>{config.presetId}</span>
-              </span>
-            ) : null}
-          </div>
-          {showElevatorTabs && !config.presetId ? (
-            <button
-              type="button"
-              data-testid="revert-preset"
-              onClick={() => applyPreset(lastPresetId)}
-              title={t('dock.revert', { id: lastPresetId })}
-              className="revert-btn mt-1.5"
-            >
-              <RotateCcw size={12} strokeWidth={2} aria-hidden="true" />
-              <span>{t('dock.revert', { id: lastPresetId })}</span>
-            </button>
-          ) : null}
+    <aside className="dock-panel" aria-label={t('dock.title')}>
+      <div className="panel-head">
+        <div>
+          <div className="panel-eyebrow">{t('dock.eyebrow')}</div>
+          <h2 className="panel-title">{t('dock.title')}</h2>
         </div>
+        <button type="button" className="panel-close" onClick={() => setOpen(false)} title={t('dock.collapse')} aria-label={t('dock.collapse')}>
+          ×
+        </button>
+      </div>
+      <div className="dock-tabs" role="tablist">
         <button
           type="button"
-          data-testid="dock-xray-toggle"
-          aria-label={t('xray.aria')}
-          aria-pressed={xrayMode}
-          title={t('xray.toggle')}
-          onClick={() => setXrayMode(!xrayMode)}
-          className="control-btn is-state icon-btn flex-none"
+          role="tab"
+          aria-selected={productMode === 'elevator'}
+          className={`dock-tab ${productMode === 'elevator' ? 'is-active' : ''}`}
+          onClick={() => {
+            if (productMode !== 'elevator') setProductCategory('elevator');
+          }}
         >
-          <Scan size={16} strokeWidth={1.9} aria-hidden="true" />
+          {t('dock.tabElevator')}
         </button>
         <button
           type="button"
-          data-testid="dock-collapse"
-          aria-label={t('dock.collapse')}
-          title={t('dock.collapse')}
-          onClick={() => setDockOpen(false)}
-          className="control-btn is-quiet icon-btn flex-none"
+          role="tab"
+          aria-selected={productMode === 'escalator'}
+          className={`dock-tab ${productMode === 'escalator' ? 'is-active' : ''}`}
+          onClick={() => {
+            if (productMode !== 'escalator') setProductCategory('escalator');
+          }}
         >
-          <PanelRightClose size={17} strokeWidth={1.8} aria-hidden="true" />
+          {t('dock.tabEscalator')}
         </button>
-      </header>
-
-      {embedMode ? <EmbedControls /> : null}
-
-      <div
-        className="dock-env"
-        role="group"
-        aria-label={t('dock.envAria')}
-      >
-        <span className="ui-eyebrow dock-env-label">
-          {t('dock.useCase')}
-        </span>
-        <div className="dock-env-grid">
-          {DOCK_USE_CASES.map((id) => {
-            const active = useCase === id;
-            const label =
-              id === 'studio'
-                ? t('dock.studio')
-                : localized(
-                    locale,
-                    USE_CASE_PRESETS[id].title.en,
-                    USE_CASE_PRESETS[id].title.id,
-                  );
-            return (
-              <button
-                key={id}
-                type="button"
-                data-testid={`dock-usecase-${id}`}
-                aria-pressed={active}
-                onClick={() => selectUseCase(id)}
-                className="dock-env-btn"
-              >
-                {active ? (
-                  <Check size={12} strokeWidth={2.6} aria-hidden="true" />
-                ) : null}
-                <span>{label}</span>
-              </button>
-            );
-          })}
-        </div>
       </div>
 
-      {showElevatorTabs ? (
-      <div
-        className="dock-tabs"
-        role="tablist"
-        aria-label={t('dock.tabsAria')}
-      >
-        {TABS.map((tab, index) => {
-          const Icon = tab.icon;
-          const active = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              ref={(node) => {
-                tabRefs.current[index] = node;
-              }}
-              id={`dock-tab-${tab.id}`}
-              type="button"
-              role="tab"
-              data-testid={tab.testId}
-              aria-selected={active}
-              aria-controls={`dock-panel-${tab.id}`}
-              tabIndex={active ? 0 : -1}
-              onClick={() => setActiveTab(tab.id)}
-              onKeyDown={(event) => handleTabKeyDown(event, index)}
-              className="dock-tab"
-            >
-              <Icon
-                size={16}
-                strokeWidth={active ? 2.1 : 1.7}
-                aria-hidden="true"
-              />
-              <span>{t(tab.labelKey)}</span>
-            </button>
-          );
-        })}
-      </div>
-      ) : null}
+      <div className="dock-body">
+        {productMode === 'elevator' ? (
+          <>
+            <div className="dock-section">
+              <div className="dock-section-title">
+                <strong>{t('dock.model')}</strong>
+                <span>{t('dock.modelCount', { n: elevatorModels.length })}</span>
+              </div>
+              <div className="dock-grid">
+                <label className="field">
+                  <span className="field-label">{t('dock.model')}</span>
+                  <select
+                    className="select"
+                    value={config.modelId}
+                    onChange={(e) => setActiveModel(e.target.value as ModelId)}
+                  >
+                    {elevatorModels.map((m) => (
+                      <option key={m.id} value={m.id}>{m.id} · {m.category}</option>
+                    ))}
+                  </select>
+                </label>
+                <label className="field">
+                  <span className="field-label">{t('dock.capacity')}</span>
+                  <select className="select" value={config.capacityId} onChange={(e) => setCapacity(e.target.value)}>
+                    {model.capacities.map((c) => (
+                      <option key={c.id} value={c.id}>{c.load_kg} kg · {c.persons} {t('common.persons')}</option>
+                    ))}
+                  </select>
+                </label>
+                <label className="field">
+                  <span className="field-label">{t('dock.speed')}</span>
+                  <select className="select" value={config.speedMs} onChange={(e) => patchConfig({ speedMs: Number(e.target.value) })}>
+                    {model.speed_options_ms.map((s) => <option key={s} value={s}>{s} m/s</option>)}
+                  </select>
+                </label>
+                <label className="field">
+                  <span className="field-label">{t('dock.preset')}</span>
+                  <select
+                    className="select"
+                    value={config.presetId ?? ''}
+                    onChange={(e) => {
+                      if (e.target.value) applyPreset(e.target.value);
+                    }}
+                  >
+                    <option value="">{t('common.custom')}</option>
+                    {cabinPresets.map((p) => (
+                      <option key={p.id} value={p.id}>{p.id} · {locale === 'id' ? p.name_id : p.name_en}</option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              <div className="dock-stat-list">
+                <div className="dock-stat-line"><span>{t('dock.dim')}</span><span>{getCapacitySpec(config.modelId, config.capacityId)?.car_layout}</span></div>
+                <div className="dock-stat-line"><span>Series</span><span>{locale === 'id' ? model.series_id : model.series_en}</span></div>
+                <div className="dock-stat-line"><span>ARD / Drive</span><span>{model.standard_ard ? 'ARD ●' : 'ARD ○'} · PM Gearless</span></div>
+              </div>
+            </div>
 
-      <div className="relative min-h-0 flex-1">
-        <div
-          ref={scrollRef}
-          id={panelId}
-          role={showElevatorTabs ? 'tabpanel' : 'region'}
-          aria-labelledby={
-            showElevatorTabs ? `dock-tab-${activeTab}` : undefined
-          }
-          aria-label={showElevatorTabs ? undefined : dockTitle}
-          tabIndex={0}
-          className="config-dock-scroll h-full overflow-y-auto px-3 pb-5 pt-3.5"
-        >
-          {isHotspot ? (
-            <div key={`hotspot-${activeHotspot}`} className="animate-tab-in">
-              <HotspotDrawer />
+            <div className="dock-section">
+              <div className="dock-section-title">
+                <strong>{t('dock.cabinBlocks') || t('dock.carStyles')}</strong>
+                <span>{cabinPresets.length}</span>
+              </div>
+              <div className="dock-preset-grid" style={{ maxHeight: 152, overflowY: 'auto' }}>
+                {cabinPresets.map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    className={`dock-preset ${config.presetId === p.id ? 'is-active' : ''}`}
+                    onClick={() => applyPreset(p.id)}
+                    title={locale === 'id' ? p.name_id : p.name_en}
+                  >
+                    <b>{p.id}</b>
+                    <span>{locale === 'id' ? p.name_id : p.name_en}</span>
+                  </button>
+                ))}
+              </div>
             </div>
-          ) : isEscalator ? (
-            <div key="escalator" className="animate-tab-in">
-              <EscalatorTab />
+
+            <div className="dock-section">
+              <div className="dock-section-title"><strong>{t('dock.elevCabin')}</strong><span>{cabinPresets.length} presets</span></div>
+              <div className="dock-grid">
+                <label className="field">
+                  <span className="field-label">{t('dock.wallFinish')}</span>
+                  <select className="select" value={config.sideWall} onChange={(e) => patchConfig({ sideWall: e.target.value })}>
+                    {walls.map((w) => <option key={w.code} value={w.code}>{w.code} · {pickLabel(w, locale)}</option>)}
+                  </select>
+                </label>
+                <label className="field">
+                  <span className="field-label">{t('dock.rearWall')}</span>
+                  <select className="select" value={config.rearWall} onChange={(e) => patchConfig({ rearWall: e.target.value })}>
+                    {walls.map((w) => <option key={w.code} value={w.code}>{w.code} · {pickLabel(w, locale)}</option>)}
+                  </select>
+                </label>
+                <label className="field">
+                  <span className="field-label">{t('dock.ceilingFinish')}</span>
+                  <select className="select" value={config.ceiling} onChange={(e) => patchConfig({ ceiling: e.target.value })}>
+                    {ceilings.map((c) => <option key={c.code} value={c.code}>{c.code} · {pickLabel(c, locale)}</option>)}
+                  </select>
+                </label>
+                <label className="field">
+                  <span className="field-label">{t('dock.floorFinish')}</span>
+                  <select className="select" value={config.floor} onChange={(e) => patchConfig({ floor: e.target.value })}>
+                    {floors.map((f) => <option key={f.code} value={f.code}>{f.code} · {pickLabel(f, locale)}</option>)}
+                  </select>
+                </label>
+                <label className="field">
+                  <span className="field-label">{t('dock.handrail')}</span>
+                  <select className="select" value={config.handrail} onChange={(e) => patchConfig({ handrail: e.target.value })}>
+                    {handrails.map((h) => <option key={h.code} value={h.code}>{h.code} · {pickLabel(h, locale)}</option>)}
+                  </select>
+                </label>
+                <label className="field">
+                  <span className="field-label">{t('dock.handrailPlacement')}</span>
+                  <select className="select" value={config.handrailPlacement} onChange={(e) => patchConfig({ handrailPlacement: e.target.value as any })}>
+                    {['none', 'rear', 'sides', 'three-sides'].map((p) => <option key={p} value={p}>{t(`wizard.placement.${p}`)}</option>)}
+                  </select>
+                </label>
+              </div>
             </div>
-          ) : (
-            <div key={activeTab} className="animate-tab-in">
-              {activeTab === 'presets' ? <PresetsTab /> : null}
-              {activeTab === 'walls' ? <WallsTab /> : null}
-              {activeTab === 'ceiling-floor' ? <CeilingFloorTab /> : null}
-              {activeTab === 'fixtures' ? <FixturesTab /> : null}
-              {activeTab === 'specs' ? <SpecsTab /> : null}
+
+            <div className="dock-section">
+              <div className="dock-section-title"><strong>{t('dock.cop')} / {t('dock.fob')}</strong><span>{cops.length} COP · {fobs.length} FOB</span></div>
+              <div className="dock-grid">
+                <label className="field">
+                  <span className="field-label">{t('dock.cop')}</span>
+                  <select className="select" value={config.cop} onChange={(e) => patchConfig({ cop: e.target.value as any })}>
+                    {cops.map((c) => <option key={c.code} value={c.code}>{c.code} · {c.placement}</option>)}
+                  </select>
+                </label>
+                <label className="field">
+                  <span className="field-label">{t('dock.display')}</span>
+                  <select className="select" value={config.display} onChange={(e) => patchConfig({ display: e.target.value as any })}>
+                    {displays.map((d) => <option key={d.code} value={d.code}>{d.code}</option>)}
+                  </select>
+                </label>
+                <label className="field">
+                  <span className="field-label">{t('dock.button')}</span>
+                  <select className="select" value={config.button} onChange={(e) => patchConfig({ button: e.target.value as any })}>
+                    {buttons.map((b) => <option key={b.code} value={b.code}>{b.code}</option>)}
+                  </select>
+                </label>
+                <label className="field">
+                  <span className="field-label">{t('dock.doorType')}</span>
+                  <select className="select" value={config.doorType} onChange={(e) => patchConfig({ doorType: e.target.value as any })}>
+                    {doors.map((d) => <option key={d.code} value={d.code}>{d.code}</option>)}
+                  </select>
+                </label>
+              </div>
+              <div className="chip-row">
+                <button
+                  type="button"
+                  className={`chip ${config.auxiliaryDisabilityCop ? 'is-active' : ''}`}
+                  onClick={() => patchConfig({ auxiliaryDisabilityCop: !config.auxiliaryDisabilityCop })}
+                >
+                  CD-400 · {config.auxiliaryDisabilityCop ? t('common.on') : t('common.off')}
+                </button>
+                <span className="chip" style={{ pointerEvents: 'none' }}>FOB340 · FOB310 · FOB650 · FOB700</span>
+              </div>
             </div>
-          )}
-        </div>
-        <div className="dock-edge-fade dock-edge-fade--top" aria-hidden="true" />
-        <div
-          className="dock-edge-fade dock-edge-fade--bottom"
-          aria-hidden="true"
-        />
+
+            <div className="dock-section">
+              <div className="dock-section-title">
+                <strong>{t('dock.functions')}</strong>
+                <span>{stdCount} std</span>
+              </div>
+              <div className="note-box">{t('dock.functionsSummary', { std: stdCount, grp: elevatorFunctions.optional.length })}</div>
+              <div className="feature-list">
+                {elevatorFunctions.standard.map((g) => (
+                  <details key={g.group} style={{ borderBottom: '1px dashed var(--line)', paddingBottom: 4 }}>
+                    <summary style={{ cursor: 'pointer', fontSize: 9.5, fontWeight: 650, padding: '3px 0' }}>
+                      {g.group} · {g.items.length}
+                    </summary>
+                    {g.items.map((item) => (
+                      <div key={item} className="feature-row"><span>{item}</span><span className="feature-code">●</span></div>
+                    ))}
+                  </details>
+                ))}
+                {elevatorFunctions.optional.map((g) => (
+                  <details key={g.group} style={{ borderBottom: '1px dashed var(--line)', paddingBottom: 4 }}>
+                    <summary style={{ cursor: 'pointer', fontSize: 9.5, fontWeight: 600, padding: '3px 0', color: 'var(--muted)' }}>
+                      {g.group} · {g.items.length} opt
+                    </summary>
+                    {g.items.map((item) => (
+                      <div key={item} className="feature-row"><span>{item}</span><span className="feature-code" style={{ color: 'var(--warn)' }}>○</span></div>
+                    ))}
+                  </details>
+                ))}
+              </div>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="dock-section">
+              <div className="dock-section-title">
+                <strong>{t('dock.escModels')}</strong>
+                <span>{escalatorModels.length} SKUs</span>
+              </div>
+              <div className="field">
+                <span className="field-label">{t('dock.model')}</span>
+                <select
+                  className="select"
+                  value={escConfig.modelId}
+                  onChange={(e) => setActiveModel(e.target.value as any)}
+                >
+                  {escalatorModels.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.id} · {m.family} · {m.id === 'FEW' ? '0–6°' : `${m.angle_deg}°`}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="dock-preset-grid">
+                {escalatorModels.map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    className={`dock-preset ${escConfig.modelId === m.id ? 'is-active' : ''}`}
+                    onClick={() => setActiveModel(m.id)}
+                  >
+                    <b>{m.id}</b>
+                    <span>{m.family} · {m.category}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="dock-section">
+              <div className="dock-section-title"><strong>{t('dock.geometry')}</strong><span>{escModel.standard_ref}</span></div>
+              <div className="dock-grid">
+                <label className="field">
+                  <span className="field-label">{escModel.id === 'FEW' ? t('wizard.length') : t('wizard.rise')} (mm)</span>
+                  <input
+                    className="text-input"
+                    type="number"
+                    min={escModel.id === 'FEW' ? 20000 : escModel.rise_min_m * 1000}
+                    max={escModel.id === 'FEW' ? 30000 : escModel.rise_max_m * 1000}
+                    step={50}
+                    value={escConfig.riseMm}
+                    onChange={(e) => patchEsc({ riseMm: Number(e.target.value) || 0 })}
+                  />
+                </label>
+                <label className="field">
+                  <span className="field-label">{escModel.id === 'FEW' ? t('wizard.palletWidth') : t('wizard.stepWidth')}</span>
+                  <select className="select" value={escConfig.stepWidthMm} onChange={(e) => patchEsc({ stepWidthMm: Number(e.target.value) as any })}>
+                    {escModel.step_widths_mm.map((w) => <option key={w} value={w}>{w} mm</option>)}
+                  </select>
+                </label>
+                <label className="field">
+                  <span className="field-label">{t('wizard.balustrade')}</span>
+                  <select className="select" value={escConfig.balustrade} onChange={(e) => patchEsc({ balustrade: e.target.value as any })}>
+                    <option value="slim-glass">{t('wizard.balustrade.glass')}</option>
+                    <option value="inclined-ss">{t('wizard.balustrade.ss')}</option>
+                  </select>
+                </label>
+                <label className="field">
+                  <span className="field-label">{t('wizard.handrailColor')}</span>
+                  <select className="select" value={escConfig.handrailColor} onChange={(e) => patchEsc({ handrailColor: e.target.value as any })}>
+                    {handrailColors.map((c) => <option key={c.name} value={c.name}>{locale === 'id' ? c.label_id : c.name}</option>)}
+                  </select>
+                </label>
+              </div>
+              <div className="swatch-row">
+                {handrailColors.map((c) => (
+                  <button
+                    key={c.name}
+                    type="button"
+                    className={`swatch-btn ${escConfig.handrailColor === c.name ? 'is-active' : ''}`}
+                    onClick={() => patchEsc({ handrailColor: c.name as any })}
+                    title={c.name}
+                  >
+                    <span style={{ background: c.swatch }} />
+                  </button>
+                ))}
+              </div>
+              <div className="chip-row">
+                <button type="button" className={`chip ${escConfig.skirtLed ? 'is-active' : ''}`} onClick={() => patchEsc({ skirtLed: !escConfig.skirtLed })}>
+                  {t('wizard.skirtLed')}: {escConfig.skirtLed ? t('common.on') : t('common.off')}
+                </button>
+                <button type="button" className={`chip ${escConfig.combLed ? 'is-active' : ''}`} onClick={() => patchEsc({ combLed: !escConfig.combLed })}>
+                  {t('wizard.combLed')}: {escConfig.combLed ? t('common.on') : t('common.off')}
+                </button>
+                <button
+                  type="button"
+                  className={`chip ${escConfig.running ? 'is-active' : ''}`}
+                  onClick={() => (productCategory === 'conveyor' ? toggleConveyorRunning() : toggleEscalatorRunning())}
+                >
+                  {escConfig.running ? t('controls.pause') : t('controls.play')}
+                </button>
+                <button type="button" className={`chip ${xrayMode ? 'is-active' : ''}`} onClick={() => setXrayMode(!xrayMode)}>
+                  {t('controls.xray')}
+                </button>
+              </div>
+              <div className="dock-stat-list">
+                <div className="dock-stat-line"><span>{t('wizard.inclination')}</span><span>{escModel.angle_deg}° · {escModel.id === 'FEW' ? '0–6°' : `${escModel.angle_deg}°`}</span></div>
+                <div className="dock-stat-line"><span>{t('wizard.speed')}</span><span>{escModel.speed_ms} m/s</span></div>
+                <div className="dock-stat-line"><span>{t('wizard.length')} L</span><span>{escLayout.lengthM.toFixed(3)} m</span></div>
+                <div className="dock-stat-line"><span>{t('wizard.steps')}</span><span>{escLayout.stepCount} × 400 mm</span></div>
+                <div className="dock-stat-line"><span>{t('wizard.width')} / outer</span><span>{escLayout.widthM.toFixed(2)} / {escLayout.outerWidthM.toFixed(3)} m</span></div>
+                <div className="dock-stat-line"><span>R1 / R2 / R3</span><span>{reactions.R1} / {reactions.R2} / {reactions.R3} kN{reactions.R4 != null ? ` · R4 ${reactions.R4}` : ''}</span></div>
+              </div>
+              <div className="note-box">{reactions.note}</div>
+              {escModel.id === 'FEW' ? <div className="note-box">{t('wizard.fewNote')}</div> : null}
+            </div>
+
+            <div className="dock-section">
+              <div className="dock-section-title">
+                <strong>{t('dock.featuresTitle')}</strong>
+                <span>{escalatorFeatures.length}</span>
+              </div>
+              <div className="note-box">{t('dock.legend')}</div>
+              {escModel.id === 'FEB-302' ? <div className="note-box">{t('dock.outsideMatrix')}</div> : null}
+              <div className="matrix-scroll">
+                <table className="matrix-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th style={{ textAlign: 'left' }}>Function</th>
+                      <th>FES</th>
+                      <th>FEH</th>
+                      <th>FEH20</th>
+                      <th>FET/FEF</th>
+                      <th>FEW</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {escalatorFeatures.map((f) => (
+                      <tr key={f.no}>
+                        <td>{f.no}</td>
+                        <td>{locale === 'id' ? f.name_id : f.name_en}</td>
+                        {(['FES', 'FEH', 'FEH20', 'FET_FEF', 'FEW'] as const).map((col) => {
+                          const sym = f[col];
+                          return (
+                            <td key={col} className={sym === '●' ? 'matrix-yes' : sym === '○' ? 'matrix-opt' : 'matrix-no'}>
+                              {sym}
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </aside>
   );

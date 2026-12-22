@@ -1,99 +1,73 @@
 import type * as React from 'react';
-import type { JSX } from 'react';
 import { useEffect } from 'react';
 import { useT } from '../i18n/translations';
 import { useAppStore } from '../store/useAppStore';
-import { CameraBar } from './CameraBar';
 import { ConfigDock } from './ConfigDock';
 import { GuidedWizard } from './GuidedWizard';
 import { TopBar } from './TopBar';
 import { UseCaseOverlay } from './UseCaseOverlay';
-import { useUiStore } from './useUiStore';
+import { ViewportControls } from './ViewportControls';
 
-/**
- * Full-viewport 3D stage underneath pointer-events-none HUD overlays.
- * Interactive panels opt back into pointer events with `pointer-events-auto`.
- */
-export function AppShell({
-  children,
-}: {
-  children: React.ReactNode;
-}): JSX.Element {
+export function AppShell({ children }: { children: React.ReactNode }) {
   const t = useT();
   const locale = useAppStore((s) => s.locale);
   const studioTheme = useAppStore((s) => s.studioTheme);
   const presentationMode = useAppStore((s) => s.presentationMode);
   const embedMode = useAppStore((s) => s.embedMode);
   const productMode = useAppStore((s) => s.productMode);
+  const productCategory = useAppStore((s) => s.productCategory);
   const experienceMode = useAppStore((s) => s.experienceMode);
   const showUseCaseOverlay = useAppStore((s) => s.showUseCaseOverlay);
   const setPresentationMode = useAppStore((s) => s.setPresentationMode);
-
-  const dockOpen = useUiStore((s) => s.dockOpen);
 
   useEffect(() => {
     const root = document.documentElement;
     root.lang = locale;
     root.dataset.theme = studioTheme;
-    root.style.colorScheme =
-      studioTheme === 'gallery-light' ? 'light' : 'dark';
+    root.style.colorScheme = studioTheme === 'gallery-light' ? 'light' : 'dark';
   }, [locale, studioTheme]);
 
-  const overlayVisible =
-    showUseCaseOverlay && !embedMode && !presentationMode;
-  const wizardVisible =
-    experienceMode === 'guided' &&
-    !showUseCaseOverlay &&
-    !embedMode &&
-    !presentationMode;
-  const engineerDockVisible =
-    !presentationMode &&
-    (embedMode || experienceMode === 'engineer');
-  const reserveDockSpace =
-    wizardVisible || (engineerDockVisible && dockOpen);
+  const overlayVisible = showUseCaseOverlay && !embedMode && !presentationMode;
+  const chromeVisible = !presentationMode && !embedMode;
 
   return (
     <div
       className="studio-shell"
       role="region"
-      aria-label={embedMode ? t('dock.embedAria') : t('shell.aria')}
+      aria-label={embedMode ? t('shell.embedAria') : t('shell.aria')}
       data-theme={studioTheme}
       data-locale={locale}
       data-embed={embedMode ? 'true' : 'false'}
       data-presentation={presentationMode ? 'true' : 'false'}
       data-product={productMode}
+      data-category={productCategory}
       data-experience={experienceMode}
-      data-dock-open={reserveDockSpace ? 'true' : 'false'}
+      data-overlay={overlayVisible ? 'true' : 'false'}
       lang={locale}
     >
-      <div
-        className="canvas-layer"
-        role="region"
-        aria-label={t('shell.canvasAria')}
-      >
+      <div className="canvas-layer" aria-label={t('shell.canvasAria')}>
         {children}
       </div>
 
       <div className="pointer-events-none absolute inset-0 z-20">
-        {!presentationMode && !embedMode ? <TopBar /> : null}
-        {wizardVisible ? <GuidedWizard /> : null}
-        {engineerDockVisible ? <ConfigDock /> : null}
-        <CameraBar />
-
+        {chromeVisible ? <TopBar /> : null}
+        {chromeVisible ? <GuidedWizard /> : null}
+        {chromeVisible ? <ConfigDock /> : null}
+        {chromeVisible ? <ViewportControls /> : null}
         {overlayVisible ? <UseCaseOverlay /> : null}
 
         {presentationMode ? (
-          <div className="absolute right-3 top-3 z-50">
+          <div style={{ position: 'absolute', right: 14, top: 14, zIndex: 50 }}>
             <button
               type="button"
               data-testid="presentation-exit"
-              aria-label={t('presentation.exitHint')}
-              title={t('presentation.exitHint')}
+              aria-label={t('presentation.exit')}
+              title={t('presentation.hint')}
               onClick={() => setPresentationMode(false)}
-              className="ui-panel presentation-pill pointer-events-auto"
+              className="presentation-pill pointer-events-auto"
             >
               <span className="presentation-dot" aria-hidden="true" />
-              <span>{t('presentation.exitHint')}</span>
+              <span>{t('presentation.hint')}</span>
             </button>
           </div>
         ) : null}

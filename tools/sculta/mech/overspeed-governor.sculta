@@ -1,0 +1,36 @@
+# Overspeed governor: main sheave + tension sheave + rope loop + housing bracket
+# Sculta Z-up -> glTF Y-up. Mapping: sculta(x,y,z) = world(X,-Z,Y); box(sx,sy,sz)=world(X,Z,Y).
+# Sheave axis = world Z (sculta axis=y); rope loop lies in the world XY plane.
+# Target world bbox ~0.30 x 0.55 x 0.20 m centered at origin.
+
+# ---- steel: grooved main sheave, tension sheave, axles, rope loop ----
+_main = cyl(0.10, 0.05, segs=36, axis=y, at=(0, 0, 0.18))
+_main = _main | cut(torus(0.095, 0.011, segs=36, rings=10) | rot(90, 0, 0) | move(0, 0, 0.18))
+_main = _main | add(cyl(0.03, 0.07, segs=20, axis=y, at=(0, 0, 0.18)))
+_ten = cyl(0.06, 0.04, segs=28, axis=y, at=(0, 0, -0.20))
+_ten = _ten | cut(torus(0.058, 0.010, segs=28, rings=10) | rot(90, 0, 0) | move(0, 0, -0.20))
+_ten = _ten | add(cyl(0.02, 0.06, segs=16, axis=y, at=(0, 0, -0.20)))
+_axle1 = cyl(0.015, 0.13, segs=14, axis=y, at=(0, 0, 0.18))
+_axle2 = cyl(0.013, 0.12, segs=14, axis=y, at=(0, 0, -0.20))
+# rope loop: over main sheave top, down left run, under tension sheave, up right run (closed)
+_rope = tube([
+  (0.095, 0, 0.18), (0.0823, 0, 0.2275), (0.0475, 0, 0.2623), (0, 0, 0.275),
+  (-0.0475, 0, 0.2623), (-0.0823, 0, 0.2275), (-0.095, 0, 0.18),
+  (-0.058, 0, -0.20), (-0.0502, 0, -0.229), (-0.029, 0, -0.2502), (0, 0, -0.258),
+  (0.029, 0, -0.2502), (0.0502, 0, -0.229), (0.058, 0, -0.20),
+  (0.095, 0, 0.18)
+], r=0.008)
+
+steel = union([_main, _ten, _axle1, _axle2, _rope])
+  | mat("steel", color=(0.72, 0.74, 0.77), metallic=0.9, roughness=0.3)
+
+# ---- graphite: housing bracket plate + sheave support arms ----
+_bracket = box(0.28, 0.06, 0.52, at=(0, 0.09, 0))
+_bracket = _bracket | bevel(vertical, 0.012, segs=2)
+_arms = union([box(0.05, 0.10, 0.05, at=(0, 0.05, 0.18)), box(0.05, 0.10, 0.05, at=(0, 0.05, -0.20))])
+graphite = union([_bracket, _arms])
+  | mat("graphite", color=(0.16, 0.17, 0.19), metallic=0.55, roughness=0.5)
+
+# ---- led: status dot on bracket face ----
+led = cyl(0.008, 0.006, segs=12, axis=y, at=(0.09, 0.058, 0.22))
+  | mat("led", color=(0.78, 0.06, 0.18), metallic=0.1, roughness=0.4, emissive=(0.78, 0.06, 0.18), emissive_strength=2.2)

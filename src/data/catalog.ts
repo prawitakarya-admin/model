@@ -1,20 +1,26 @@
 import catalogJson from './sjecCatalog.json';
 import type {
+  ActiveModelId,
+  BalustradeType,
   ButtonCode,
   CabinConfig,
   CameraPresetId,
+  ConveyorConfig,
   CopCode,
   DisplayCode,
   DoorTypeCode,
+  ElevatorModelId,
+  EscalatorConfig,
   EscalatorModelId,
+  FocusTargetId,
   HandrailPlacement,
   HotspotDef,
   HotspotId,
   ModelId,
+  ProductCategory,
   ProductMode,
   StepWidthMm,
   UseCaseId,
-  FocusTargetId,
 } from '../types/sjec';
 
 export interface CapacitySpec {
@@ -33,18 +39,20 @@ export interface CapacitySpec {
   car_layout: string;
 }
 
-export interface PassengerModelSpec {
+export interface ElevatorModelSpec {
   id: ModelId;
   model: string;
+  category: 'elevator' | 'observation' | 'cargo';
   series_en: string;
   series_id: string;
   drive: string;
   controller: string;
   standard_ard: boolean;
   max_travel_m: number;
-  max_stops?: number;
-  certifications: string[];
   speed_options_ms: number[];
+  certifications: string[];
+  note_en: string;
+  note_id: string;
   capacities: CapacitySpec[];
 }
 
@@ -74,10 +82,10 @@ export interface WallFinish {
   label_en: string;
   label_id: string;
   swatch: string;
-  generator: string;
   color: string;
   metalness: number;
   roughness: number;
+  generator: string;
 }
 
 export interface CeilingFinish {
@@ -85,6 +93,10 @@ export interface CeilingFinish {
   height_mm: number;
   label_en: string;
   label_id: string;
+  materials: string;
+  direct_ventilation: boolean;
+  emergency_exit?: boolean;
+  car_roof?: boolean;
   style: string;
   frameColor: string;
 }
@@ -94,9 +106,9 @@ export interface FloorFinish {
   label_en: string;
   label_id: string;
   swatch: string;
-  generator: string;
   roughness: number;
   metalness: number;
+  generator: string;
 }
 
 export interface HandrailFinish {
@@ -106,10 +118,142 @@ export interface HandrailFinish {
   profile: string;
 }
 
+export interface CopSpec {
+  code: CopCode;
+  label_en: string;
+  label_id: string;
+  placement: string;
+  full_height: boolean;
+  segment_led: string;
+  dot_matrix_led: string;
+  colored_lcd: string;
+  customized_size: boolean;
+  en8170: string | boolean;
+  material: string;
+}
+
+export interface FobSpec {
+  code: string;
+  label_en: string;
+  label_id: string;
+  installation: string;
+  segment_led: string;
+  dot_matrix_led: string;
+  colored_lcd: boolean;
+  customized_size: boolean;
+  layouts: string[];
+}
+
 export interface NamedFinish {
   code: string;
   label_en: string;
   label_id: string;
+}
+
+export interface DoorFinish extends NamedFinish {
+  opening: string;
+  jamb: string;
+}
+
+export interface HallLantern {
+  code: string;
+  label_en: string;
+  label_id: string;
+  width_mm: number;
+  height_mm: number;
+  standard: boolean;
+}
+
+export interface HandrailColorOption {
+  name: string;
+  label_id: string;
+  swatch: string;
+  standard: boolean;
+}
+
+export interface EscalatorOuterWidth {
+  B: number;
+  C: number;
+  D: number;
+  E: number;
+}
+
+export interface EscalatorModelSpec {
+  id: EscalatorModelId;
+  name: string;
+  family: 'FES' | 'FEH' | 'FEH20' | 'FET' | 'FEF' | 'FEW' | 'FEB';
+  category: 'escalator' | 'conveyor';
+  series_en: string;
+  series_id: string;
+  angle_deg: number;
+  inclination_deg?: number[];
+  step_widths_mm: StepWidthMm[];
+  pallet_widths_mm?: StepWidthMm[];
+  horizontal_run_mm: number[];
+  rise_min_m: number;
+  rise_max_m: number;
+  length_min_m?: number;
+  length_max_m?: number;
+  aa_mm: number;
+  bb_mm: number;
+  cc_factor: number;
+  speed_ms: number;
+  speed_options_ms: number[];
+  upper_radius_mm?: number[];
+  outer_widths: Record<string, EscalatorOuterWidth>;
+  outer_widths_vertical?: Record<string, EscalatorOuterWidth>;
+  roller_diameter_mm?: number;
+  roller_position?: string;
+  power_supply: string;
+  installation: string;
+  standard_ref: string;
+  reaction_note: string;
+  en115_compliant?: boolean;
+}
+
+export interface EscalatorFeature {
+  no: number;
+  name_en: string;
+  name_id: string;
+  FES: string;
+  FEH: string;
+  FEH20: string;
+  FET_FEF: string;
+  FEW: string;
+}
+
+export interface FunctionGroup {
+  group: string;
+  items: string[];
+}
+
+export interface LocalizedText {
+  en: string;
+  id: string;
+}
+
+export interface UseCasePreset {
+  id: UseCaseId;
+  title: LocalizedText;
+  pitch: LocalizedText;
+  productCategory: ProductCategory;
+  modelId: ModelId;
+  capacityId: string;
+  presetId: string;
+  secondaryModelId: string | null;
+  image: string;
+  specs: [LocalizedText, LocalizedText, LocalizedText, LocalizedText];
+  wardrobe: string[];
+  focusTarget: FocusTargetId;
+}
+
+export interface MachineExplainerCard {
+  id: string;
+  modelId: string;
+  model: string;
+  title: LocalizedText;
+  summary: LocalizedText;
+  bullets: LocalizedText[];
 }
 
 export interface CameraPresetMeta {
@@ -119,24 +263,29 @@ export interface CameraPresetMeta {
 }
 
 export const sjecCatalog = catalogJson;
-
 export const catalogMeta = catalogJson.meta;
 
-export const passengerModels = catalogJson.pass1_passenger_models as PassengerModelSpec[];
-
+export const elevatorModels = catalogJson.elevator_models as ElevatorModelSpec[];
+export const passengerModels = elevatorModels;
 export const cabinPresets = catalogJson.cabin_presets as CabinPreset[];
-
 export const walls = catalogJson.finishes.walls as WallFinish[];
 export const ceilings = catalogJson.finishes.ceilings as CeilingFinish[];
 export const floors = catalogJson.finishes.floors as FloorFinish[];
 export const handrails = catalogJson.finishes.handrails as HandrailFinish[];
-export const cops = catalogJson.finishes.cops as NamedFinish[];
+export const cops = catalogJson.finishes.cops as CopSpec[];
+export const fobs = catalogJson.finishes.fobs as FobSpec[];
 export const displays = catalogJson.finishes.displays as NamedFinish[];
 export const buttons = catalogJson.finishes.buttons as NamedFinish[];
-export const doors = catalogJson.finishes.doors as NamedFinish[] & {
-  opening: string;
-  jamb: string;
-}[];
+export const doors = catalogJson.finishes.doors as DoorFinish[];
+export const hallLanterns = catalogJson.finishes.hall_lanterns as HallLantern[];
+export const handrailColors = catalogJson.finishes.handrail_colors as HandrailColorOption[];
+export const escalatorModels = catalogJson.escalator_models as unknown as EscalatorModelSpec[];
+export const conveyorModels = escalatorModels.filter((m) => m.category === 'conveyor');
+export const escalatorFeatures = catalogJson.escalator_features as EscalatorFeature[];
+export const elevatorFunctions = catalogJson.elevator_functions as { standard: FunctionGroup[]; optional: FunctionGroup[] };
+export const hotspots = catalogJson.hotspots as HotspotDef[];
+export const USE_CASE_PRESETS = catalogJson.use_cases as Record<UseCaseId, UseCasePreset>;
+export const USE_CASE_IDS: UseCaseId[] = ['office', 'mall', 'hospital', 'hotel', 'transit', 'cargo'];
 
 export const CAMERA_PRESETS: CameraPresetMeta[] = [
   { id: 'hero-34', label_en: 'Hero 3/4', label_id: 'Hero 3/4' },
@@ -150,25 +299,35 @@ export const CAMERA_PRESETS: CameraPresetMeta[] = [
   { id: 'esc-comb', label_en: 'Comb & Deck', label_id: 'Sisir & Dek' },
 ];
 
-export const HERO_CAMERA_PRESETS: CameraPresetId[] = CAMERA_PRESETS.map((p) => p.id);
-
-export const ELEVATOR_CAMERA_IDS: CameraPresetId[] = [
-  'hero-34',
-  'interior-wide',
-  'cop-closeup',
-  'ceiling-detail',
-  'door-lobby',
-  'xray-full',
-];
-
+export const ELEVATOR_CAMERA_IDS: CameraPresetId[] = ['hero-34', 'interior-wide', 'cop-closeup', 'ceiling-detail', 'door-lobby', 'xray-full'];
 export const ESCALATOR_CAMERA_IDS: CameraPresetId[] = ['esc-hero', 'esc-truss', 'esc-comb'];
 
 export function getCameraPresetMeta(id: CameraPresetId): CameraPresetMeta | undefined {
   return CAMERA_PRESETS.find((p) => p.id === id);
 }
 
-export function getModelById(modelId: ModelId): PassengerModelSpec {
-  return passengerModels.find((m) => m.id === modelId) ?? passengerModels[0];
+export function getModelById(modelId: ModelId): ElevatorModelSpec {
+  return elevatorModels.find((m) => m.id === modelId) ?? elevatorModels[0];
+}
+
+export function getModelByAnyId(id: ActiveModelId): ElevatorModelSpec | EscalatorModelSpec | undefined {
+  return (elevatorModels as Array<ElevatorModelSpec | EscalatorModelSpec>).find((m) => m.id === id)
+    ?? (escalatorModels as Array<ElevatorModelSpec | EscalatorModelSpec>).find((m) => m.id === id);
+}
+
+export function getCategoryForModel(id: ActiveModelId): ProductCategory | undefined {
+  const m = getModelByAnyId(id);
+  return m?.category;
+}
+
+export function getDefaultModelForCategory(category: ProductCategory): ActiveModelId {
+  switch (category) {
+    case 'elevator': return 'M300';
+    case 'observation': return 'HC-007';
+    case 'cargo': return 'A100';
+    case 'escalator': return 'FES-302';
+    case 'conveyor': return 'FEW';
+  }
 }
 
 export function getCapacitySpec(modelId: ModelId, capacityId: string): CapacitySpec {
@@ -177,7 +336,7 @@ export function getCapacitySpec(modelId: ModelId, capacityId: string): CapacityS
 }
 
 export function findCapacitySpec(capacityId: string): CapacitySpec | undefined {
-  for (const model of passengerModels) {
+  for (const model of elevatorModels) {
     const found = model.capacities.find((c) => c.id === capacityId);
     if (found) return found;
   }
@@ -194,10 +353,9 @@ export function getPresetById(presetId: string): CabinPreset | undefined {
 
 export function getDefaultConfig(): CabinConfig {
   const preset = getDefaultPreset();
-  const model = getModelById('sjec-m300');
   return {
     presetId: preset.id,
-    modelId: model.id,
+    modelId: 'M300',
     capacityId: 'm300-1000',
     speedMs: 1.75,
     sideWall: preset.sideWall,
@@ -208,6 +366,7 @@ export function getDefaultConfig(): CabinConfig {
     floor: preset.floor,
     handrail: preset.handrail,
     handrailPlacement: preset.handrailPlacement,
+    handrailColor: 'Black',
     cop: preset.cop,
     display: preset.display,
     button: preset.button,
@@ -216,7 +375,6 @@ export function getDefaultConfig(): CabinConfig {
   };
 }
 
-/** Overlay a named preset onto the current config, preserving model/capacity/speed and persisting presetId. */
 export function presetToConfig(preset: CabinPreset, base: CabinConfig): CabinConfig {
   return {
     ...base,
@@ -236,82 +394,85 @@ export function presetToConfig(preset: CabinPreset, base: CabinConfig): CabinCon
   };
 }
 
+export function getDefaultEscalatorConfig(): EscalatorConfig {
+  return {
+    modelId: 'FES-302',
+    riseMm: 4500,
+    stepWidthMm: 1000,
+    balustrade: 'slim-glass',
+    handrailColor: 'Black',
+    skirtLed: true,
+    combLed: true,
+    running: false,
+  };
+}
+
+export function getDefaultConveyorConfig(): ConveyorConfig {
+  return {
+    modelId: 'FEW',
+    riseMm: 24000,
+    stepWidthMm: 1000,
+    balustrade: 'slim-glass',
+    handrailColor: 'Black',
+    skirtLed: true,
+    combLed: true,
+    running: false,
+  };
+}
+
 export function getWallFinish(code: string): WallFinish {
   return walls.find((w) => w.code === code) ?? walls[0];
 }
-
 export function getCeilingFinish(code: string): CeilingFinish {
   return ceilings.find((c) => c.code === code) ?? ceilings[0];
 }
-
 export function getFloorFinish(code: string): FloorFinish {
   return floors.find((f) => f.code === code) ?? floors[0];
 }
-
 export function getHandrailFinish(code: string): HandrailFinish {
   return handrails.find((h) => h.code === code) ?? handrails[0];
 }
-
-export function getCopFinish(code: CopCode): NamedFinish | undefined {
-  return cops.find((c) => c.code === code);
+export function getCopSpec(code: CopCode): CopSpec {
+  return cops.find((c) => c.code === code) ?? cops[0];
 }
-
 export function getDisplayFinish(code: DisplayCode): NamedFinish | undefined {
   return displays.find((d) => d.code === code);
 }
-
 export function getButtonFinish(code: ButtonCode): NamedFinish | undefined {
   return buttons.find((b) => b.code === code);
 }
-
-export function getDoorFinish(code: DoorTypeCode): NamedFinish | undefined {
+export function getDoorFinish(code: DoorTypeCode): DoorFinish | undefined {
   return doors.find((d) => d.code === code);
 }
-
-/* ───────────────────────── Pass 2 additive catalog (escalators + compliance hotspots) ───────────────────────── */
-
-export interface EscalatorModelSpec {
-  id: EscalatorModelId;
-  name: string;
-  series_en: string;
-  series_id: string;
-  duty_en: string;
-  duty_id: string;
-  angle_deg: number;
-  aa_mm: number;
-  bb_mm: number;
-  cc_factor: number;
-  step_widths_mm: StepWidthMm[];
-  outer_glass_mm: number[];
-  rise_default_mm: number;
-  rise_min_mm: number;
-  rise_max_mm: number;
-  rated_rise_max_m?: number;
-  speed_ms: number;
-  controller: string;
-  standard_refs: string;
+export function getHandrailColor(name: string): HandrailColorOption {
+  return handrailColors.find((c) => c.name === name) ?? handrailColors[0];
 }
-
-export const escalatorModels = catalogJson.pass2_escalator_models as EscalatorModelSpec[];
-export const hotspots = catalogJson.pass2_hotspots as HotspotDef[];
-export const ESCALATOR_STEP_WIDTHS: StepWidthMm[] = [600, 800, 1000];
 
 export function getEscalatorModel(modelId: EscalatorModelId): EscalatorModelSpec {
   return escalatorModels.find((m) => m.id === modelId) ?? escalatorModels[0];
 }
 
-/** Exact SJEC SJEC-O-ELCP-20231121 formula: L = A + H * cc_factor + B (mm). */
+export function isConveyorModel(modelId: EscalatorModelId): boolean {
+  return getEscalatorModel(modelId).category === 'conveyor';
+}
+
+/** Exact SJEC length formula: L = AA + H × CC + BB (mm). */
 export function computeEscalatorLengthMm(modelId: EscalatorModelId, riseMm: number): number {
   const m = getEscalatorModel(modelId);
+  if (m.id === 'FEW') return Math.max(20000, Math.min(120000, Math.round(riseMm || 60000)));
   return Math.round(m.aa_mm + riseMm * m.cc_factor + m.bb_mm);
 }
 
-/** Slim-glass outer balustrade width for a 600 / 800 / 1000 mm step width: 837 / 1037 / 1237 mm. */
-export function outerWidthForStepWidth(stepWidthMm: StepWidthMm): number {
-  const m = escalatorModels[0];
-  const idx = m.step_widths_mm.indexOf(stepWidthMm);
-  if (idx >= 0 && m.outer_glass_mm[idx] != null) return m.outer_glass_mm[idx];
-  return stepWidthMm === 600 ? 837 : stepWidthMm === 800 ? 1037 : 1237;
+export function outerWidthForStepWidth(modelId: EscalatorModelId, stepWidthMm: StepWidthMm): number {
+  const m = getEscalatorModel(modelId);
+  const entry = m.outer_widths[String(stepWidthMm)];
+  if (entry) return entry.B;
+  const first = Object.values(m.outer_widths)[0];
+  return first?.B ?? stepWidthMm + 237;
+}
+
+export function getEscalatorFeature(no: number): EscalatorFeature | undefined {
+  return escalatorFeatures.find((f) => f.no === no);
 }
 
 export function getHotspotById(id: HotspotId): HotspotDef | undefined {
@@ -322,156 +483,45 @@ export function getHotspotsByProduct(product: ProductMode): HotspotDef[] {
   return hotspots.filter((h) => h.product === product);
 }
 
-/* ───────────────────────── Pass 2.5 additive catalog (use cases + machine explainer) ───────────────────────── */
-
-export interface LocalizedText {
-  en: string;
-  id: string;
+export function getUseCasePreset(id: UseCaseId): UseCasePreset | undefined {
+  return USE_CASE_PRESETS[id];
 }
 
-export interface UseCasePreset {
-  id: Exclude<UseCaseId, 'studio'>;
-  title: LocalizedText;
-  pitch: LocalizedText;
-  productMode: ProductMode;
-  modelId: ModelId;
-  capacityId: string;
-  presetId: string;
-  specs: [LocalizedText, LocalizedText, LocalizedText, LocalizedText];
-  wardrobe: string[];
-  focusTarget: FocusTargetId;
+export function productModeForCategory(category: ProductCategory): ProductMode {
+  return category === 'elevator' || category === 'observation' || category === 'cargo' ? 'elevator' : 'escalator';
 }
 
-export const USE_CASE_PRESETS: Record<Exclude<UseCaseId, 'studio'>, UseCasePreset> = {
-  office: {
-    id: 'office',
-    title: { en: 'Office Tower', id: 'Menara Kantor' },
-    pitch: {
-      en: 'Quiet, fast vertical transport for daily commuters — no rooftop plant room.',
-      id: 'Transportasi vertikal yang tenang dan cepat untuk pekerja harian — tanpa ruang mesin di atap.',
-    },
-    productMode: 'elevator',
-    modelId: 'sjec-m300',
-    capacityId: 'm300-1000',
-    presetId: 'JC-002',
-    specs: [
-      { en: 'Fits 13 people', id: 'Muat 13 orang' },
-      { en: 'No rooftop plant room', id: 'Tanpa ruang mesin di atap' },
-      { en: 'Whisper 52 dB', id: 'Senyap 52 dB' },
-      { en: '30% less power', id: '30% lebih hemat daya' },
-    ],
-    wardrobe: ['#1f2a44', '#2b2d33', '#8b8d91', '#d8c9b0', '#5a4636'],
-    focusTarget: 'lobby',
-  },
-  mall: {
-    id: 'mall',
-    title: { en: 'Shopping Mall', id: 'Pusat Perbelanjaan' },
-    pitch: {
-      en: 'Smooth, high-traffic escalators connecting every retail level effortlessly.',
-      id: 'Eskalator mulus untuk lalu lintas padat yang menghubungkan setiap lantai ritel.',
-    },
-    productMode: 'escalator',
-    modelId: 'sjec-m300',
-    capacityId: 'm300-1600',
-    presetId: 'JR-001',
-    specs: [
-      { en: '30° smooth ride', id: 'Kemiringan nyaman 30°' },
-      { en: 'Up to 5.2 m rise', id: 'Naik hingga 5,2 m' },
-      { en: '1000 mm step width', id: 'Lebar pijakan 1000 mm' },
-      { en: 'EN 115 safety', id: 'Standar keselamatan EN 115' },
-    ],
-    wardrobe: ['#c8b8a4', '#3f4a5a', '#e6ddd0', '#7d6b5d', '#2d2a28'],
-    focusTarget: 'esc-hero',
-  },
-  hospital: {
-    id: 'hospital',
-    title: { en: 'Hospital', id: 'Rumah Sakit' },
-    pitch: {
-      en: 'Wide, sanitary cabins sized for beds, stretchers and care teams.',
-      id: 'Kabinet luas dan higienis untuk tempat tidur, tandu, dan tim medis.',
-    },
-    productMode: 'elevator',
-    modelId: 'sjec-m670',
-    capacityId: 'm670-1600-bed',
-    presetId: 'JC-003B',
-    specs: [
-      { en: 'Fits a full bed + team', id: 'Muat ranjang + tim medis' },
-      { en: '21 people / 1600 kg', id: '21 orang / 1600 kg' },
-      { en: 'Easy-clean steel walls', id: 'Dinding baja mudah dibersihkan' },
-      { en: 'EN 81-70 accessible', id: 'Aksesibel EN 81-70' },
-    ],
-    wardrobe: ['#1f7a78', '#2b8a87', '#d7e3e2', '#41556b', '#8aa6a3'],
-    focusTarget: 'lobby',
-  },
-  hotel: {
-    id: 'hotel',
-    title: { en: '5-Star Hotel', id: 'Hotel Bintang 5' },
-    pitch: {
-      en: 'Boutique walnut interiors and silent rides that feel like arrival.',
-      id: 'Interior kayu walnut butik dan perjalanan senyap layaknya penyambutan.',
-    },
-    productMode: 'elevator',
-    modelId: 'sjec-m670',
-    capacityId: 'm670-1000',
-    presetId: 'JH-001',
-    specs: [
-      { en: 'Boutique walnut finish', id: 'Finis walnut butik' },
-      { en: 'Whisper 52 dB', id: 'Senyap 52 dB' },
-      { en: '13 people / 1000 kg', id: '13 orang / 1000 kg' },
-      { en: '40% regen braking', id: 'Pengereman regen 40%' },
-    ],
-    wardrobe: ['#b6895b', '#4a5568', '#e8dccb', '#6b4f3a', '#22252a'],
-    focusTarget: 'lobby',
-  },
-};
-
-export interface MachineExplainerCard {
-  id: 'm300-mrl' | 'm670-mini-mr';
-  modelId: ModelId;
-  model: string;
-  title: LocalizedText;
-  summary: LocalizedText;
-  bullets: LocalizedText[];
+export function isEscalatorCategory(category: ProductCategory): boolean {
+  return category === 'escalator' || category === 'conveyor';
 }
 
 export const MACHINE_EXPLAINER: MachineExplainerCard[] = [
   {
-    id: 'm300-mrl',
-    modelId: 'sjec-m300',
-    model: 'M300 MRL',
-    title: { en: 'M300 · Machine-Room-Less', id: 'M300 · Tanpa Ruang Mesin' },
-    summary: {
-      en: 'Compact permanent-magnet gearless traction tucked inside the hoistway — no rooftop machine room.',
-      id: 'Traksi gearless magnet permanen ringkas di dalam hoistway — tanpa ruang mesin di atap.',
-    },
+    id: 'mrl',
+    modelId: 'M300',
+    model: 'M300 / S810 · MRL',
+    title: { en: 'MRL · Machine Room-Less', id: 'MRL · Tanpa Ruang Mesin' },
+    summary: { en: 'Compact PM gearless traction tucked inside the hoistway — no rooftop machine room.', id: 'Traksi PM gearless ringkas di dalam hoistway — tanpa ruang mesin atap.' },
     bullets: [
-      { en: 'PM gearless traction for quiet, efficient rides', id: 'Traksi PM gearless untuk perjalanan senyap dan efisien' },
-      { en: 'Flat roof slab — saves rooftop space and structure', id: 'Atap datar — hemat ruang dan struktur bangunan' },
-      { en: '20–40% regenerative braking energy recovered', id: 'Energi pengereman regeneratif 20–40% dimanfaatkan kembali' },
-      { en: '90% standby savings with auto-wakeup', id: 'Hemat 90% saat siaga dengan auto-wakeup' },
+      { en: 'PM gearless traction · 30–60% lower energy', id: 'Traksi PM gearless · hemat energi 30–60%' },
+      { en: 'All-in-one VVVF E-COM controller', id: 'Kontroler VVVF E-COM all-in-one' },
+      { en: 'Standard ARD blackout rescue', id: 'ARD penyelamat mati lampu standar' },
+      { en: 'Auto-wakeup cuts standby up to 90%', id: 'Auto-wakeup hemat siaga hingga 90%' },
     ],
   },
   {
-    id: 'm670-mini-mr',
-    modelId: 'sjec-m670',
-    model: 'M670 Mini-MR',
-    title: { en: 'M670 · Mini Machine Room', id: 'M670 · Ruang Mesin Mini' },
-    summary: {
-      en: 'Dedicated walk-in machine room directly above the shaft for heavy-duty service access and ceiling loads.',
-      id: 'Ruang mesin khusus di atas shaft untuk akses servis beban berat dan kapasitas angkat tinggi.',
-    },
+    id: 'mra',
+    modelId: 'M670',
+    model: 'M670 / A100 · MRA',
+    title: { en: 'MRA · Mini Machine Room', id: 'MRA · Ruang Mesin Mini' },
+    summary: { en: 'Dedicated overhead machine room for high-capacity gearless traction and easy service access.', id: 'Ruang mesin atas khusus untuk traksi gearless kapasitas tinggi dan servis mudah.' },
     bullets: [
-      { en: 'PM gearless traction rated up to 2000 kg', id: 'Traksi PM gearless hingga 2000 kg' },
-      { en: 'Walk-in machine slab with service platform', id: 'Pelat ruang mesin dengan platform servis' },
-      { en: 'Easy servicing access to motor, brake and controller', id: 'Akses servis mudah ke motor, rem, dan kontroler' },
-      { en: 'Same 20–40% regen braking and 90% standby savings', id: 'Pengereman regen 20–40% dan hemat siaga 90% yang sama' },
+      { en: 'Walk-in overhead machine slab + bedplate', id: 'Pelat ruang mesin atas + bedplate' },
+      { en: 'Heavy-duty PM gearless up to 5,000 kg', id: 'PM gearless heavy-duty hingga 5.000 kg' },
+      { en: 'UCMP + remote manual brake release', id: 'UCMP + rilis rem manual jarak jauh' },
+      { en: 'Regenerative drive ~30% typical savings', id: 'Penggerak regeneratif hemat tipikal ~30%' },
     ],
   },
 ];
-
-export function getUseCasePreset(id: UseCaseId): UseCasePreset | undefined {
-  if (id === 'studio') return undefined;
-  return USE_CASE_PRESETS[id];
-}
 
 export type { CabinConfig };

@@ -8,19 +8,27 @@
       "SJEC-O-ELCP-20241101 (Elevator)",
       "SJEC-O-ELCP-20231121 (Escalator)"
     ],
+    "address": "28 Weixin Road, Ecological Hub, 215122 Suzhou, P.R. China",
+    "contact": {
+      "email": "sjecinfo@sjec.com.cn",
+      "tel": "86-512-62745790",
+      "fax": "86-512-62810633",
+      "web": "www.sjec.com.cn"
+    },
     "oem_facts": {
       "land_area_m2": 200000,
       "manufacturing_area_m2": 140000,
       "test_tower_m": 140,
-      "max_tested_speed_ms": 10.0,
+      "max_tested_speed_ms": 10,
       "annual_capacity_elevators": 20000,
       "annual_capacity_escalators": 10000,
       "countries_exported": 100,
-      "rd_staff_percent": 47,
+      "manpower": 2700,
+      "high_rise_escalator_rise_m": 33.5,
       "manufacturing_tech": [
+        "6 sheet-metal lines",
         "SALVAGNINI Flexible Sheet-Metal Lines",
         "KUKA Welding Robots",
-        "L1Xe Laser Cutting",
         "SMT Automatic Electronic Line"
       ],
       "certifications": [
@@ -29,6 +37,9 @@
         "ISO 45001:2018 (DNV)",
         "SA8000 (TUV)",
         "CE EN 81-20/50 (TUV)",
+        "EMC EN 12015/12016",
+        "EAC",
+        "NETEC",
         "CNAS/ILAC Lab"
       ]
     },
@@ -69,13 +80,13 @@
         "id": "pm-gearless",
         "title_en": "PM Synchronous Gearless Traction",
         "title_id": "Mesin Traksi Gearless PM Sinkron",
-        "metric": "30-60% less power",
-        "summary_en": "Oil-free permanent magnet direct drive cuts energy 30-60% vs geared systems with ultra-low noise and vibration.",
-        "summary_id": "Penggerak langsung magnet permanen bebas oli hemat energi 30-60% dibanding sistem geared dengan kebisingan rendah."
+        "metric": "30–60% less power",
+        "summary_en": "Oil-free permanent magnet direct drive cuts energy 30–60% vs geared systems with ultra-low noise and vibration.",
+        "summary_id": "Penggerak langsung magnet permanen bebas oli hemat energi 30–60% dibanding sistem geared dengan kebisingan rendah."
       },
       {
         "id": "ecom-all-in-one",
-        "title_en": "All-In-One VVVF + N-Curve Direct Landing",
+        "title_en": "All-in-One VVVF + N-Curve Direct Landing",
         "title_id": "Kontrol All-In-One VVVF + Kurva-N",
         "metric": "Zero creeping",
         "summary_en": "Integrated motor drive and logic board computes optimal N-curve distance profiles for direct floor leveling without creeping.",
@@ -85,43 +96,54 @@
         "id": "regen-hibernation",
         "title_en": "Regenerative Drive & 90% Standby Auto-Wakeup",
         "title_id": "Penggerak Regeneratif & Tidur Otomatis 90%",
-        "metric": "20-40% regen / 90% standby",
-        "summary_en": "Braking energy feeds back to building supply (~20-40% savings) while auto-hibernation cuts standby draw up to 90%.",
-        "summary_id": "Energi pengereman dikembalikan ke jaringan gedung (hemat 20-40%) dan hibernasi otomatis menghemat hingga 90% daya standby."
+        "metric": "20–40% regen / 90% standby",
+        "summary_en": "Braking energy feeds back to the building supply while auto-hibernation cuts standby draw up to 90%.",
+        "summary_id": "Energi pengereman dikembalikan ke jaringan gedung dan hibernasi otomatis menghemat hingga 90% daya siaga."
       },
       {
         "id": "safety-100",
-        "title_en": "100+ Mechanical & Electrical Protections",
-        "title_id": "100+ Proteksi Mekanis & Elektrikal",
-        "metric": "EN 81-20/50 & K3",
-        "summary_en": "Standard ARD blackout rescue (MRL), 2D/3D infrared light curtain, anti-door-lock bridge, seismic & fireman Phase I/II ready.",
-        "summary_id": "Dilengkapi ARD penyelamat mati lampu (standar MRL), tirai cahaya inframerah 2D/3D, anti-bridge kunci pintu, dan proteksi gempa/kebakaran."
+        "title_en": "33 Standard Functions + EN 81/115 Safety",
+        "title_id": "33 Fungsi Standar + Keselamatan EN 81/115",
+        "metric": "EN 81-20/50 · EN 115",
+        "summary_en": "Standard ARD blackout rescue (MRL), 2D/3D light curtain, anti-door-lock bridge, seismic, fireman Phase I/II and full escalator safety chain.",
+        "summary_id": "ARD penyelamat mati lampu (MRL), tirai cahaya 2D/3D, anti-bridge kunci pintu, gempa, fireman Fase I/II dan rantai keselamatan eskalator lengkap."
       }
+    ],
+    "discrepancies": [
+      "Regenerative savings: p. 14 states 20–40% vs p. 27 functions table states ~30% depending on lift type and capacity.",
+      "Floor code naming: car pages cite DS-001…DS-011 and FL-103 while flooring catalog lists DP-001…DP-009 and D-001…D-004.",
+      "Ceiling codes DA630, SC-202, SC-502, SC-503, SC-301, SC-303, SC-304, SC-504 are cited in car pages but not standalone on ceiling catalog pages 37–38.",
+      "Etched stainless codes HQ-21 and GY-055 are not among swatch samples ES-002–ES-005 on p. 40.",
+      "FEH20 layout table prints FEHxxx model codes and includes 27.3°/23.2° inclinations beyond the 30° specs page.",
+      "R3 reaction formulas print L while R1/R2 use L2/L1 — confirm span definitions with SJEC structural engineering.",
+      "FEB trolley conveyor is explicitly outside EN 115 compliance scope."
     ]
   },
-  "pass1_passenger_models": [
+  "elevator_models": [
     {
-      "id": "sjec-m300",
+      "id": "M300",
       "model": "M300",
-      "series_en": "Machine-Room-Less (MRL) Commercial Passenger",
-      "series_id": "Penumpang Komersial Tanpa Ruang Mesin (MRL)",
-      "drive": "Gearless PM Synchronous (2:1 roping, VVVF)",
-      "controller": "E-COM All-In-One Integrated",
+      "category": "elevator",
+      "series_en": "MRL · Machine Room-Less",
+      "series_id": "MRL · Tanpa Ruang Mesin",
+      "drive": "PM synchronous gearless traction",
+      "controller": "All-in-one VVVF E-COM",
       "standard_ard": true,
       "max_travel_m": 130,
-      "certifications": [
-        "EN 81-20/50",
-        "EN 81-70",
-        "EN 12015/12016 EMC",
-        "Permenaker 6/2017"
-      ],
       "speed_options_ms": [
-        1.0,
+        1,
         1.5,
         1.75,
-        2.0,
+        2,
         2.5
       ],
+      "certifications": [
+        "CE EN 81-20/50",
+        "EMC EN 12015/12016",
+        "ISO 9001"
+      ],
+      "note_en": "Compact gearless MRL traction tucked inside the hoistway — no rooftop plant room.",
+      "note_id": "Traksi gearless MRL ringkas di dalam hoistway — tanpa ruang mesin atap.",
       "capacities": [
         {
           "id": "m300-630",
@@ -131,12 +153,12 @@
           "car_d_mm": 1400,
           "car_h_mm": 2300,
           "door_w_mm": 800,
-          "door_h_mm": 2000,
+          "door_h_mm": 2100,
           "shaft_w_mm": 1700,
-          "shaft_d_mm": 1800,
-          "pit_mm": 1200,
-          "overhead_mm": 3500,
-          "car_layout": "deep"
+          "shaft_d_mm": 2200,
+          "pit_mm": 1500,
+          "overhead_mm": 3800,
+          "car_layout": "1100 × 1400 × 2300 mm"
         },
         {
           "id": "m300-800",
@@ -146,12 +168,12 @@
           "car_d_mm": 1400,
           "car_h_mm": 2300,
           "door_w_mm": 800,
-          "door_h_mm": 2000,
+          "door_h_mm": 2100,
           "shaft_w_mm": 1950,
-          "shaft_d_mm": 1850,
-          "pit_mm": 1200,
-          "overhead_mm": 3600,
-          "car_layout": "wide"
+          "shaft_d_mm": 2200,
+          "pit_mm": 1500,
+          "overhead_mm": 3800,
+          "car_layout": "1350 × 1400 × 2300 mm"
         },
         {
           "id": "m300-1000",
@@ -161,12 +183,12 @@
           "car_d_mm": 1400,
           "car_h_mm": 2300,
           "door_w_mm": 900,
-          "door_h_mm": 2000,
+          "door_h_mm": 2100,
           "shaft_w_mm": 2200,
-          "shaft_d_mm": 1900,
-          "pit_mm": 1300,
-          "overhead_mm": 3700,
-          "car_layout": "wide"
+          "shaft_d_mm": 2200,
+          "pit_mm": 1500,
+          "overhead_mm": 3800,
+          "car_layout": "1600 × 1400 × 2300 mm"
         },
         {
           "id": "m300-1600",
@@ -177,37 +199,38 @@
           "car_h_mm": 2400,
           "door_w_mm": 1100,
           "door_h_mm": 2100,
-          "shaft_w_mm": 2650,
-          "shaft_d_mm": 2100,
-          "pit_mm": 1350,
+          "shaft_w_mm": 2600,
+          "shaft_d_mm": 2300,
+          "pit_mm": 1500,
           "overhead_mm": 3800,
-          "car_layout": "wide"
+          "car_layout": "2000 × 1500 × 2400 mm"
         }
       ]
     },
     {
-      "id": "sjec-m670",
+      "id": "M670",
       "model": "M670",
-      "series_en": "Mini Machine Room (MR) High-Capacity Passenger & Bed",
-      "series_id": "Ruang Mesin Mini (MR) Kapasitas Tinggi & Rumah Sakit",
-      "drive": "Gearless PM Synchronous (1:1 or 2:1 roping, VVVF)",
-      "controller": "E-COM All-In-One Integrated",
+      "category": "elevator",
+      "series_en": "Mini-MR · Machine Room Above",
+      "series_id": "Mini-MR · Ruang Mesin Atas",
+      "drive": "PM synchronous gearless traction",
+      "controller": "All-in-one VVVF E-COM",
       "standard_ard": true,
       "max_travel_m": 150,
-      "max_stops": 63,
-      "certifications": [
-        "EN 81-20/50 (TUV SUD)",
-        "EN 81-70",
-        "EN 12015/12016 EMC",
-        "Permenaker 6/2017"
-      ],
       "speed_options_ms": [
-        1.0,
+        1,
         1.5,
         1.75,
-        2.0,
+        2,
         2.5
       ],
+      "certifications": [
+        "CE EN 81-20/50",
+        "EMC EN 12015/12016",
+        "ISO 9001"
+      ],
+      "note_en": "Walk-in mini machine room over the shaft for high capacities and easy service.",
+      "note_id": "Ruang mesin mini di atas shaft untuk kapasitas tinggi dan servis mudah.",
       "capacities": [
         {
           "id": "m670-1000",
@@ -219,10 +242,10 @@
           "door_w_mm": 900,
           "door_h_mm": 2100,
           "shaft_w_mm": 2200,
-          "shaft_d_mm": 1950,
-          "pit_mm": 1200,
-          "overhead_mm": 3650,
-          "car_layout": "wide"
+          "shaft_d_mm": 2200,
+          "pit_mm": 1500,
+          "overhead_mm": 3800,
+          "car_layout": "1600 × 1400 × 2350 mm"
         },
         {
           "id": "m670-1350",
@@ -233,11 +256,11 @@
           "car_h_mm": 2400,
           "door_w_mm": 1000,
           "door_h_mm": 2100,
-          "shaft_w_mm": 2450,
-          "shaft_d_mm": 2100,
-          "pit_mm": 1300,
+          "shaft_w_mm": 2400,
+          "shaft_d_mm": 2300,
+          "pit_mm": 1500,
           "overhead_mm": 3800,
-          "car_layout": "wide"
+          "car_layout": "1800 × 1500 × 2400 mm"
         },
         {
           "id": "m670-1600-bed",
@@ -246,13 +269,13 @@
           "car_w_mm": 1400,
           "car_d_mm": 2400,
           "car_h_mm": 2400,
-          "door_w_mm": 1200,
+          "door_w_mm": 1100,
           "door_h_mm": 2100,
-          "shaft_w_mm": 2200,
-          "shaft_d_mm": 2850,
-          "pit_mm": 1350,
+          "shaft_w_mm": 2000,
+          "shaft_d_mm": 3200,
+          "pit_mm": 1500,
           "overhead_mm": 3800,
-          "car_layout": "deep-hospital"
+          "car_layout": "1400 × 2400 × 2400 mm"
         },
         {
           "id": "m670-2000",
@@ -263,63 +286,514 @@
           "car_h_mm": 2450,
           "door_w_mm": 1100,
           "door_h_mm": 2100,
-          "shaft_w_mm": 2700,
+          "shaft_w_mm": 2600,
+          "shaft_d_mm": 2500,
+          "pit_mm": 1500,
+          "overhead_mm": 3800,
+          "car_layout": "2000 × 1700 × 2450 mm"
+        }
+      ]
+    },
+    {
+      "id": "S810",
+      "model": "S810",
+      "category": "elevator",
+      "series_en": "Mini-MRL · Gearless",
+      "series_id": "Mini-MRL · Gearless",
+      "drive": "PM synchronous gearless traction",
+      "controller": "All-in-one VVVF E-COM",
+      "standard_ard": true,
+      "max_travel_m": 100,
+      "speed_options_ms": [
+        1,
+        1.5,
+        1.75,
+        2
+      ],
+      "certifications": [
+        "CE EN 81-20/50",
+        "EMC EN 12015/12016"
+      ],
+      "note_en": "Ultra-compact gearless MRL for tight shafts and modern low-rise cores.",
+      "note_id": "MRL gearless ultra-ringkas untuk shaft sempit dan inti bangunan rendah.",
+      "capacities": [
+        {
+          "id": "s810-630",
+          "load_kg": 630,
+          "persons": 8,
+          "car_w_mm": 1100,
+          "car_d_mm": 1300,
+          "car_h_mm": 2300,
+          "door_w_mm": 800,
+          "door_h_mm": 2100,
+          "shaft_w_mm": 1700,
+          "shaft_d_mm": 2100,
+          "pit_mm": 1500,
+          "overhead_mm": 3800,
+          "car_layout": "1100 × 1300 × 2300 mm"
+        },
+        {
+          "id": "s810-800",
+          "load_kg": 800,
+          "persons": 10,
+          "car_w_mm": 1350,
+          "car_d_mm": 1350,
+          "car_h_mm": 2300,
+          "door_w_mm": 800,
+          "door_h_mm": 2100,
+          "shaft_w_mm": 1950,
+          "shaft_d_mm": 2150,
+          "pit_mm": 1500,
+          "overhead_mm": 3800,
+          "car_layout": "1350 × 1350 × 2300 mm"
+        },
+        {
+          "id": "s810-1000",
+          "load_kg": 1000,
+          "persons": 13,
+          "car_w_mm": 1600,
+          "car_d_mm": 1400,
+          "car_h_mm": 2300,
+          "door_w_mm": 900,
+          "door_h_mm": 2100,
+          "shaft_w_mm": 2200,
+          "shaft_d_mm": 2200,
+          "pit_mm": 1500,
+          "overhead_mm": 3800,
+          "car_layout": "1600 × 1400 × 2300 mm"
+        },
+        {
+          "id": "s810-1350",
+          "load_kg": 1350,
+          "persons": 18,
+          "car_w_mm": 1800,
+          "car_d_mm": 1500,
+          "car_h_mm": 2350,
+          "door_w_mm": 1000,
+          "door_h_mm": 2100,
+          "shaft_w_mm": 2400,
           "shaft_d_mm": 2300,
-          "pit_mm": 1400,
-          "overhead_mm": 3950,
-          "car_layout": "wide"
+          "pit_mm": 1500,
+          "overhead_mm": 3800,
+          "car_layout": "1800 × 1500 × 2350 mm"
+        }
+      ]
+    },
+    {
+      "id": "A100",
+      "model": "A100",
+      "category": "cargo",
+      "series_en": "Cargo Elevator · Up to 5,000 kg",
+      "series_id": "Elevator Kargo · Hingga 5.000 kg",
+      "drive": "Heavy-duty PM synchronous gearless traction",
+      "controller": "All-in-one VVVF E-COM heavy duty",
+      "standard_ard": true,
+      "max_travel_m": 120,
+      "speed_options_ms": [
+        0.5,
+        1,
+        1.5,
+        1.75
+      ],
+      "certifications": [
+        "CE EN 81-20/50",
+        "EMC EN 12015/12016"
+      ],
+      "note_en": "Ribbed steel cargo platform, reinforced bumper rails and heavy-duty door operator.",
+      "note_id": "Platform baja cargo berusuk, rel penahan diperkuat, dan pintu heavy-duty.",
+      "capacities": [
+        {
+          "id": "a100-2000",
+          "load_kg": 2000,
+          "persons": 26,
+          "car_w_mm": 1800,
+          "car_d_mm": 2200,
+          "car_h_mm": 2400,
+          "door_w_mm": 1400,
+          "door_h_mm": 2200,
+          "shaft_w_mm": 2400,
+          "shaft_d_mm": 3000,
+          "pit_mm": 1500,
+          "overhead_mm": 3800,
+          "car_layout": "1800 × 2200 × 2400 mm"
+        },
+        {
+          "id": "a100-3000",
+          "load_kg": 3000,
+          "persons": 40,
+          "car_w_mm": 1950,
+          "car_d_mm": 2300,
+          "car_h_mm": 2450,
+          "door_w_mm": 1500,
+          "door_h_mm": 2200,
+          "shaft_w_mm": 2550,
+          "shaft_d_mm": 3100,
+          "pit_mm": 1500,
+          "overhead_mm": 3800,
+          "car_layout": "1950 × 2300 × 2450 mm"
+        },
+        {
+          "id": "a100-4000",
+          "load_kg": 4000,
+          "persons": 53,
+          "car_w_mm": 2100,
+          "car_d_mm": 2400,
+          "car_h_mm": 2500,
+          "door_w_mm": 1500,
+          "door_h_mm": 2200,
+          "shaft_w_mm": 2700,
+          "shaft_d_mm": 3200,
+          "pit_mm": 1500,
+          "overhead_mm": 3800,
+          "car_layout": "2100 × 2400 × 2500 mm"
+        },
+        {
+          "id": "a100-5000",
+          "load_kg": 5000,
+          "persons": 66,
+          "car_w_mm": 2200,
+          "car_d_mm": 2500,
+          "car_h_mm": 2500,
+          "door_w_mm": 1600,
+          "door_h_mm": 2200,
+          "shaft_w_mm": 2800,
+          "shaft_d_mm": 3300,
+          "pit_mm": 1500,
+          "overhead_mm": 3800,
+          "car_layout": "2200 × 2500 × 2500 mm"
+        }
+      ]
+    },
+    {
+      "id": "S100",
+      "model": "S100",
+      "category": "cargo",
+      "series_en": "MRL Cargo Elevator",
+      "series_id": "Elevator Kargo MRL",
+      "drive": "Heavy-duty PM synchronous gearless traction",
+      "controller": "All-in-one VVVF E-COM",
+      "standard_ard": true,
+      "max_travel_m": 100,
+      "speed_options_ms": [
+        0.5,
+        1,
+        1.5
+      ],
+      "certifications": [
+        "CE EN 81-20/50",
+        "EMC EN 12015/12016"
+      ],
+      "note_en": "Machine-room-less cargo solution for logistics hubs and back-of-house service.",
+      "note_id": "Solusi kargo tanpa ruang mesin untuk hub logistik dan layanan servis.",
+      "capacities": [
+        {
+          "id": "s100-1600",
+          "load_kg": 1600,
+          "persons": 21,
+          "car_w_mm": 1650,
+          "car_d_mm": 2100,
+          "car_h_mm": 2300,
+          "door_w_mm": 1300,
+          "door_h_mm": 2200,
+          "shaft_w_mm": 2250,
+          "shaft_d_mm": 2900,
+          "pit_mm": 1500,
+          "overhead_mm": 3800,
+          "car_layout": "1650 × 2100 × 2300 mm"
+        },
+        {
+          "id": "s100-2500",
+          "load_kg": 2500,
+          "persons": 33,
+          "car_w_mm": 1850,
+          "car_d_mm": 2250,
+          "car_h_mm": 2400,
+          "door_w_mm": 1400,
+          "door_h_mm": 2200,
+          "shaft_w_mm": 2450,
+          "shaft_d_mm": 3050,
+          "pit_mm": 1500,
+          "overhead_mm": 3800,
+          "car_layout": "1850 × 2250 × 2400 mm"
+        },
+        {
+          "id": "s100-4000",
+          "load_kg": 4000,
+          "persons": 53,
+          "car_w_mm": 2100,
+          "car_d_mm": 2400,
+          "car_h_mm": 2450,
+          "door_w_mm": 1500,
+          "door_h_mm": 2200,
+          "shaft_w_mm": 2700,
+          "shaft_d_mm": 3200,
+          "pit_mm": 1500,
+          "overhead_mm": 3800,
+          "car_layout": "2100 × 2400 × 2450 mm"
+        }
+      ]
+    },
+    {
+      "id": "HC-101",
+      "model": "HC-101",
+      "category": "observation",
+      "series_en": "Observation Lift · Square",
+      "series_id": "Lift Observasi · Persegi",
+      "drive": "PM synchronous gearless traction",
+      "controller": "All-in-one VVVF E-COM",
+      "standard_ard": true,
+      "max_travel_m": 80,
+      "speed_options_ms": [
+        1,
+        1.5,
+        1.75
+      ],
+      "certifications": [
+        "CE EN 81-20/50"
+      ],
+      "note_en": "Full-height laminated glass square panoramic cabin with hairline stainless frame.",
+      "note_id": "Kabin panorama kaca laminasi persegi dengan rangka stainless hairline.",
+      "capacities": [
+        {
+          "id": "hc101-800",
+          "load_kg": 800,
+          "persons": 10,
+          "car_w_mm": 1400,
+          "car_d_mm": 1400,
+          "car_h_mm": 2300,
+          "door_w_mm": 800,
+          "door_h_mm": 2100,
+          "shaft_w_mm": 2000,
+          "shaft_d_mm": 2200,
+          "pit_mm": 1500,
+          "overhead_mm": 3800,
+          "car_layout": "1400 × 1400 × 2300 mm"
+        },
+        {
+          "id": "hc101-1000",
+          "load_kg": 1000,
+          "persons": 13,
+          "car_w_mm": 1500,
+          "car_d_mm": 1500,
+          "car_h_mm": 2300,
+          "door_w_mm": 900,
+          "door_h_mm": 2100,
+          "shaft_w_mm": 2100,
+          "shaft_d_mm": 2300,
+          "pit_mm": 1500,
+          "overhead_mm": 3800,
+          "car_layout": "1500 × 1500 × 2300 mm"
+        }
+      ]
+    },
+    {
+      "id": "HC-007",
+      "model": "HC-007",
+      "category": "observation",
+      "series_en": "Observation Lift · Semi-Circle",
+      "series_id": "Lift Observasi · Setengah Lingkaran",
+      "drive": "PM synchronous gearless traction",
+      "controller": "All-in-one VVVF E-COM",
+      "standard_ard": true,
+      "max_travel_m": 80,
+      "speed_options_ms": [
+        1,
+        1.5,
+        1.75
+      ],
+      "certifications": [
+        "CE EN 81-20/50"
+      ],
+      "note_en": "Semi-circular glass viewing capsule with illuminated upper and lower covers.",
+      "note_id": "Kapsul pandang kaca setengah lingkaran dengan penutup atas-bawah menyala.",
+      "capacities": [
+        {
+          "id": "hc007-800",
+          "load_kg": 800,
+          "persons": 10,
+          "car_w_mm": 1500,
+          "car_d_mm": 1600,
+          "car_h_mm": 2300,
+          "door_w_mm": 800,
+          "door_h_mm": 2100,
+          "shaft_w_mm": 2100,
+          "shaft_d_mm": 2400,
+          "pit_mm": 1500,
+          "overhead_mm": 3800,
+          "car_layout": "1500 × 1600 × 2300 mm"
+        },
+        {
+          "id": "hc007-1000",
+          "load_kg": 1000,
+          "persons": 13,
+          "car_w_mm": 1600,
+          "car_d_mm": 1700,
+          "car_h_mm": 2350,
+          "door_w_mm": 900,
+          "door_h_mm": 2100,
+          "shaft_w_mm": 2200,
+          "shaft_d_mm": 2500,
+          "pit_mm": 1500,
+          "overhead_mm": 3800,
+          "car_layout": "1600 × 1700 × 2350 mm"
+        }
+      ]
+    },
+    {
+      "id": "HC-012",
+      "model": "HC-012",
+      "category": "observation",
+      "series_en": "Observation Lift · Hexagon",
+      "series_id": "Lift Observasi · Heksagon",
+      "drive": "PM synchronous gearless traction",
+      "controller": "All-in-one VVVF E-COM",
+      "standard_ard": true,
+      "max_travel_m": 80,
+      "speed_options_ms": [
+        1,
+        1.5,
+        1.75
+      ],
+      "certifications": [
+        "CE EN 81-20/50"
+      ],
+      "note_en": "Faceted hexagonal glass panorama with mirror and etched stainless mullions.",
+      "note_id": "Panorama kaca heksagon dengan mullion stainless cermin dan etsa.",
+      "capacities": [
+        {
+          "id": "hc012-1000",
+          "load_kg": 1000,
+          "persons": 13,
+          "car_w_mm": 1800,
+          "car_d_mm": 1800,
+          "car_h_mm": 2350,
+          "door_w_mm": 900,
+          "door_h_mm": 2100,
+          "shaft_w_mm": 2400,
+          "shaft_d_mm": 2600,
+          "pit_mm": 1500,
+          "overhead_mm": 3800,
+          "car_layout": "1800 × 1800 × 2350 mm"
+        },
+        {
+          "id": "hc012-1350",
+          "load_kg": 1350,
+          "persons": 18,
+          "car_w_mm": 1900,
+          "car_d_mm": 1900,
+          "car_h_mm": 2400,
+          "door_w_mm": 1000,
+          "door_h_mm": 2100,
+          "shaft_w_mm": 2500,
+          "shaft_d_mm": 2700,
+          "pit_mm": 1500,
+          "overhead_mm": 3800,
+          "car_layout": "1900 × 1900 × 2400 mm"
+        }
+      ]
+    },
+    {
+      "id": "HC-010",
+      "model": "HC-010",
+      "category": "observation",
+      "series_en": "Observation Lift · Semi-Circle",
+      "series_id": "Lift Observasi · Setengah Lingkaran",
+      "drive": "PM synchronous gearless traction",
+      "controller": "All-in-one VVVF E-COM",
+      "standard_ard": true,
+      "max_travel_m": 80,
+      "speed_options_ms": [
+        1,
+        1.5,
+        1.75
+      ],
+      "certifications": [
+        "CE EN 81/20/50"
+      ],
+      "note_en": "Quarter-circular illuminated acrylic crown over a semi-circular glass cabin.",
+      "note_id": "Mahkota akrilik menyala seperempat lingkaran di atas kabin kaca setengah lingkaran.",
+      "capacities": [
+        {
+          "id": "hc010-800",
+          "load_kg": 800,
+          "persons": 10,
+          "car_w_mm": 1400,
+          "car_d_mm": 1600,
+          "car_h_mm": 2300,
+          "door_w_mm": 800,
+          "door_h_mm": 2100,
+          "shaft_w_mm": 2000,
+          "shaft_d_mm": 2400,
+          "pit_mm": 1500,
+          "overhead_mm": 3800,
+          "car_layout": "1400 × 1600 × 2300 mm"
+        },
+        {
+          "id": "hc010-1000",
+          "load_kg": 1000,
+          "persons": 13,
+          "car_w_mm": 1500,
+          "car_d_mm": 1700,
+          "car_h_mm": 2350,
+          "door_w_mm": 900,
+          "door_h_mm": 2100,
+          "shaft_w_mm": 2100,
+          "shaft_d_mm": 2500,
+          "pit_mm": 1500,
+          "overhead_mm": 3800,
+          "car_layout": "1500 × 1700 × 2350 mm"
         }
       ]
     }
   ],
   "cabin_presets": [
     {
-      "id": "JC-002",
-      "series": "Commercial Architectural",
-      "name_en": "JC-002 Dark Titanium Executive",
-      "name_id": "JC-002 Eksekutif Dark Titanium",
-      "tag_en": "Grade-A Office",
-      "tag_id": "Perkantoran Grade-A",
-      "sideWall": "TI-DARK",
-      "rearWall": "ES-003",
-      "frontReturn": "HS-002",
-      "doorFinish": "HS-002",
-      "ceiling": "SC-202",
-      "floor": "DS-007",
+      "id": "STD-WIDE",
+      "series": "Standard",
+      "name_en": "Standard Wide Car",
+      "name_id": "Kabin Standar Lebar",
+      "tag_en": "Wide · Painted steel RAL7035",
+      "tag_id": "Lebar · Baja cat RAL7035",
+      "sideWall": "RAL7035",
+      "rearWall": "RAL7035",
+      "frontReturn": "RAL7035",
+      "doorFinish": "RAL7035",
+      "ceiling": "SC-101",
+      "floor": "BN2031",
       "handrail": "HC-001",
       "handrailPlacement": "rear",
       "cop": "COB050",
-      "display": "dot-matrix",
+      "display": "segment-led",
       "button": "BC001",
       "doorType": "CO-NARROW"
     },
     {
-      "id": "JC-103",
-      "series": "Commercial Architectural",
-      "name_en": "JC-103 Obsidian Mirror",
-      "name_id": "JC-103 Cermin Obsidian",
-      "tag_en": "Corporate HQ",
-      "tag_id": "Kantor Pusat",
-      "sideWall": "TI-DARK",
-      "rearWall": "ES-002",
-      "frontReturn": "TI-DARK",
-      "doorFinish": "TI-DARK",
-      "ceiling": "SC-503",
-      "floor": "DS-010",
-      "handrail": "HC-003",
+      "id": "STD-DEEP",
+      "series": "Standard",
+      "name_en": "Standard Deep Car",
+      "name_id": "Kabin Standar Dalam",
+      "tag_en": "Deep · Painted steel RAL7035",
+      "tag_id": "Dalam · Baja cat RAL7035",
+      "sideWall": "RAL7035",
+      "rearWall": "RAL7035",
+      "frontReturn": "RAL7035",
+      "doorFinish": "RAL7035",
+      "ceiling": "SC-103",
+      "floor": "BN2038",
+      "handrail": "HC-001",
       "handrailPlacement": "rear",
-      "cop": "COB070",
-      "display": "lcd-10",
-      "button": "BS001",
-      "doorType": "CO-SPLAY"
+      "cop": "COB050",
+      "display": "segment-led",
+      "button": "BC001",
+      "doorType": "CO-NARROW"
     },
     {
       "id": "JR-001",
-      "series": "Classical Standard",
-      "name_en": "JR-001 Classic Hairline Steel",
-      "name_id": "JR-001 Baja Hairline Klasik",
-      "tag_en": "Commercial / Mall",
-      "tag_id": "Komersial / Mal",
+      "series": "Classical",
+      "name_en": "JR-001 Wide Car",
+      "name_id": "JR-001 Kabin Lebar",
+      "tag_en": "Classical · Hairline SS",
+      "tag_id": "Klasik · Stainless hairline",
       "sideWall": "HS-001",
       "rearWall": "HS-001",
       "frontReturn": "HS-001",
@@ -334,365 +808,1442 @@
       "doorType": "CO-NARROW"
     },
     {
-      "id": "JC-003B",
-      "series": "Commercial Architectural",
-      "name_en": "JC-003B Modern Brushed Silver",
-      "name_id": "JC-003B Perak Brushed Modern",
-      "tag_en": "Mixed-Use / Transit",
-      "tag_id": "Mixed-Use / Transit",
+      "id": "JR-004",
+      "series": "Classical",
+      "name_en": "JR-004 Deep Car",
+      "name_id": "JR-004 Kabin Dalam",
+      "tag_en": "Classical · Hairline SS",
+      "tag_id": "Klasik · Stainless hairline",
       "sideWall": "HS-001",
-      "rearWall": "ES-003",
+      "rearWall": "HS-001",
       "frontReturn": "HS-001",
       "doorFinish": "HS-001",
-      "ceiling": "SC-203",
-      "floor": "DP-004",
+      "ceiling": "SC-104",
+      "floor": "BN2038",
       "handrail": "HC-001",
-      "handrailPlacement": "sides",
+      "handrailPlacement": "rear",
       "cop": "COB050",
-      "display": "dot-matrix",
+      "display": "segment-led",
       "button": "BC001",
       "doorType": "CO-NARROW"
     },
     {
-      "id": "JC-102",
-      "series": "Boutique Hospitality",
-      "name_en": "JC-102 Bronze-Ti & 3D Fluted",
-      "name_id": "JC-102 Perunggu-Ti & Panel 3D",
-      "tag_en": "Boutique Hotel",
-      "tag_id": "Hotel Butik",
-      "sideWall": "TI-BRONZE",
-      "rearWall": "FM102",
-      "frontReturn": "TI-BRONZE",
-      "doorFinish": "TI-BRONZE",
-      "ceiling": "SC-203",
-      "floor": "DP-001",
-      "handrail": "HC-104",
-      "handrailPlacement": "sides",
-      "cop": "COB070",
-      "display": "lcd-10",
-      "button": "BS001",
-      "doorType": "CO-NARROW"
-    },
-    {
-      "id": "JH-001",
-      "series": "Hospitality Luxury",
-      "name_en": "JH-001 Architectural Walnut",
-      "name_id": "JH-001 Kayu Walnut Arsitektural",
-      "tag_en": "5-Star Hotel",
-      "tag_id": "Hotel Bintang 5",
-      "sideWall": "FM088",
-      "rearWall": "FM088",
+      "id": "JR-101B",
+      "series": "JR Series",
+      "name_en": "JR-101B Mirror & HQ-21",
+      "name_id": "JR-101B Cermin & HQ-21",
+      "tag_en": "Mirror SS · Etched HQ-21",
+      "tag_id": "SS Cermin · Etsa HQ-21",
+      "sideWall": "HS-002",
+      "rearWall": "HQ-21",
       "frontReturn": "HS-002",
       "doorFinish": "HS-002",
       "ceiling": "SC-112",
-      "floor": "FL-103",
-      "handrail": "HC-102",
+      "floor": "DS-005",
+      "handrail": "HC-003",
       "handrailPlacement": "rear",
-      "cop": "COB070",
-      "display": "lcd-10",
+      "cop": "COB050",
+      "display": "segment-led",
       "button": "BC001",
-      "doorType": "CO-SPLAY"
+      "doorType": "CO-NARROW"
+    },
+    {
+      "id": "JR-102B",
+      "series": "JR Series",
+      "name_en": "JR-102B ES-003 & Hairline",
+      "name_id": "JR-102B ES-003 & Hairline",
+      "tag_en": "Etched ES-003 · Hairline SS",
+      "tag_id": "Etsa ES-003 · SS Hairline",
+      "sideWall": "ES-003",
+      "rearWall": "HS-001",
+      "frontReturn": "HS-001",
+      "doorFinish": "HS-001",
+      "ceiling": "SC-101",
+      "floor": "DS-001",
+      "handrail": "HC-003",
+      "handrailPlacement": "rear",
+      "cop": "COB050",
+      "display": "segment-led",
+      "button": "BC001",
+      "doorType": "CO-NARROW"
+    },
+    {
+      "id": "JR-103",
+      "series": "JR Series",
+      "name_en": "JR-103 DA630 & GY-055",
+      "name_id": "JR-103 DA630 & GY-055",
+      "tag_en": "Etched GY-055 · Mirror SS",
+      "tag_id": "Etsa GY-055 · SS Cermin",
+      "sideWall": "GY-055",
+      "rearWall": "HS-002",
+      "frontReturn": "HS-002",
+      "doorFinish": "HS-002",
+      "ceiling": "DA630",
+      "floor": "DS-006",
+      "handrail": "HC-003",
+      "handrailPlacement": "rear",
+      "cop": "COB050",
+      "display": "segment-led",
+      "button": "BC001",
+      "doorType": "CO-NARROW"
     },
     {
       "id": "JR-104",
-      "series": "Hospitality Luxury",
-      "name_en": "JR-104 Golden-Ti Prestige",
-      "name_id": "JR-104 Prestise Emas Titanium",
-      "tag_en": "Luxury Tower",
-      "tag_id": "Menara Mewah",
+      "series": "JR Series",
+      "name_en": "JR-104 Golden-Ti ES-002",
+      "name_id": "JR-104 Golden-Ti ES-002",
+      "tag_en": "Golden-Ti · Etched ES-002",
+      "tag_id": "Golden-Ti · Etsa ES-002",
       "sideWall": "TI-GOLD",
       "rearWall": "TI-GOLD-ET",
       "frontReturn": "TI-GOLD",
       "doorFinish": "TI-GOLD",
       "ceiling": "SC-104",
       "floor": "FL-103",
+      "handrail": "HC-003",
+      "handrailPlacement": "rear",
+      "cop": "COB050",
+      "display": "segment-led",
+      "button": "BC001",
+      "doorType": "CO-NARROW"
+    },
+    {
+      "id": "JC-002",
+      "series": "JC Series",
+      "name_en": "JC-002 Dark-Ti & Mirror",
+      "name_id": "JC-002 Dark-Ti & Cermin",
+      "tag_en": "Dark-Ti · Mirror SS · Marble",
+      "tag_id": "Dark-Ti · SS Cermin · Marmer",
+      "sideWall": "HS-002",
+      "rearWall": "TI-DARK",
+      "frontReturn": "HS-002",
+      "doorFinish": "HS-002",
+      "ceiling": "SC-202",
+      "floor": "DS-007",
       "handrail": "HC-002",
-      "handrailPlacement": "three-sides",
+      "handrailPlacement": "rear",
       "cop": "COB070",
       "display": "lcd-10",
-      "button": "BS001",
-      "doorType": "CO-SPLAY"
+      "button": "BC001",
+      "doorType": "CO-NARROW"
+    },
+    {
+      "id": "JC-003B",
+      "series": "JC Series",
+      "name_en": "JC-003B Hairline & Etched",
+      "name_id": "JC-003B Hairline & Etsa",
+      "tag_en": "Hairline · Etched · Side rail",
+      "tag_id": "Hairline · Etsa · Rel samping",
+      "sideWall": "HS-001",
+      "rearWall": "ES-003",
+      "frontReturn": "HS-001",
+      "doorFinish": "HS-001",
+      "ceiling": "SC-203",
+      "floor": "DS-008",
+      "handrail": "HC-002",
+      "handrailPlacement": "sides",
+      "cop": "COB070",
+      "display": "lcd-10",
+      "button": "BC001",
+      "doorType": "CO-NARROW"
+    },
+    {
+      "id": "JC-102",
+      "series": "JC Series",
+      "name_en": "JC-102 Bronze-Ti & FM102",
+      "name_id": "JC-102 Bronze-Ti & FM102",
+      "tag_en": "Bronze-Ti · 3D Laminated",
+      "tag_id": "Bronze-Ti · Laminasi 3D",
+      "sideWall": "TI-BRONZE",
+      "rearWall": "FM102",
+      "frontReturn": "TI-BRONZE",
+      "doorFinish": "TI-BRONZE",
+      "ceiling": "SC-502",
+      "floor": "DS-009",
+      "handrail": "HC-003",
+      "handrailPlacement": "sides",
+      "cop": "COB050",
+      "display": "segment-led",
+      "button": "BC001",
+      "doorType": "CO-NARROW"
+    },
+    {
+      "id": "JC-103",
+      "series": "JC Series",
+      "name_en": "JC-103 Dark-Ti & Etched",
+      "name_id": "JC-103 Dark-Ti & Etsa",
+      "tag_en": "Dark-Ti mirror · Etched band",
+      "tag_id": "Dark-Ti cermin · Pita etsa",
+      "sideWall": "TI-DARK",
+      "rearWall": "ES-003",
+      "frontReturn": "TI-DARK",
+      "doorFinish": "TI-DARK",
+      "ceiling": "SC-503",
+      "floor": "DS-010",
+      "handrail": "HC-003",
+      "handrailPlacement": "rear",
+      "cop": "COB050",
+      "display": "segment-led",
+      "button": "BC001",
+      "doorType": "CO-NARROW"
+    },
+    {
+      "id": "JH-001",
+      "series": "JH Series",
+      "name_en": "JH-001 Walnut & Mirror",
+      "name_id": "JH-001 Walnut & Cermin",
+      "tag_en": "Walnut · Mirror SS · Marble",
+      "tag_id": "Walnut · SS Cermin · Marmer",
+      "sideWall": "WOOD-WALNUT",
+      "rearWall": "WOOD-WALNUT",
+      "frontReturn": "HS-002",
+      "doorFinish": "HS-002",
+      "ceiling": "SC-301",
+      "floor": "DS-001",
+      "handrail": "HC-003",
+      "handrailPlacement": "rear",
+      "cop": "COB050",
+      "display": "segment-led",
+      "button": "BC001",
+      "doorType": "CO-NARROW"
+    },
+    {
+      "id": "JH-003",
+      "series": "JH Series",
+      "name_en": "JH-003 Golden-Ti Classic",
+      "name_id": "JH-003 Golden-Ti Klasik",
+      "tag_en": "Golden-Ti · Three-side rail",
+      "tag_id": "Golden-Ti · Rel tiga sisi",
+      "sideWall": "TI-GOLD",
+      "rearWall": "TI-GOLD-ET",
+      "frontReturn": "TI-GOLD",
+      "doorFinish": "TI-GOLD",
+      "ceiling": "SC-303",
+      "floor": "DS-002",
+      "handrail": "HC-003",
+      "handrailPlacement": "three-sides",
+      "cop": "COB050",
+      "display": "segment-led",
+      "button": "BC001",
+      "doorType": "CO-NARROW"
+    },
+    {
+      "id": "JH-004B",
+      "series": "JH Series",
+      "name_en": "JH-004B Golden-Ti & Marble",
+      "name_id": "JH-004B Golden-Ti & Marmer",
+      "tag_en": "Golden-Ti · Marble · Glass mirror",
+      "tag_id": "Golden-Ti · Marmer · Cermin kaca",
+      "sideWall": "TI-GOLD-ET",
+      "rearWall": "MARBLE-WALL",
+      "frontReturn": "TI-GOLD-M",
+      "doorFinish": "TI-GOLD-M",
+      "ceiling": "SC-304",
+      "floor": "DS-003",
+      "handrail": "HC-104",
+      "handrailPlacement": "sides",
+      "cop": "COB050",
+      "display": "segment-led",
+      "button": "BC001",
+      "doorType": "CO-NARROW"
+    },
+    {
+      "id": "JH-101B",
+      "series": "JH Series",
+      "name_en": "JH-101B Brass Marble",
+      "name_id": "JH-101B Marmer Kuningan",
+      "tag_en": "Marble · Brass strip · Golden-Ti",
+      "tag_id": "Marmer · Strip kuningan · Golden-Ti",
+      "sideWall": "MARBLE-WALL",
+      "rearWall": "TI-GOLD-M",
+      "frontReturn": "TI-GOLD-M",
+      "doorFinish": "TI-GOLD-M",
+      "ceiling": "SC-504",
+      "floor": "DS-011",
+      "handrail": "HC-003",
+      "handrailPlacement": "rear",
+      "cop": "COB050",
+      "display": "segment-led",
+      "button": "BC001",
+      "doorType": "CO-NARROW"
+    },
+    {
+      "id": "VC-003",
+      "series": "VC Series",
+      "name_en": "VC-003 Golden-Ti Etched",
+      "name_id": "VC-003 Golden-Ti Etsa",
+      "tag_en": "Golden-Ti · Hairline SS",
+      "tag_id": "Golden-Ti · SS Hairline",
+      "sideWall": "TI-GOLD-ET",
+      "rearWall": "HS-001",
+      "frontReturn": "HS-001",
+      "doorFinish": "HS-001",
+      "ceiling": "SC-113",
+      "floor": "BN2031",
+      "handrail": "HC-102",
+      "handrailPlacement": "rear",
+      "cop": "COB050",
+      "display": "segment-led",
+      "button": "BC001",
+      "doorType": "CO-NARROW"
+    },
+    {
+      "id": "VC-005",
+      "series": "VC Series",
+      "name_en": "VC-005 Mirror & Wood",
+      "name_id": "VC-005 Cermin & Kayu",
+      "tag_en": "Mirror SS · Wood-like strips",
+      "tag_id": "SS Cermin · Strip kayu",
+      "sideWall": "HS-002",
+      "rearWall": "HS-002",
+      "frontReturn": "HS-001",
+      "doorFinish": "HS-001",
+      "ceiling": "SC-108",
+      "floor": "D-001",
+      "handrail": "HC-601",
+      "handrailPlacement": "rear",
+      "cop": "COB050",
+      "display": "segment-led",
+      "button": "BC001",
+      "doorType": "CO-NARROW"
+    },
+    {
+      "id": "VC-007",
+      "series": "VC Series",
+      "name_en": "VC-007 Golden-Ti Loft",
+      "name_id": "VC-007 Golden-Ti Loft",
+      "tag_en": "Golden-Ti mirror · Glass mirror",
+      "tag_id": "Golden-Ti cermin · Cermin kaca",
+      "sideWall": "TI-GOLD-M",
+      "rearWall": "TI-GOLD-ET",
+      "frontReturn": "TI-GOLD-M",
+      "doorFinish": "TI-GOLD-M",
+      "ceiling": "SC-113",
+      "floor": "D-002",
+      "handrail": "HC-102",
+      "handrailPlacement": "rear",
+      "cop": "COB050",
+      "display": "segment-led",
+      "button": "BC001",
+      "doorType": "CO-NARROW"
+    },
+    {
+      "id": "VC-008A",
+      "series": "VC Series",
+      "name_en": "VC-008A Champagne-Ti",
+      "name_id": "VC-008A Champagne-Ti",
+      "tag_en": "Champagne-Ti sandblast · LED",
+      "tag_id": "Champagne-Ti sandblast · LED",
+      "sideWall": "TI-CHAMP",
+      "rearWall": "TI-CHAMP",
+      "frontReturn": "TI-CHAMP",
+      "doorFinish": "TI-CHAMP",
+      "ceiling": "DA630",
+      "floor": "D-003",
+      "handrail": "HC-003",
+      "handrailPlacement": "rear",
+      "cop": "COB050",
+      "display": "segment-led",
+      "button": "BC001",
+      "doorType": "CO-NARROW"
     }
   ],
   "finishes": {
     "walls": [
       {
+        "code": "RAL7035",
+        "label_en": "Painted Steel · Light Grey",
+        "label_id": "Baja Cat · Abu Terang",
+        "swatch": "#c7c9c7",
+        "color": "#c7c9c7",
+        "metalness": 0.15,
+        "roughness": 0.55,
+        "generator": "painted"
+      },
+      {
+        "code": "RAL7036",
+        "label_en": "Painted Steel · Platinum Grey",
+        "label_id": "Baja Cat · Abu Platinum",
+        "swatch": "#b4b6b2",
+        "color": "#b4b6b2",
+        "metalness": 0.15,
+        "roughness": 0.55,
+        "generator": "painted"
+      },
+      {
+        "code": "RAL9006",
+        "label_en": "Painted Steel · White Aluminium",
+        "label_id": "Baja Cat · Aluminium Putih",
+        "swatch": "#c6c7c4",
+        "color": "#c6c7c4",
+        "metalness": 0.2,
+        "roughness": 0.52,
+        "generator": "painted"
+      },
+      {
+        "code": "RAL9004",
+        "label_en": "Painted Steel · Signal Black",
+        "label_id": "Baja Cat · Hitam Sinyal",
+        "swatch": "#2b2d30",
+        "color": "#2b2d30",
+        "metalness": 0.18,
+        "roughness": 0.5,
+        "generator": "painted"
+      },
+      {
+        "code": "RAL9010",
+        "label_en": "Painted Steel · Pure White",
+        "label_id": "Baja Cat · Putih Murni",
+        "swatch": "#f0f0eb",
+        "color": "#f0f0eb",
+        "metalness": 0.08,
+        "roughness": 0.58,
+        "generator": "painted"
+      },
+      {
+        "code": "RAL1015",
+        "label_en": "Painted Steel · Light Ivory",
+        "label_id": "Baja Cat · Gading Terang",
+        "swatch": "#e8dcc4",
+        "color": "#e8dcc4",
+        "metalness": 0.1,
+        "roughness": 0.56,
+        "generator": "painted"
+      },
+      {
+        "code": "RAL6019",
+        "label_en": "Painted Steel · Pastel Green",
+        "label_id": "Baja Cat · Hijau Pastel",
+        "swatch": "#b8cfb6",
+        "color": "#b8cfb6",
+        "metalness": 0.1,
+        "roughness": 0.56,
+        "generator": "painted"
+      },
+      {
+        "code": "RAL6027",
+        "label_en": "Painted Steel · Light Green",
+        "label_id": "Baja Cat · Hijau Terang",
+        "swatch": "#c3d8c8",
+        "color": "#c3d8c8",
+        "metalness": 0.1,
+        "roughness": 0.56,
+        "generator": "painted"
+      },
+      {
         "code": "HS-001",
         "label_en": "Hairline Stainless Steel",
-        "label_id": "Baja Tahan Karat Hairline",
-        "swatch": "#c4c9cf",
-        "generator": "hairline-ss",
-        "color": "#c8cdd2",
+        "label_id": "Stainless Steel Hairline",
+        "swatch": "#c9cdd0",
+        "color": "#c9cdd0",
         "metalness": 0.88,
-        "roughness": 0.32
+        "roughness": 0.3,
+        "generator": "hairline"
       },
       {
         "code": "HS-002",
         "label_en": "Mirror Stainless Steel",
-        "label_id": "Baja Tahan Karat Cermin",
-        "swatch": "#e4e8ec",
-        "generator": "mirror-ss",
-        "color": "#e6eaee",
-        "metalness": 0.96,
-        "roughness": 0.08
+        "label_id": "Stainless Steel Cermin",
+        "swatch": "#dce0e3",
+        "color": "#dce0e3",
+        "metalness": 0.98,
+        "roughness": 0.08,
+        "generator": "mirror"
       },
       {
         "code": "ES-002",
-        "label_en": "Etched Geometric SS (ES-002)",
-        "label_id": "Baja Etsa Geometris (ES-002)",
-        "swatch": "#b8bfc7",
-        "generator": "etched-geo",
-        "color": "#cfd4da",
+        "label_en": "Etched Mirror SS · Grid Motif",
+        "label_id": "SS Cermin Etsa · Motif Kotak",
+        "swatch": "#c2c8cc",
+        "color": "#c2c8cc",
         "metalness": 0.9,
-        "roughness": 0.22
+        "roughness": 0.2,
+        "generator": "etchGrid"
       },
       {
         "code": "ES-003",
-        "label_en": "Etched Linear Wave SS (ES-003)",
-        "label_id": "Baja Etsa Gelombang (ES-003)",
-        "swatch": "#aeb6bf",
-        "generator": "etched-wave",
-        "color": "#c6ccd3",
+        "label_en": "Etched Mirror SS · Horizontal Band",
+        "label_id": "SS Cermin Etsa · Pita Horizontal",
+        "swatch": "#bcc3c8",
+        "color": "#bcc3c8",
         "metalness": 0.9,
-        "roughness": 0.24
+        "roughness": 0.22,
+        "generator": "etchBand"
+      },
+      {
+        "code": "ES-004",
+        "label_en": "Etched Mirror SS · Geometric Weave",
+        "label_id": "SS Cermin Etsa · Tenun Geometris",
+        "swatch": "#c4c9cb",
+        "color": "#c4c9cb",
+        "metalness": 0.9,
+        "roughness": 0.2,
+        "generator": "etchWeave"
+      },
+      {
+        "code": "ES-005",
+        "label_en": "Etched Mirror SS · Stippled Pebble",
+        "label_id": "SS Cermin Etsa · Bintik Kerikil",
+        "swatch": "#cbd0d2",
+        "color": "#cbd0d2",
+        "metalness": 0.88,
+        "roughness": 0.25,
+        "generator": "etchPebble"
+      },
+      {
+        "code": "HQ-21",
+        "label_en": "Etched Mirror SS HQ-21",
+        "label_id": "SS Cermin Etsa HQ-21",
+        "swatch": "#d2d6d8",
+        "color": "#d2d6d8",
+        "metalness": 0.92,
+        "roughness": 0.16,
+        "generator": "mirror"
+      },
+      {
+        "code": "GY-055",
+        "label_en": "Etched Mirror SS GY-055",
+        "label_id": "SS Cermin Etsa GY-055",
+        "swatch": "#c1c4c0",
+        "color": "#c1c4c0",
+        "metalness": 0.9,
+        "roughness": 0.18,
+        "generator": "etchBand"
       },
       {
         "code": "TI-DARK",
-        "label_en": "Dark-Ti Hairline Steel",
-        "label_id": "Baja Dark-Ti Hairline",
-        "swatch": "#383d44",
-        "generator": "hairline-ss",
-        "color": "#3c424a",
-        "metalness": 0.9,
-        "roughness": 0.26
+        "label_en": "Dark-Ti Hairline Stainless Steel",
+        "label_id": "Stainless Dark-Ti Hairline",
+        "swatch": "#4b4d52",
+        "color": "#4b4d52",
+        "metalness": 0.86,
+        "roughness": 0.32,
+        "generator": "hairline"
       },
       {
         "code": "TI-BRONZE",
-        "label_en": "Bronze-Ti Mirror Steel",
-        "label_id": "Baja Perunggu-Ti Cermin",
-        "swatch": "#8c6b4a",
-        "generator": "hairline-ss",
-        "color": "#947250",
-        "metalness": 0.92,
-        "roughness": 0.18
+        "label_en": "Bronze-Ti Mirror Stainless Steel",
+        "label_id": "Stainless Bronze-Ti Cermin",
+        "swatch": "#9d7b59",
+        "color": "#9d7b59",
+        "metalness": 0.95,
+        "roughness": 0.1,
+        "generator": "mirror"
       },
       {
         "code": "TI-GOLD",
-        "label_en": "Golden-Ti Hairline Steel",
-        "label_id": "Baja Emas-Ti Hairline",
-        "swatch": "#cfb060",
-        "generator": "hairline-ss",
-        "color": "#d4b464",
-        "metalness": 0.93,
-        "roughness": 0.2
+        "label_en": "Golden-Ti Hairline Stainless Steel",
+        "label_id": "Stainless Golden-Ti Hairline",
+        "swatch": "#c9a766",
+        "color": "#c9a766",
+        "metalness": 0.9,
+        "roughness": 0.28,
+        "generator": "hairline"
+      },
+      {
+        "code": "TI-GOLD-M",
+        "label_en": "Golden-Ti Mirror Stainless Steel",
+        "label_id": "Stainless Golden-Ti Cermin",
+        "swatch": "#d8b777",
+        "color": "#d8b777",
+        "metalness": 0.97,
+        "roughness": 0.09,
+        "generator": "mirror"
       },
       {
         "code": "TI-GOLD-ET",
-        "label_en": "Golden-Ti Etched Mirror",
-        "label_id": "Baja Emas-Ti Etsa Cermin",
-        "swatch": "#dfbe6a",
-        "generator": "etched-geo",
-        "color": "#dec06e",
-        "metalness": 0.94,
-        "roughness": 0.16
+        "label_en": "Golden-Ti Etched Mirror Stainless Steel",
+        "label_id": "Stainless Golden-Ti Cermin Etsa",
+        "swatch": "#cfae6d",
+        "color": "#cfae6d",
+        "metalness": 0.93,
+        "roughness": 0.18,
+        "generator": "etchBand"
+      },
+      {
+        "code": "TI-CHAMP",
+        "label_en": "Champagne-Ti Sandblasted Stainless Steel",
+        "label_id": "Stainless Champagne-Ti Sandblast",
+        "swatch": "#c9b99d",
+        "color": "#c9b99d",
+        "metalness": 0.75,
+        "roughness": 0.42,
+        "generator": "hairline"
       },
       {
         "code": "FM088",
-        "label_en": "Walnut Wood Laminate (FM088)",
-        "label_id": "Laminasi Kayu Walnut (FM088)",
-        "swatch": "#7a4c2d",
-        "generator": "wood-walnut",
-        "color": "#875534",
-        "metalness": 0.05,
-        "roughness": 0.54
+        "label_en": "3D Laminated · Wood Runway",
+        "label_id": "Laminasi 3D · Kayu Runway",
+        "swatch": "#8c6a48",
+        "color": "#8c6a48",
+        "metalness": 0.15,
+        "roughness": 0.5,
+        "generator": "wood"
+      },
+      {
+        "code": "FM089",
+        "label_en": "3D Laminated · Walnut Grain",
+        "label_id": "Laminasi 3D · Kayu Walnut",
+        "swatch": "#6f5138",
+        "color": "#6f5138",
+        "metalness": 0.15,
+        "roughness": 0.52,
+        "generator": "wood"
+      },
+      {
+        "code": "FM101",
+        "label_en": "3D Laminated · Oak Line",
+        "label_id": "Laminasi 3D · Garis Oak",
+        "swatch": "#a17c55",
+        "color": "#a17c55",
+        "metalness": 0.12,
+        "roughness": 0.5,
+        "generator": "wood"
       },
       {
         "code": "FM102",
-        "label_en": "3D Fluted White Sheet (FM102)",
-        "label_id": "Panel 3D Putih (FM102)",
-        "swatch": "#ecebe6",
-        "generator": "fluted-3d",
-        "color": "#f0efe9",
-        "metalness": 0.04,
-        "roughness": 0.45
+        "label_en": "3D Laminated · Bronze Wave",
+        "label_id": "Laminasi 3D · Ombak Perunggu",
+        "swatch": "#7a5a3e",
+        "color": "#7a5a3e",
+        "metalness": 0.2,
+        "roughness": 0.48,
+        "generator": "wood"
       },
       {
-        "code": "RAL7035",
-        "label_en": "Painted Steel RAL7035",
-        "label_id": "Baja Cat RAL7035",
-        "swatch": "#cbd0d2",
-        "generator": "painted-steel",
-        "color": "#cfd4d6",
+        "code": "FM090",
+        "label_en": "3D Surface · Slate Relief",
+        "label_id": "Permukaan 3D · Relief Batu Tulis",
+        "swatch": "#646b70",
+        "color": "#646b70",
+        "metalness": 0.25,
+        "roughness": 0.5,
+        "generator": "stone"
+      },
+      {
+        "code": "FM091",
+        "label_en": "3D Surface · Sand Ripple",
+        "label_id": "Permukaan 3D · Riak Pasir",
+        "swatch": "#a8987f",
+        "color": "#a8987f",
+        "metalness": 0.2,
+        "roughness": 0.55,
+        "generator": "stone"
+      },
+      {
+        "code": "FM103",
+        "label_en": "3D Surface · Linear Flute",
+        "label_id": "Permukaan 3D · Flute Linear",
+        "swatch": "#826c56",
+        "color": "#826c56",
         "metalness": 0.22,
-        "roughness": 0.52
+        "roughness": 0.48,
+        "generator": "wood"
+      },
+      {
+        "code": "FM104",
+        "label_en": "3D Surface · Terra Fold",
+        "label_id": "Permukaan 3D · Lipatan Terra",
+        "swatch": "#94745a",
+        "color": "#94745a",
+        "metalness": 0.22,
+        "roughness": 0.5,
+        "generator": "stone"
+      },
+      {
+        "code": "WOOD-WALNUT",
+        "label_en": "Fluted Walnut Veneer",
+        "label_id": "Veneer Walnut Flute",
+        "swatch": "#6a4930",
+        "color": "#6a4930",
+        "metalness": 0.08,
+        "roughness": 0.55,
+        "generator": "wood"
+      },
+      {
+        "code": "MARBLE-WALL",
+        "label_en": "Book-matched Marble Wall",
+        "label_id": "Dinding Marmer Book-match",
+        "swatch": "#ddd6ca",
+        "color": "#ddd6ca",
+        "metalness": 0.12,
+        "roughness": 0.35,
+        "generator": "stone"
+      },
+      {
+        "code": "BRASS-STRIP",
+        "label_en": "Brass Inlay Strip",
+        "label_id": "Strip Kuningan Inlay",
+        "swatch": "#b8934a",
+        "color": "#b8934a",
+        "metalness": 0.9,
+        "roughness": 0.25,
+        "generator": "mirror"
+      },
+      {
+        "code": "SILVER-STRIP",
+        "label_en": "Stainless Inlay Strip",
+        "label_id": "Strip Stainless Inlay",
+        "swatch": "#bcc0c3",
+        "color": "#bcc0c3",
+        "metalness": 0.85,
+        "roughness": 0.28,
+        "generator": "hairline"
+      },
+      {
+        "code": "GLASS-MIRROR",
+        "label_en": "Framed Glass Mirror",
+        "label_id": "Cermin Kaca Berbingkai",
+        "swatch": "#c6d2d8",
+        "color": "#c6d2d8",
+        "metalness": 0.75,
+        "roughness": 0.08,
+        "generator": "mirror"
       }
     ],
     "ceilings": [
       {
         "code": "SC-101",
         "height_mm": 100,
-        "label_en": "SC-101 4-Quad Acrylic Panel",
-        "label_id": "SC-101 Panel Akrilik 4-Kuadran",
-        "style": "quad-acrylic",
-        "frameColor": "#b8bec4"
+        "label_en": "Standard Wide Ceiling",
+        "label_id": "Plafon Standar Lebar",
+        "materials": "Silver gray painted steel + acrylic panel",
+        "direct_ventilation": true,
+        "emergency_exit": false,
+        "car_roof": false,
+        "style": "SC-101",
+        "frameColor": "#c7c9c7"
+      },
+      {
+        "code": "SC-103",
+        "height_mm": 100,
+        "label_en": "Standard Deep Ceiling",
+        "label_id": "Plafon Standar Dalam",
+        "materials": "Silver gray painted steel + acrylic panel",
+        "direct_ventilation": true,
+        "emergency_exit": false,
+        "car_roof": false,
+        "style": "SC-103",
+        "frameColor": "#c7c9c7"
       },
       {
         "code": "SC-104",
         "height_mm": 100,
-        "label_en": "SC-104 5-Slot Linear + Downlights",
-        "label_id": "SC-104 5-Slot Linear + Downlight",
-        "style": "linear-slots",
-        "frameColor": "#c5cacf"
+        "label_en": "Option Ceiling SC-104",
+        "label_id": "Plafon Opsi SC-104",
+        "materials": "Hairline / mirror SS + acrylic board + LED lamps",
+        "direct_ventilation": true,
+        "emergency_exit": true,
+        "car_roof": false,
+        "style": "SC-104",
+        "frameColor": "#c7c9c7"
+      },
+      {
+        "code": "SC-108",
+        "height_mm": 70,
+        "label_en": "Mini Ceiling SC-108",
+        "label_id": "Plafon Mini SC-108",
+        "materials": "Hairline / mirror SS + LED lamps",
+        "direct_ventilation": true,
+        "emergency_exit": false,
+        "car_roof": false,
+        "style": "SC-108",
+        "frameColor": "#c7c9c7"
+      },
+      {
+        "code": "SC-111",
+        "height_mm": 100,
+        "label_en": "Option Ceiling SC-111",
+        "label_id": "Plafon Opsi SC-111",
+        "materials": "Hairline / mirror SS + acrylic board + LED lamps",
+        "direct_ventilation": true,
+        "emergency_exit": true,
+        "car_roof": false,
+        "style": "SC-111",
+        "frameColor": "#c7c9c7"
       },
       {
         "code": "SC-112",
         "height_mm": 100,
-        "label_en": "SC-112 Ribbed Vault Acrylic + LED",
-        "label_id": "SC-112 Kubah Akrilik + LED",
-        "style": "ribbed-vault",
-        "frameColor": "#c8cdd2"
+        "label_en": "Option Ceiling SC-112",
+        "label_id": "Plafon Opsi SC-112",
+        "materials": "Hairline SS + acrylic board + LED lighting & lamps",
+        "direct_ventilation": true,
+        "emergency_exit": true,
+        "car_roof": false,
+        "style": "SC-112",
+        "frameColor": "#c7c9c7"
+      },
+      {
+        "code": "SC-113",
+        "height_mm": 100,
+        "label_en": "Option Ceiling SC-113",
+        "label_id": "Plafon Opsi SC-113",
+        "materials": "Hairline / mirror SS + acrylic board + LED lamps",
+        "direct_ventilation": true,
+        "emergency_exit": true,
+        "car_roof": false,
+        "style": "SC-113",
+        "frameColor": "#c7c9c7"
+      },
+      {
+        "code": "SC-114",
+        "height_mm": 100,
+        "label_en": "Option Ceiling SC-114",
+        "label_id": "Plafon Opsi SC-114",
+        "materials": "Hairline / mirror SS + acrylic board + LED lamps",
+        "direct_ventilation": true,
+        "emergency_exit": true,
+        "car_roof": false,
+        "style": "SC-114",
+        "frameColor": "#c7c9c7"
       },
       {
         "code": "SC-202",
         "height_mm": 150,
-        "label_en": "SC-202 Dark-Ti Backlit Recessed",
-        "label_id": "SC-202 Dark-Ti Akrilik Backlit",
-        "style": "center-backlit",
-        "frameColor": "#353a40"
+        "label_en": "Ceiling SC-202",
+        "label_id": "Plafon SC-202",
+        "materials": "Dark-Ti hairline SS + acrylic board (splits over 1600 mm)",
+        "direct_ventilation": false,
+        "emergency_exit": false,
+        "car_roof": false,
+        "style": "SC-202",
+        "frameColor": "#c7c9c7"
       },
       {
         "code": "SC-203",
         "height_mm": 150,
-        "label_en": "SC-203 Mirror SS Recessed LEDs",
-        "label_id": "SC-203 Cermin SS Lampu LED",
-        "style": "mirror-downlights",
-        "frameColor": "#d8dde2"
+        "label_en": "Ceiling SC-203",
+        "label_id": "Plafon SC-203",
+        "materials": "Hairline / mirror SS + LED lamps",
+        "direct_ventilation": false,
+        "emergency_exit": false,
+        "car_roof": false,
+        "style": "SC-203",
+        "frameColor": "#c7c9c7"
+      },
+      {
+        "code": "SC-301",
+        "height_mm": 150,
+        "label_en": "Ceiling SC-301",
+        "label_id": "Plafon SC-301",
+        "materials": "Mirror SS + etched mirror SS + LED",
+        "direct_ventilation": false,
+        "emergency_exit": false,
+        "car_roof": false,
+        "style": "SC-301",
+        "frameColor": "#c7c9c7"
+      },
+      {
+        "code": "SC-303",
+        "height_mm": 150,
+        "label_en": "Ceiling SC-303",
+        "label_id": "Plafon SC-303",
+        "materials": "Mirror SS + acrylic board + LED lamps",
+        "direct_ventilation": false,
+        "emergency_exit": false,
+        "car_roof": false,
+        "style": "SC-303",
+        "frameColor": "#c7c9c7"
+      },
+      {
+        "code": "SC-304",
+        "height_mm": 150,
+        "label_en": "Ceiling SC-304",
+        "label_id": "Plafon SC-304",
+        "materials": "Golden-Ti etched mirror SS + suspended lighting + LED",
+        "direct_ventilation": false,
+        "emergency_exit": false,
+        "car_roof": false,
+        "style": "SC-304",
+        "frameColor": "#c7c9c7"
+      },
+      {
+        "code": "SC-502",
+        "height_mm": 150,
+        "label_en": "Ceiling SC-502",
+        "label_id": "Plafon SC-502",
+        "materials": "Mirror SS + LED lamps (excluding lighting height)",
+        "direct_ventilation": false,
+        "emergency_exit": false,
+        "car_roof": false,
+        "style": "SC-502",
+        "frameColor": "#c7c9c7"
       },
       {
         "code": "SC-503",
         "height_mm": 150,
-        "label_en": "SC-503 Perimeter Ring + 4 Square LEDs",
-        "label_id": "SC-503 Bingkai Cahaya + 4 LED Kotak",
-        "style": "perimeter-ring",
-        "frameColor": "#2d3238"
+        "label_en": "Ceiling SC-503",
+        "label_id": "Plafon SC-503",
+        "materials": "Mirror SS + LED lamps + acrylic board",
+        "direct_ventilation": false,
+        "emergency_exit": false,
+        "car_roof": false,
+        "style": "SC-503",
+        "frameColor": "#c7c9c7"
+      },
+      {
+        "code": "SC-504",
+        "height_mm": 150,
+        "label_en": "Ceiling SC-504",
+        "label_id": "Plafon SC-504",
+        "materials": "Sandblasted SS + mirror SS + LED lamps",
+        "direct_ventilation": false,
+        "emergency_exit": false,
+        "car_roof": false,
+        "style": "SC-504",
+        "frameColor": "#c7c9c7"
+      },
+      {
+        "code": "DA602",
+        "height_mm": 0,
+        "label_en": "Car Roof DA602",
+        "label_id": "Atap Kabin DA602",
+        "materials": "Painted steel RAL7036 + LED light (no suspended ceiling)",
+        "direct_ventilation": true,
+        "emergency_exit": false,
+        "car_roof": true,
+        "style": "DA602",
+        "frameColor": "#c7c9c7"
+      },
+      {
+        "code": "DA603",
+        "height_mm": 0,
+        "label_en": "Car Roof DA603",
+        "label_id": "Atap Kabin DA603",
+        "materials": "Painted steel RAL7036 + LED light (≤ 1,150 kg)",
+        "direct_ventilation": true,
+        "emergency_exit": false,
+        "car_roof": true,
+        "style": "DA603",
+        "frameColor": "#c7c9c7"
+      },
+      {
+        "code": "DA630",
+        "height_mm": 150,
+        "label_en": "Ceiling DA630",
+        "label_id": "Plafon DA630",
+        "materials": "Mirror SS + acrylic board + LED lighting & lamps",
+        "direct_ventilation": false,
+        "emergency_exit": false,
+        "car_roof": false,
+        "style": "DA630",
+        "frameColor": "#c7c9c7"
       }
     ],
     "floors": [
       {
         "code": "BN2031",
-        "label_en": "PVC Tile Light Grey (BN2031)",
-        "label_id": "PVC Abu Terang (BN2031)",
-        "swatch": "#b9bcb8",
-        "generator": "pvc-light",
-        "roughness": 0.58,
-        "metalness": 0.02
+        "label_en": "PVC Tile BN2031",
+        "label_id": "Ubin PVC BN2031",
+        "swatch": "#c9c6bd",
+        "roughness": 0.55,
+        "metalness": 0.05,
+        "generator": "pvc"
       },
       {
         "code": "BN2038",
-        "label_en": "PVC Tile Charcoal (BN2038)",
-        "label_id": "PVC Abu Gelap (BN2038)",
-        "swatch": "#5e6368",
-        "generator": "pvc-dark",
+        "label_en": "PVC Tile BN2038",
+        "label_id": "Ubin PVC BN2038",
+        "swatch": "#b4b1a8",
         "roughness": 0.55,
-        "metalness": 0.04
+        "metalness": 0.05,
+        "generator": "pvc"
+      },
+      {
+        "code": "WY9003",
+        "label_en": "PVC Tile WY9003",
+        "label_id": "Ubin PVC WY9003",
+        "swatch": "#8d8981",
+        "roughness": 0.52,
+        "metalness": 0.05,
+        "generator": "pvc"
+      },
+      {
+        "code": "B-308",
+        "label_en": "Carpet-style PVC B-308",
+        "label_id": "PVC Corak Karpet B-308",
+        "swatch": "#6c6f78",
+        "roughness": 0.88,
+        "metalness": 0.02,
+        "generator": "carpet"
+      },
+      {
+        "code": "B-358",
+        "label_en": "Carpet-style PVC B-358",
+        "label_id": "PVC Corak Karpet B-358",
+        "swatch": "#5a5d66",
+        "roughness": 0.88,
+        "metalness": 0.02,
+        "generator": "carpet"
+      },
+      {
+        "code": "S7704",
+        "label_en": "Marble-like PVC S7704",
+        "label_id": "PVC Corak Marmer S7704",
+        "swatch": "#d8d3c8",
+        "roughness": 0.4,
+        "metalness": 0.06,
+        "generator": "stone"
+      },
+      {
+        "code": "S7708",
+        "label_en": "Marble-like PVC S7708",
+        "label_id": "PVC Corak Marmer S7708",
+        "swatch": "#c4beb2",
+        "roughness": 0.42,
+        "metalness": 0.06,
+        "generator": "stone"
       },
       {
         "code": "DP-001",
-        "label_en": "Cream Marble w/ Black Border (DP-001)",
-        "label_id": "Marmer Krem Bingkai Hitam (DP-001)",
-        "swatch": "#ded2b8",
-        "generator": "marble-cream-border",
-        "roughness": 0.16,
-        "metalness": 0.05
+        "label_en": "Marble-like PVC DP-001",
+        "label_id": "PVC Corak Marmer DP-001",
+        "swatch": "#e2ddd2",
+        "roughness": 0.38,
+        "metalness": 0.06,
+        "generator": "stone"
+      },
+      {
+        "code": "DP-002",
+        "label_en": "Marble-like PVC DP-002",
+        "label_id": "PVC Corak Marmer DP-002",
+        "swatch": "#d2ccc1",
+        "roughness": 0.38,
+        "metalness": 0.06,
+        "generator": "stone"
+      },
+      {
+        "code": "DP-003",
+        "label_en": "Marble-like PVC DP-003",
+        "label_id": "PVC Corak Marmer DP-003",
+        "swatch": "#c2b9aa",
+        "roughness": 0.38,
+        "metalness": 0.06,
+        "generator": "stone"
       },
       {
         "code": "DP-004",
-        "label_en": "Carrara White Framed (DP-004)",
-        "label_id": "Marmer Putih Carrara (DP-004)",
-        "swatch": "#e5e6e4",
-        "generator": "marble-carrara-border",
-        "roughness": 0.14,
-        "metalness": 0.06
+        "label_en": "Marble-like PVC DP-004",
+        "label_id": "PVC Corak Marmer DP-004",
+        "swatch": "#e8e4dc",
+        "roughness": 0.38,
+        "metalness": 0.06,
+        "generator": "stone"
+      },
+      {
+        "code": "DP-005",
+        "label_en": "Marble-like PVC DP-005",
+        "label_id": "PVC Corak Marmer DP-005",
+        "swatch": "#b8ad9d",
+        "roughness": 0.38,
+        "metalness": 0.06,
+        "generator": "stone"
+      },
+      {
+        "code": "DP-006",
+        "label_en": "Marble-like PVC DP-006",
+        "label_id": "PVC Corak Marmer DP-006",
+        "swatch": "#dcd4c8",
+        "roughness": 0.38,
+        "metalness": 0.06,
+        "generator": "stone"
+      },
+      {
+        "code": "DP-007",
+        "label_en": "Marble-like PVC DP-007",
+        "label_id": "PVC Corak Marmer DP-007",
+        "swatch": "#cabfae",
+        "roughness": 0.38,
+        "metalness": 0.06,
+        "generator": "stone"
+      },
+      {
+        "code": "DP-008",
+        "label_en": "Marble-like PVC DP-008",
+        "label_id": "PVC Corak Marmer DP-008",
+        "swatch": "#e5dfd5",
+        "roughness": 0.38,
+        "metalness": 0.06,
+        "generator": "stone"
+      },
+      {
+        "code": "DP-009",
+        "label_en": "Marble-like PVC DP-009",
+        "label_id": "PVC Corak Marmer DP-009",
+        "swatch": "#bfb4a4",
+        "roughness": 0.38,
+        "metalness": 0.06,
+        "generator": "stone"
+      },
+      {
+        "code": "ES-2",
+        "label_en": "Embossed Stone PVC ES-2",
+        "label_id": "PVC Batu Emboss ES-2",
+        "swatch": "#a9a39a",
+        "roughness": 0.72,
+        "metalness": 0.04,
+        "generator": "stone"
+      },
+      {
+        "code": "Rubber-Black",
+        "label_en": "Rubber Floor · Black",
+        "label_id": "Lantai Karet · Hitam",
+        "swatch": "#252628",
+        "roughness": 0.85,
+        "metalness": 0.02,
+        "generator": "rubber"
+      },
+      {
+        "code": "Rubber-Gray",
+        "label_en": "Rubber Floor · Gray",
+        "label_id": "Lantai Karet · Abu",
+        "swatch": "#6d6f72",
+        "roughness": 0.85,
+        "metalness": 0.02,
+        "generator": "rubber"
+      },
+      {
+        "code": "Checked-Aluminum",
+        "label_en": "Checked Metal Floor · Aluminum",
+        "label_id": "Lantai Logam Bertekstur · Aluminium",
+        "swatch": "#a8acb0",
+        "roughness": 0.42,
+        "metalness": 0.75,
+        "generator": "metal"
+      },
+      {
+        "code": "Checked-ST",
+        "label_en": "Checked Metal Floor · Painted Steel",
+        "label_id": "Lantai Logam Bertekstur · Baja Cat",
+        "swatch": "#484b50",
+        "roughness": 0.5,
+        "metalness": 0.55,
+        "generator": "metal"
+      },
+      {
+        "code": "D-001",
+        "label_en": "Marble Floor D-001",
+        "label_id": "Lantai Marmer D-001",
+        "swatch": "#e7e3da",
+        "roughness": 0.28,
+        "metalness": 0.04,
+        "generator": "marble"
+      },
+      {
+        "code": "D-002",
+        "label_en": "Marble Floor D-002",
+        "label_id": "Lantai Marmer D-002",
+        "swatch": "#d6cfc2",
+        "roughness": 0.3,
+        "metalness": 0.04,
+        "generator": "marble"
+      },
+      {
+        "code": "D-003",
+        "label_en": "Marble Floor D-003",
+        "label_id": "Lantai Marmer D-003",
+        "swatch": "#c9c0b0",
+        "roughness": 0.32,
+        "metalness": 0.04,
+        "generator": "marble"
+      },
+      {
+        "code": "D-004",
+        "label_en": "Marble Floor D-004",
+        "label_id": "Lantai Marmer D-004",
+        "swatch": "#b8ad9b",
+        "roughness": 0.34,
+        "metalness": 0.04,
+        "generator": "marble"
+      },
+      {
+        "code": "DS-001",
+        "label_en": "Car Marble DS-001",
+        "label_id": "Marmer Kabin DS-001",
+        "swatch": "#ddd6ca",
+        "roughness": 0.3,
+        "metalness": 0.04,
+        "generator": "marble"
+      },
+      {
+        "code": "DS-002",
+        "label_en": "Car Marble DS-002",
+        "label_id": "Marmer Kabin DS-002",
+        "swatch": "#d0c7b8",
+        "roughness": 0.3,
+        "metalness": 0.04,
+        "generator": "marble"
+      },
+      {
+        "code": "DS-003",
+        "label_en": "Car Marble DS-003",
+        "label_id": "Marmer Kabin DS-003",
+        "swatch": "#c4b9a7",
+        "roughness": 0.3,
+        "metalness": 0.04,
+        "generator": "marble"
+      },
+      {
+        "code": "DS-005",
+        "label_en": "Car Marble DS-005",
+        "label_id": "Marmer Kabin DS-005",
+        "swatch": "#cfc2b0",
+        "roughness": 0.3,
+        "metalness": 0.04,
+        "generator": "marble"
+      },
+      {
+        "code": "DS-006",
+        "label_en": "Car Marble DS-006",
+        "label_id": "Marmer Kabin DS-006",
+        "swatch": "#bfb3a1",
+        "roughness": 0.3,
+        "metalness": 0.04,
+        "generator": "marble"
       },
       {
         "code": "DS-007",
-        "label_en": "White Marble + Dark Runners (DS-007)",
-        "label_id": "Marmer Putih List Gelap (DS-007)",
-        "swatch": "#d8d8d4",
-        "generator": "marble-runners",
-        "roughness": 0.14,
-        "metalness": 0.06
+        "label_en": "Car Marble DS-007",
+        "label_id": "Marmer Kabin DS-007",
+        "swatch": "#d8cfbd",
+        "roughness": 0.3,
+        "metalness": 0.04,
+        "generator": "marble"
       },
       {
-        "code": "DS-010",
-        "label_en": "White Marble + Center Inlay (DS-010)",
-        "label_id": "Marmer Putih Inlay Tengah (DS-010)",
-        "swatch": "#e1e0dc",
-        "generator": "marble-center-strip",
-        "roughness": 0.15,
-        "metalness": 0.05
+        "code": "DS-008",
+        "label_en": "Car Marble DS-008",
+        "label_id": "Marmer Kabin DS-008",
+        "swatch": "#c8bdad",
+        "roughness": 0.3,
+        "metalness": 0.04,
+        "generator": "marble"
+      },
+      {
+        "code": "DS-009",
+        "label_en": "Car Marble DS-009",
+        "label_id": "Marmer Kabin DS-009",
+        "swatch": "#e1dbd0",
+        "roughness": 0.3,
+        "metalness": 0.04,
+        "generator": "marble"
+      },
+      {
+        "code": "DS-0010",
+        "label_en": "Car Marble DS-0010",
+        "label_id": "Marmer Kabin DS-0010",
+        "swatch": "#b9ad9a",
+        "roughness": 0.3,
+        "metalness": 0.04,
+        "generator": "marble"
+      },
+      {
+        "code": "DS-0011",
+        "label_en": "Car Marble DS-0011",
+        "label_id": "Marmer Kabin DS-0011",
+        "swatch": "#d4cabc",
+        "roughness": 0.3,
+        "metalness": 0.04,
+        "generator": "marble"
       },
       {
         "code": "FL-103",
-        "label_en": "Luxury Cream + Espresso Frame (FL-103)",
-        "label_id": "Marmer Krem Bingkai Coklat (FL-103)",
-        "swatch": "#c9b38f",
-        "generator": "marble-luxury-frame",
-        "roughness": 0.13,
-        "metalness": 0.06
+        "label_en": "Car Marble FL-103",
+        "label_id": "Marmer Kabin FL-103",
+        "swatch": "#c8c0b1",
+        "roughness": 0.32,
+        "metalness": 0.04,
+        "generator": "marble"
       }
     ],
     "handrails": [
       {
         "code": "HC-001",
-        "label_en": "HC-001 Single Round SS Tube (38mm)",
-        "label_id": "HC-001 Pipa Bulat SS Tunggal (38mm)",
-        "profile": "round-single"
+        "label_en": "Single Slim Horizontal Bar",
+        "label_id": "Batang Horizontal Ramping Tunggal",
+        "profile": "round-slim"
       },
       {
         "code": "HC-002",
-        "label_en": "HC-002 Double Round SS Rails",
-        "label_id": "HC-002 Pipa Bulat SS Ganda",
-        "profile": "round-double"
+        "label_en": "Double Parallel Bar with End Brackets",
+        "label_id": "Batang Paralel Ganda dengan Braket",
+        "profile": "double-bar"
       },
       {
         "code": "HC-003",
-        "label_en": "HC-003 Flat Brushed SS Bar",
-        "label_id": "HC-003 Batang Datar SS Brushed",
-        "profile": "flat-bar"
+        "label_en": "Wide Flat Brushed Bar",
+        "label_id": "Batang Lebar Datar Brushed",
+        "profile": "flat-wide"
       },
       {
         "code": "HC-102",
-        "label_en": "HC-102 Round SS + Wood Accent",
-        "label_id": "HC-102 Bulat SS + Aksen Kayu",
-        "profile": "round-wood-accent"
+        "label_en": "Horizontal Bar with Red Center Accent",
+        "label_id": "Batang Horizontal dengan Aksen Merah",
+        "profile": "accent-red"
       },
       {
         "code": "HC-104",
-        "label_en": "HC-104 Curved EN81-70 Rail",
-        "label_id": "HC-104 Lengkung Disabilitas EN81-70",
-        "profile": "round-curved"
+        "label_en": "Curved-End Tubular Bar (EN 81-70)",
+        "label_id": "Batang Tabung Ujung Lengkung (EN 81-70)",
+        "profile": "curved-accessible"
+      },
+      {
+        "code": "HC-601",
+        "label_en": "Rectangular Flat Bar",
+        "label_id": "Batang Datar Persegi",
+        "profile": "rect-flat"
       }
     ],
     "cops": [
       {
         "code": "COB050",
-        "mount": "front",
-        "label_en": "COB050 Full-Height Front Return",
-        "label_id": "COB050 Panel Depan Penuh"
+        "label_en": "COB 050 · Full-height front wall",
+        "label_id": "COB 050 · Dinding depan penuh",
+        "placement": "front-wall",
+        "full_height": true,
+        "segment_led": "std",
+        "dot_matrix_led": "opt",
+        "colored_lcd": "opt",
+        "customized_size": false,
+        "en8170": false,
+        "material": "Hairline SS faceplate"
       },
       {
         "code": "COB070",
-        "mount": "side",
-        "label_en": "COB070 Full-Height Side Wall",
-        "label_id": "COB070 Panel Dinding Samping Penuh"
+        "label_en": "COB 070 · Full-height side wall",
+        "label_id": "COB 070 · Dinding samping penuh",
+        "placement": "side-wall",
+        "full_height": true,
+        "segment_led": "std",
+        "dot_matrix_led": "opt",
+        "colored_lcd": "opt",
+        "customized_size": false,
+        "en8170": "opt",
+        "material": "Hairline SS faceplate"
+      },
+      {
+        "code": "COB310",
+        "label_en": "COB 310 · Flat type",
+        "label_id": "COB 310 · Tipe datar",
+        "placement": "front-wall",
+        "full_height": false,
+        "segment_led": "std",
+        "dot_matrix_led": "opt",
+        "colored_lcd": "opt",
+        "customized_size": true,
+        "en8170": "opt",
+        "material": "Plastic + stainless steel faceplate"
+      },
+      {
+        "code": "COB650",
+        "label_en": "COB 650 · Flat type",
+        "label_id": "COB 650 · Tipe datar",
+        "placement": "front-wall",
+        "full_height": false,
+        "segment_led": "std",
+        "dot_matrix_led": "opt",
+        "colored_lcd": "none",
+        "customized_size": false,
+        "en8170": "opt",
+        "material": "Plastic + stainless steel faceplate"
+      },
+      {
+        "code": "CD-400",
+        "label_en": "CD-400 · Disability auxiliary COP",
+        "label_id": "CD-400 · COP bantu disabilitas",
+        "placement": "auxiliary",
+        "full_height": false,
+        "segment_led": "none",
+        "dot_matrix_led": "none",
+        "colored_lcd": "none",
+        "customized_size": true,
+        "en8170": "std",
+        "material": "Extruded stainless steel"
+      }
+    ],
+    "fobs": [
+      {
+        "code": "FOB340",
+        "label_en": "FOB 340 · Wall-mounted",
+        "label_id": "FOB 340 · Tempel dinding",
+        "installation": "Mounted on wall",
+        "segment_led": "std",
+        "dot_matrix_led": "opt",
+        "colored_lcd": false,
+        "customized_size": false,
+        "layouts": [
+          "one-for-one",
+          "one-for-two",
+          "separate-na"
+        ]
+      },
+      {
+        "code": "FOB310",
+        "label_en": "FOB 310 · Inserted in wall",
+        "label_id": "FOB 310 · Tanam dinding",
+        "installation": "Inserted in wall",
+        "segment_led": "std",
+        "dot_matrix_led": "opt",
+        "colored_lcd": true,
+        "customized_size": true,
+        "layouts": [
+          "one-for-one",
+          "one-for-two",
+          "separate"
+        ]
+      },
+      {
+        "code": "FOB310-SEP",
+        "label_en": "FOB 310 Separated · Inserted in jamb",
+        "label_id": "FOB 310 Terpisah · Tanam daun pintu",
+        "installation": "Inserted in jamb",
+        "segment_led": "std",
+        "dot_matrix_led": "opt",
+        "colored_lcd": true,
+        "customized_size": true,
+        "layouts": [
+          "one-for-one",
+          "one-for-two",
+          "separate"
+        ]
+      },
+      {
+        "code": "FOB650",
+        "label_en": "FOB 650 · Inserted in wall",
+        "label_id": "FOB 650 · Tanam dinding",
+        "installation": "Inserted in wall",
+        "segment_led": "std",
+        "dot_matrix_led": "opt",
+        "colored_lcd": true,
+        "customized_size": false,
+        "layouts": [
+          "one-for-one",
+          "one-for-two",
+          "separate-na"
+        ]
+      },
+      {
+        "code": "FOB700",
+        "label_en": "FOB 700 · Wall-mounted",
+        "label_id": "FOB 700 · Tempel dinding",
+        "installation": "Mounted on wall",
+        "segment_led": "std",
+        "dot_matrix_led": "opt",
+        "colored_lcd": true,
+        "customized_size": true,
+        "layouts": [
+          "one-for-one",
+          "one-for-two",
+          "separate"
+        ]
       }
     ],
     "displays": [
       {
         "code": "segment-led",
         "label_en": "Segment LED (Standard)",
-        "label_id": "LED Segmen (Standar)"
+        "label_id": "Segment LED (Standar)"
       },
       {
         "code": "dot-matrix",
@@ -700,363 +2251,2163 @@
         "label_id": "LED Dot-Matrix"
       },
       {
+        "code": "lcd-7",
+        "label_en": "7-inch Colored LCD",
+        "label_id": "LCD Berwarna 7 inci"
+      },
+      {
+        "code": "lcd-8",
+        "label_en": "8-inch Colored LCD",
+        "label_id": "LCD Berwarna 8 inci"
+      },
+      {
         "code": "lcd-10",
-        "label_en": "10\" Color TFT LCD",
-        "label_id": "LCD Warna TFT 10\""
+        "label_en": "10-inch Colored LCD",
+        "label_id": "LCD Berwarna 10 inci"
+      },
+      {
+        "code": "lcd-4.3",
+        "label_en": "4.3-inch Colored FOB LCD",
+        "label_id": "LCD FOB Berwarna 4.3 inci"
+      },
+      {
+        "code": "media-lcd",
+        "label_en": "Media LCD",
+        "label_id": "Media LCD"
       }
     ],
     "buttons": [
       {
         "code": "BC001",
-        "label_en": "BC001 Round Brushed SS (Braille)",
-        "label_id": "BC001 Bulat Brushed SS (Braille)"
+        "label_en": "BC001 · Round brushed stainless steel",
+        "label_id": "BC001 · Bulat stainless steel brushed",
+        "shape": "round",
+        "illumination": "White / optional colors",
+        "standard": true
       },
       {
         "code": "BS001",
-        "label_en": "BS001 Square Brushed SS (Braille)",
-        "label_id": "BS001 Kotak Brushed SS (Braille)"
+        "label_en": "BS001 · Square brushed stainless steel",
+        "label_id": "BS001 · Persegi stainless steel brushed",
+        "shape": "square",
+        "illumination": "White / optional colors",
+        "standard": false
       }
     ],
     "doors": [
       {
         "code": "CO-NARROW",
+        "label_en": "2-panel Center Opening",
+        "label_id": "Buka Tengah 2 Panel",
         "opening": "center",
-        "jamb": "narrow",
-        "label_en": "Center-Opening (Narrow Jamb)",
-        "label_id": "Buka Tengah (Jamb Ramping)"
+        "jamb": "stainless"
       },
       {
         "code": "CO-SPLAY",
-        "opening": "center",
-        "jamb": "splay",
-        "label_en": "Center-Opening (Splayed Jamb)",
-        "label_id": "Buka Tengah (Jamb Miring)"
+        "label_en": "2-panel Center Opening · Glass Splay",
+        "label_id": "Buka Tengah 2 Panel · Kaca Splay",
+        "opening": "center-glass",
+        "jamb": "stainless"
       },
       {
         "code": "SO-NARROW",
+        "label_en": "2-panel Side Opening",
+        "label_id": "Buka Sisi 2 Panel",
         "opening": "side",
-        "jamb": "narrow",
-        "label_en": "Side-Opening 2-Panel",
-        "label_id": "Buka Samping 2-Panel"
+        "jamb": "stainless"
+      }
+    ],
+    "hall_lanterns": [
+      {
+        "code": "DZD-1",
+        "label_en": "DZD-1 Hall Lantern",
+        "label_id": "Lentera Hall DZD-1",
+        "width_mm": 100,
+        "height_mm": 260,
+        "standard": true
+      },
+      {
+        "code": "DZD-2",
+        "label_en": "DZD-2 Hall Lantern",
+        "label_id": "Lentera Hall DZD-2",
+        "width_mm": 100,
+        "height_mm": 260,
+        "standard": true
+      },
+      {
+        "code": "DZD-3",
+        "label_en": "DZD-3 Hall Lantern",
+        "label_id": "Lentera Hall DZD-3",
+        "width_mm": 90,
+        "height_mm": 340,
+        "standard": true
+      }
+    ],
+    "handrail_colors": [
+      {
+        "name": "Black",
+        "label_id": "Hitam",
+        "swatch": "#17181a",
+        "standard": true
+      },
+      {
+        "name": "Dark Grey",
+        "label_id": "Abu Gelap",
+        "swatch": "#4b4e52",
+        "standard": false
+      },
+      {
+        "name": "Blue",
+        "label_id": "Biru",
+        "swatch": "#245c9c",
+        "standard": false
+      },
+      {
+        "name": "Green",
+        "label_id": "Hijau",
+        "swatch": "#2b7a4b",
+        "standard": false
+      },
+      {
+        "name": "Pink",
+        "label_id": "Merah Muda",
+        "swatch": "#d77e9b",
+        "standard": false
+      },
+      {
+        "name": "Red",
+        "label_id": "Merah",
+        "swatch": "#b6222a",
+        "standard": false
+      },
+      {
+        "name": "White",
+        "label_id": "Putih",
+        "swatch": "#ecece8",
+        "standard": false
       }
     ]
   },
-  "pass2_reserved_escalator_formulas": {
-    "note": "Deferred to Pass 2. Kept in canonical JSON so schema never breaks.",
-    "FES-302": {
-      "angle_deg": 30,
-      "aa_mm": 2195,
-      "bb_mm": 2449,
-      "cc_factor": 1.732,
-      "step_widths_mm": [
-        600,
-        800,
-        1000
+  "use_cases": {
+    "office": {
+      "id": "office",
+      "title": {
+        "en": "Office Tower",
+        "id": "Menara Kantor"
+      },
+      "pitch": {
+        "en": "Quiet, fast vertical transport for daily commuters — no rooftop plant room.",
+        "id": "Transportasi vertikal tenang dan cepat tanpa ruang mesin di atap."
+      },
+      "productCategory": "elevator",
+      "modelId": "M300",
+      "capacityId": "m300-1000",
+      "presetId": "JC-002",
+      "secondaryModelId": null,
+      "image": "/images/use-cases/office.webp",
+      "specs": [
+        {
+          "en": "M300 MRL · no machine room",
+          "id": "M300 MRL · tanpa ruang mesin"
+        },
+        {
+          "en": "13 people / 1,000 kg",
+          "id": "13 orang / 1.000 kg"
+        },
+        {
+          "en": "PM gearless · 30–60% less energy",
+          "id": "PM gearless · hemat 30–60%"
+        },
+        {
+          "en": "JC-002 mirror & Dark-Ti",
+          "id": "JC-002 cermin & Dark-Ti"
+        }
       ],
-      "outer_glass_mm": [
-        837,
-        1037,
-        1237
-      ]
-    },
-    "FES-352": {
-      "angle_deg": 35,
-      "aa_mm": 2229,
-      "bb_mm": 2510,
-      "cc_factor": 1.428,
-      "step_widths_mm": [
-        600,
-        800,
-        1000
+      "wardrobe": [
+        "#1f2a44",
+        "#2b2d33",
+        "#8b8d91",
+        "#d8c9b0",
+        "#5a4636"
       ],
-      "outer_glass_mm": [
-        837,
-        1037,
-        1237
-      ]
+      "focusTarget": "lobby"
     },
-    "FEH302": {
-      "angle_deg": 30,
-      "aa_mm": 2255,
-      "bb_mm": 2625,
-      "cc_factor": 1.732,
-      "upper_radius_mm": 1500,
-      "rise_max_m": 15
+    "mall": {
+      "id": "mall",
+      "title": {
+        "en": "Shopping Mall",
+        "id": "Pusat Perbelanjaan"
+      },
+      "pitch": {
+        "en": "High-traffic FES escalators with an optional HC-007 glass observation focal point.",
+        "id": "Eskalator FES lalu lintas tinggi dengan opsi lift observasi kaca HC-007."
+      },
+      "productCategory": "escalator",
+      "modelId": "FES-302",
+      "capacityId": "hc007-1000",
+      "presetId": "HC-007",
+      "secondaryModelId": "HC-007",
+      "image": "/images/use-cases/mall.webp",
+      "specs": [
+        {
+          "en": "FES-302 · 30° commercial",
+          "id": "FES-302 · komersial 30°"
+        },
+        {
+          "en": "1,000 mm step width",
+          "id": "Lebar pijakan 1.000 mm"
+        },
+        {
+          "en": "Up to 8.3 m rise",
+          "id": "Naik hingga 8,3 m"
+        },
+        {
+          "en": "HC-007 observation option",
+          "id": "Opsi observasi HC-007"
+        }
+      ],
+      "wardrobe": [
+        "#c8b8a4",
+        "#3f4a5a",
+        "#e6ddd0",
+        "#7d6b5d",
+        "#2d2a28"
+      ],
+      "focusTarget": "esc-hero"
+    },
+    "hospital": {
+      "id": "hospital",
+      "title": {
+        "en": "Hospital",
+        "id": "Rumah Sakit"
+      },
+      "pitch": {
+        "en": "Wide sanitary cabins sized for beds, stretchers and care teams.",
+        "id": "Kabin higienis luas untuk ranjang, tandu, dan tim medis."
+      },
+      "productCategory": "elevator",
+      "modelId": "M670",
+      "capacityId": "m670-1600-bed",
+      "presetId": "JC-003B",
+      "secondaryModelId": null,
+      "image": "/images/use-cases/hospital.webp",
+      "specs": [
+        {
+          "en": "M670 Mini-MR · bed capacity",
+          "id": "M670 Mini-MR · kapasitas ranjang"
+        },
+        {
+          "en": "21 people / 1,600 kg",
+          "id": "21 orang / 1.600 kg"
+        },
+        {
+          "en": "JC-003B hairline steel",
+          "id": "JC-003B baja hairline"
+        },
+        {
+          "en": "EN 81-70 accessible",
+          "id": "Aksesibel EN 81-70"
+        }
+      ],
+      "wardrobe": [
+        "#1f7a78",
+        "#2b8a87",
+        "#d7e3e2",
+        "#41556b",
+        "#8aa6a3"
+      ],
+      "focusTarget": "lobby"
+    },
+    "hotel": {
+      "id": "hotel",
+      "title": {
+        "en": "5-Star Hotel",
+        "id": "Hotel Bintang 5"
+      },
+      "pitch": {
+        "en": "Walnut and mirror interiors with silent PM gearless rides.",
+        "id": "Interior walnut dan cermin dengan perjalanan PM gearless yang senyap."
+      },
+      "productCategory": "elevator",
+      "modelId": "M670",
+      "capacityId": "m670-1000",
+      "presetId": "JH-001",
+      "secondaryModelId": null,
+      "image": "/images/use-cases/hotel.webp",
+      "specs": [
+        {
+          "en": "M670 Mini-MR",
+          "id": "M670 Mini-MR"
+        },
+        {
+          "en": "JH-001 walnut & mirror",
+          "id": "JH-001 walnut & cermin"
+        },
+        {
+          "en": "13 people / 1,000 kg",
+          "id": "13 orang / 1.000 kg"
+        },
+        {
+          "en": "Whisper 52 dB",
+          "id": "Senyap 52 dB"
+        }
+      ],
+      "wardrobe": [
+        "#b6895b",
+        "#4a5568",
+        "#e8dccb",
+        "#6b4f3a",
+        "#22252a"
+      ],
+      "focusTarget": "lobby"
+    },
+    "transit": {
+      "id": "transit",
+      "title": {
+        "en": "Airport & Transit",
+        "id": "Bandara & Transit"
+      },
+      "pitch": {
+        "en": "FEH20 high-rise heavy-duty escalators and FEW horizontal moving walks.",
+        "id": "Eskalator heavy-duty FEH20 high-rise dan moving walk horizontal FEW."
+      },
+      "productCategory": "escalator",
+      "modelId": "FEH20",
+      "capacityId": "m300-1000",
+      "presetId": "FEB-302",
+      "secondaryModelId": "FEW",
+      "image": "/images/use-cases/transit.webp",
+      "specs": [
+        {
+          "en": "FEH20 · up to 50 m rise",
+          "id": "FEH20 · naik hingga 50 m"
+        },
+        {
+          "en": "FEW · 20–120 m walk",
+          "id": "FEW · jalan 20–120 m"
+        },
+        {
+          "en": "Weatherproof · 0.65 m/s",
+          "id": "Tahan cuaca · 0,65 m/s"
+        },
+        {
+          "en": "EN 115-1:2017",
+          "id": "EN 115-1:2017"
+        }
+      ],
+      "wardrobe": [
+        "#9aa7b2",
+        "#2f3b46",
+        "#e5e8ea",
+        "#c9a227",
+        "#61707c"
+      ],
+      "focusTarget": "esc-hero"
+    },
+    "cargo": {
+      "id": "cargo",
+      "title": {
+        "en": "Logistics & Cargo",
+        "id": "Logistik & Kargo"
+      },
+      "pitch": {
+        "en": "A100 heavy-duty freight lift up to 5,000 kg with reinforced steel platform.",
+        "id": "Lift barang heavy-duty A100 hingga 5.000 kg dengan platform baja diperkuat."
+      },
+      "productCategory": "cargo",
+      "modelId": "A100",
+      "capacityId": "a100-5000",
+      "presetId": "STD-DEEP",
+      "secondaryModelId": null,
+      "image": "/images/use-cases/cargo.webp",
+      "specs": [
+        {
+          "en": "A100 · up to 5,000 kg",
+          "id": "A100 · hingga 5.000 kg"
+        },
+        {
+          "en": "Heavy-duty PM gearless",
+          "id": "PM gearless heavy-duty"
+        },
+        {
+          "en": "Ribbed steel + bumper rails",
+          "id": "Baja berusuk + rel penahan"
+        },
+        {
+          "en": "Checked metal / rubber floor",
+          "id": "Lantai logam / karet"
+        }
+      ],
+      "wardrobe": [
+        "#d9a400",
+        "#3a3d42",
+        "#8e9296",
+        "#22252a",
+        "#c8ccd0"
+      ],
+      "focusTarget": "lobby"
     }
   },
-  "pass2_escalator_models": [
+  "escalator_models": [
     {
+      "speed_ms": 0.5,
+      "speed_options_ms": [
+        0.5
+      ],
+      "power_supply": "AC 3 phase, 5 wire, 50Hz / 60Hz",
+      "installation": "Indoor / Outdoor",
+      "standard_ref": "EN 115-1:2017",
       "id": "FES-302",
       "name": "FES-302",
-      "series_en": "Commercial Escalator · 30°",
-      "series_id": "Eskalator Komersial · 30°",
-      "duty_en": "Commercial / retail / office podium",
-      "duty_id": "Komersial / ritel / podium perkantoran",
+      "family": "FES",
+      "category": "escalator",
+      "series_en": "FES Commercial Escalator",
+      "series_id": "Eskalator Komersial FES",
       "angle_deg": 30,
+      "step_widths_mm": [
+        600,
+        800,
+        1000
+      ],
+      "horizontal_run_mm": [
+        800,
+        1200
+      ],
+      "rise_min_m": 2,
+      "rise_max_m": 8.3,
       "aa_mm": 2195,
       "bb_mm": 2449,
       "cc_factor": 1.732,
-      "step_widths_mm": [600, 800, 1000],
-      "outer_glass_mm": [837, 1037, 1237],
-      "rise_default_mm": 4500,
-      "rise_min_mm": 3000,
-      "rise_max_mm": 9000,
-      "speed_ms": 0.5,
-      "controller": "E-CON",
-      "standard_refs": "EN 115-1 · SNI 03-6573:2001 · Permenaker 6/2017"
+      "outer_widths": {
+        "600": {
+          "B": 837,
+          "C": 1145,
+          "D": 1200,
+          "E": 1720
+        },
+        "800": {
+          "B": 1037,
+          "C": 1345,
+          "D": 1400,
+          "E": 1920
+        },
+        "1000": {
+          "B": 1237,
+          "C": 1545,
+          "D": 1600,
+          "E": 2120
+        }
+      },
+      "reaction_note": "R1=3.35L+15.5, R2=3.35L+10 (no support); with one support R1=3.35L2+11.5, R2=3.35L1+4.5, R3=3.35L+3.5 (600 mm)."
     },
     {
+      "speed_ms": 0.5,
+      "speed_options_ms": [
+        0.5
+      ],
+      "power_supply": "AC 3 phase, 5 wire, 50Hz / 60Hz",
+      "installation": "Indoor / Outdoor",
+      "standard_ref": "EN 115-1:2017",
       "id": "FES-352",
       "name": "FES-352",
-      "series_en": "Commercial Escalator · 35°",
-      "series_id": "Eskalator Komersial · 35°",
-      "duty_en": "Compact-footprint retail & transit mezzanine",
-      "duty_id": "Ritel & mezanim transit berjejak ringkas",
+      "family": "FES",
+      "category": "escalator",
+      "series_en": "FES Commercial Escalator",
+      "series_id": "Eskalator Komersial FES",
       "angle_deg": 35,
+      "step_widths_mm": [
+        600,
+        800,
+        1000
+      ],
+      "horizontal_run_mm": [
+        800,
+        1200
+      ],
+      "rise_min_m": 2,
+      "rise_max_m": 6,
       "aa_mm": 2229,
       "bb_mm": 2510,
       "cc_factor": 1.428,
-      "step_widths_mm": [600, 800, 1000],
-      "outer_glass_mm": [837, 1037, 1237],
-      "rise_default_mm": 4500,
-      "rise_min_mm": 3000,
-      "rise_max_mm": 9000,
-      "speed_ms": 0.5,
-      "controller": "E-CON",
-      "standard_refs": "EN 115-1 · SNI 03-6573:2001 · Permenaker 6/2017"
+      "outer_widths": {
+        "600": {
+          "B": 837,
+          "C": 1145,
+          "D": 1200,
+          "E": 1720
+        },
+        "800": {
+          "B": 1037,
+          "C": 1345,
+          "D": 1400,
+          "E": 1920
+        },
+        "1000": {
+          "B": 1237,
+          "C": 1545,
+          "D": 1600,
+          "E": 2120
+        }
+      },
+      "reaction_note": "R1=3.35L+15.5, R2=3.35L+10 (no support); with one support R1=3.35L2+11.5, R2=3.35L1+4.5, R3=3.35L+3.5 (600 mm)."
     },
     {
+      "speed_ms": 0.5,
+      "speed_options_ms": [
+        0.5
+      ],
+      "power_supply": "AC 3 phase, 5 wire, 50Hz / 60Hz",
+      "installation": "Indoor / Outdoor",
+      "standard_ref": "EN 115-1:2017",
+      "id": "FES-303",
+      "name": "FES-303",
+      "family": "FES",
+      "category": "escalator",
+      "series_en": "FES Commercial Escalator",
+      "series_id": "Eskalator Komersial FES",
+      "angle_deg": 30,
+      "step_widths_mm": [
+        600,
+        800,
+        1000
+      ],
+      "horizontal_run_mm": [
+        800,
+        1200
+      ],
+      "rise_min_m": 2,
+      "rise_max_m": 8.3,
+      "aa_mm": 2595,
+      "bb_mm": 2964,
+      "cc_factor": 1.732,
+      "outer_widths": {
+        "600": {
+          "B": 837,
+          "C": 1145,
+          "D": 1200,
+          "E": 1720
+        },
+        "800": {
+          "B": 1037,
+          "C": 1345,
+          "D": 1400,
+          "E": 1920
+        },
+        "1000": {
+          "B": 1237,
+          "C": 1545,
+          "D": 1600,
+          "E": 2120
+        }
+      },
+      "reaction_note": "R1=3.35L+15.5, R2=3.35L+10 (no support); with one support R1=3.35L2+11.5, R2=3.35L1+4.5, R3=3.35L+3.5 (600 mm)."
+    },
+    {
+      "speed_ms": 0.5,
+      "speed_options_ms": [
+        0.5
+      ],
+      "power_supply": "AC 3 phase, 5 wire, 50Hz / 60Hz",
+      "installation": "Indoor / Outdoor",
+      "standard_ref": "EN 115-1:2017",
       "id": "FEH302",
       "name": "FEH302",
-      "series_en": "Heavy-Duty Transit Escalator · 30°",
-      "series_id": "Eskalator Transit Tugas Berat · 30°",
-      "duty_en": "High-traffic transit, stations & airports",
-      "duty_id": "Transit padat, stasiun & bandara",
+      "family": "FEH",
+      "category": "escalator",
+      "series_en": "FEH Public Service Escalator",
+      "series_id": "Eskalator Layanan Publik FEH",
       "angle_deg": 30,
+      "upper_radius_mm": [
+        1500,
+        2700
+      ],
+      "step_widths_mm": [
+        600,
+        800,
+        1000
+      ],
+      "horizontal_run_mm": [
+        800,
+        1000,
+        1200
+      ],
+      "rise_min_m": 2,
+      "rise_max_m": 15,
       "aa_mm": 2255,
       "bb_mm": 2625,
       "cc_factor": 1.732,
-      "upper_radius_mm": 1500,
-      "step_widths_mm": [600, 800, 1000],
-      "outer_glass_mm": [837, 1037, 1237],
-      "rise_default_mm": 4500,
-      "rise_min_mm": 3000,
-      "rise_max_mm": 9000,
-      "rated_rise_max_m": 15,
+      "outer_widths": {
+        "600": {
+          "B": 910,
+          "C": 1195,
+          "D": 1270,
+          "E": 1790
+        },
+        "800": {
+          "B": 1110,
+          "C": 1395,
+          "D": 1470,
+          "E": 1990
+        },
+        "1000": {
+          "B": 1310,
+          "C": 1595,
+          "D": 1670,
+          "E": 2190
+        }
+      },
+      "outer_widths_vertical": {
+        "600": {
+          "B": 837,
+          "C": 1195,
+          "D": 1270,
+          "E": 1790
+        },
+        "800": {
+          "B": 1037,
+          "C": 1395,
+          "D": 1470,
+          "E": 1990
+        },
+        "1000": {
+          "B": 1237,
+          "C": 1595,
+          "D": 1670,
+          "E": 2190
+        }
+      },
+      "reaction_note": "R1=4.05L+16.3, R2=4.05L+8.5 (600, no support); one support R1=4.05L2+14, R2=4.05L1+7, R3=4.2L+10."
+    },
+    {
       "speed_ms": 0.5,
-      "controller": "E-CON",
-      "standard_refs": "EN 115-1 · SNI 03-6573:2001 · Permenaker 6/2017"
+      "speed_options_ms": [
+        0.5
+      ],
+      "power_supply": "AC 3 phase, 5 wire, 50Hz / 60Hz",
+      "installation": "Indoor / Outdoor",
+      "standard_ref": "EN 115-1:2017",
+      "id": "FEH303",
+      "name": "FEH303",
+      "family": "FEH",
+      "category": "escalator",
+      "series_en": "FEH Public Service Escalator",
+      "series_id": "Eskalator Layanan Publik FEH",
+      "angle_deg": 30,
+      "upper_radius_mm": [
+        1500,
+        2700
+      ],
+      "step_widths_mm": [
+        600,
+        800,
+        1000
+      ],
+      "horizontal_run_mm": [
+        800,
+        1000,
+        1200
+      ],
+      "rise_min_m": 2,
+      "rise_max_m": 15,
+      "aa_mm": 2655,
+      "bb_mm": 3025,
+      "cc_factor": 1.732,
+      "outer_widths": {
+        "600": {
+          "B": 910,
+          "C": 1195,
+          "D": 1270,
+          "E": 1790
+        },
+        "800": {
+          "B": 1110,
+          "C": 1395,
+          "D": 1470,
+          "E": 1990
+        },
+        "1000": {
+          "B": 1310,
+          "C": 1595,
+          "D": 1670,
+          "E": 2190
+        }
+      },
+      "outer_widths_vertical": {
+        "600": {
+          "B": 837,
+          "C": 1195,
+          "D": 1270,
+          "E": 1790
+        },
+        "800": {
+          "B": 1037,
+          "C": 1395,
+          "D": 1470,
+          "E": 1990
+        },
+        "1000": {
+          "B": 1237,
+          "C": 1595,
+          "D": 1670,
+          "E": 2190
+        }
+      },
+      "reaction_note": "R1=4.05L+16.3, R2=4.05L+8.5 (600, no support); one support R1=4.05L2+14, R2=4.05L1+7, R3=4.2L+10."
+    },
+    {
+      "speed_ms": 0.5,
+      "speed_options_ms": [
+        0.5
+      ],
+      "power_supply": "AC 3 phase, 5 wire, 50Hz / 60Hz",
+      "installation": "Indoor / Outdoor",
+      "standard_ref": "EN 115-1:2017",
+      "id": "FEH352",
+      "name": "FEH352",
+      "family": "FEH",
+      "category": "escalator",
+      "series_en": "FEH Public Service Escalator",
+      "series_id": "Eskalator Layanan Publik FEH",
+      "angle_deg": 35,
+      "upper_radius_mm": [
+        1500,
+        2700
+      ],
+      "step_widths_mm": [
+        600,
+        800,
+        1000
+      ],
+      "horizontal_run_mm": [
+        800,
+        1000,
+        1200
+      ],
+      "rise_min_m": 2,
+      "rise_max_m": 15,
+      "aa_mm": 2290,
+      "bb_mm": 2709,
+      "cc_factor": 1.428,
+      "outer_widths": {
+        "600": {
+          "B": 910,
+          "C": 1195,
+          "D": 1270,
+          "E": 1790
+        },
+        "800": {
+          "B": 1110,
+          "C": 1395,
+          "D": 1470,
+          "E": 1990
+        },
+        "1000": {
+          "B": 1310,
+          "C": 1595,
+          "D": 1670,
+          "E": 2190
+        }
+      },
+      "outer_widths_vertical": {
+        "600": {
+          "B": 837,
+          "C": 1195,
+          "D": 1270,
+          "E": 1790
+        },
+        "800": {
+          "B": 1037,
+          "C": 1395,
+          "D": 1470,
+          "E": 1990
+        },
+        "1000": {
+          "B": 1237,
+          "C": 1595,
+          "D": 1670,
+          "E": 2190
+        }
+      },
+      "reaction_note": "R1=4.05L+16.3, R2=4.05L+8.5 (600, no support); one support R1=4.05L2+14, R2=4.05L1+7, R3=4.2L+10."
+    },
+    {
+      "speed_ms": 0.5,
+      "speed_options_ms": [
+        0.5,
+        0.65
+      ],
+      "power_supply": "AC 3 phase, 5 wire, 50Hz / 60Hz",
+      "installation": "Indoor / Outdoor",
+      "standard_ref": "EN 115-1:2017",
+      "id": "FEH20",
+      "name": "FEH20",
+      "family": "FEH20",
+      "category": "escalator",
+      "series_en": "FEH20 High-Rise Public Service Escalator",
+      "series_id": "Eskalator Layanan Publik High-Rise FEH20",
+      "angle_deg": 30,
+      "upper_radius_mm": [
+        2700,
+        4000
+      ],
+      "step_widths_mm": [
+        600,
+        800,
+        1000
+      ],
+      "horizontal_run_mm": [
+        1200,
+        1600
+      ],
+      "rise_min_m": 3,
+      "rise_max_m": 50,
+      "aa_mm": 3095,
+      "bb_mm": 3535,
+      "cc_factor": 1.732,
+      "outer_widths": {
+        "600": {
+          "B": 950,
+          "C": 1343,
+          "D": 1410,
+          "E": 1840
+        },
+        "800": {
+          "B": 1150,
+          "C": 1543,
+          "D": 1610,
+          "E": 2040
+        },
+        "1000": {
+          "B": 1350,
+          "C": 1743,
+          "D": 1810,
+          "E": 2240
+        }
+      },
+      "roller_diameter_mm": 100,
+      "roller_position": "Outside the chain link",
+      "reaction_note": "One support 1000 mm: R1=5.5L2+17.2, R2=5.5L1+8.3, R3=7.5L+11.3; supports spaced <15 m."
+    },
+    {
+      "speed_ms": 0.5,
+      "speed_options_ms": [
+        0.5
+      ],
+      "power_supply": "AC 3 phase, 5 wire, 50Hz / 60Hz",
+      "installation": "Indoor / Outdoor",
+      "standard_ref": "EN 115-1:2017",
+      "id": "FET10",
+      "name": "FET10",
+      "family": "FET",
+      "category": "conveyor",
+      "series_en": "FET Inclined Passenger Conveyor",
+      "series_id": "Konveyor Penumpang Miring FET",
+      "angle_deg": 10,
+      "inclination_deg": [
+        10,
+        11,
+        12
+      ],
+      "pallet_widths_mm": [
+        800,
+        1000
+      ],
+      "step_widths_mm": [
+        800,
+        1000
+      ],
+      "horizontal_run_mm": [
+        400
+      ],
+      "rise_min_m": 2,
+      "rise_max_m": 8.3,
+      "aa_mm": 2650,
+      "bb_mm": 0,
+      "cc_factor": 5.671,
+      "outer_widths": {
+        "800": {
+          "B": 1037,
+          "C": 1345,
+          "D": 1400,
+          "E": 1920
+        },
+        "1000": {
+          "B": 1237,
+          "C": 1545,
+          "D": 1600,
+          "E": 2120
+        },
+        "1200": {
+          "B": 1437,
+          "C": 1795,
+          "D": 1870,
+          "E": 2120
+        },
+        "1400": {
+          "B": 1637,
+          "C": 1995,
+          "D": 2070,
+          "E": 2320
+        }
+      },
+      "reaction_note": "One support: 800 R1=3.45L2+12.5, R2=3.45L1+4, R3=4L+14.5; 1000 R1=3.85L2+14, R2=3.85L1+4.5, R3=4.5L+15.5; L1/L2 ≤ 10 m."
+    },
+    {
+      "speed_ms": 0.5,
+      "speed_options_ms": [
+        0.5
+      ],
+      "power_supply": "AC 3 phase, 5 wire, 50Hz / 60Hz",
+      "installation": "Indoor / Outdoor",
+      "standard_ref": "EN 115-1:2017",
+      "id": "FET12",
+      "name": "FET12",
+      "family": "FET",
+      "category": "conveyor",
+      "series_en": "FET Inclined Passenger Conveyor",
+      "series_id": "Konveyor Penumpang Miring FET",
+      "angle_deg": 12,
+      "inclination_deg": [
+        10,
+        11,
+        12
+      ],
+      "pallet_widths_mm": [
+        800,
+        1000
+      ],
+      "step_widths_mm": [
+        800,
+        1000
+      ],
+      "horizontal_run_mm": [
+        400
+      ],
+      "rise_min_m": 2,
+      "rise_max_m": 8.3,
+      "aa_mm": 2475,
+      "bb_mm": 0,
+      "cc_factor": 4.705,
+      "outer_widths": {
+        "800": {
+          "B": 1037,
+          "C": 1345,
+          "D": 1400,
+          "E": 1920
+        },
+        "1000": {
+          "B": 1237,
+          "C": 1545,
+          "D": 1600,
+          "E": 2120
+        },
+        "1200": {
+          "B": 1437,
+          "C": 1795,
+          "D": 1870,
+          "E": 2120
+        },
+        "1400": {
+          "B": 1637,
+          "C": 1995,
+          "D": 2070,
+          "E": 2320
+        }
+      },
+      "reaction_note": "One support: 800 R1=3.45L2+12.5, R2=3.45L1+4, R3=4L+14.5; 1000 R1=3.85L2+14, R2=3.85L1+4.5, R3=4.5L+15.5; L1/L2 ≤ 10 m."
+    },
+    {
+      "speed_ms": 0.5,
+      "speed_options_ms": [
+        0.5
+      ],
+      "power_supply": "AC 3 phase, 5 wire, 50Hz / 60Hz",
+      "installation": "Indoor / Outdoor",
+      "standard_ref": "EN 115-1:2017",
+      "id": "FEF10",
+      "name": "FEF10",
+      "family": "FEF",
+      "category": "conveyor",
+      "series_en": "FEF Inclined Passenger Conveyor",
+      "series_id": "Konveyor Penumpang Miring FEF",
+      "angle_deg": 10,
+      "inclination_deg": [
+        10,
+        11,
+        12
+      ],
+      "pallet_widths_mm": [
+        800,
+        1000
+      ],
+      "step_widths_mm": [
+        800,
+        1000
+      ],
+      "horizontal_run_mm": [
+        400
+      ],
+      "rise_min_m": 2,
+      "rise_max_m": 8.3,
+      "aa_mm": 3945,
+      "bb_mm": 0,
+      "cc_factor": 5.671,
+      "outer_widths": {
+        "800": {
+          "B": 1037,
+          "C": 1345,
+          "D": 1400,
+          "E": 1920
+        },
+        "1000": {
+          "B": 1237,
+          "C": 1545,
+          "D": 1600,
+          "E": 2120
+        },
+        "1200": {
+          "B": 1437,
+          "C": 1795,
+          "D": 1870,
+          "E": 2120
+        },
+        "1400": {
+          "B": 1637,
+          "C": 1995,
+          "D": 2070,
+          "E": 2320
+        }
+      },
+      "reaction_note": "One support: 800 R1=3.45L2+12.5, R2=3.45L1+4, R3=4L+14.5; 1000 R1=3.85L2+14, R2=3.85L1+4.5, R3=4.5L+15.5; L1/L2 ≤ 10 m."
+    },
+    {
+      "speed_ms": 0.5,
+      "speed_options_ms": [
+        0.5
+      ],
+      "power_supply": "AC 3 phase, 5 wire, 50Hz / 60Hz",
+      "installation": "Indoor / Outdoor",
+      "standard_ref": "EN 115-1:2017",
+      "id": "FEF12",
+      "name": "FEF12",
+      "family": "FEF",
+      "category": "conveyor",
+      "series_en": "FEF Inclined Passenger Conveyor",
+      "series_id": "Konveyor Penumpang Miring FEF",
+      "angle_deg": 12,
+      "inclination_deg": [
+        10,
+        11,
+        12
+      ],
+      "pallet_widths_mm": [
+        800,
+        1000
+      ],
+      "step_widths_mm": [
+        800,
+        1000
+      ],
+      "horizontal_run_mm": [
+        400
+      ],
+      "rise_min_m": 2,
+      "rise_max_m": 8.3,
+      "aa_mm": 3595,
+      "bb_mm": 0,
+      "cc_factor": 4.705,
+      "outer_widths": {
+        "800": {
+          "B": 1037,
+          "C": 1345,
+          "D": 1400,
+          "E": 1920
+        },
+        "1000": {
+          "B": 1237,
+          "C": 1545,
+          "D": 1600,
+          "E": 2120
+        },
+        "1200": {
+          "B": 1437,
+          "C": 1795,
+          "D": 1870,
+          "E": 2120
+        },
+        "1400": {
+          "B": 1637,
+          "C": 1995,
+          "D": 2070,
+          "E": 2320
+        }
+      },
+      "reaction_note": "One support: 800 R1=3.45L2+12.5, R2=3.45L1+4, R3=4L+14.5; 1000 R1=3.85L2+14, R2=3.85L1+4.5, R3=4.5L+15.5; L1/L2 ≤ 10 m."
+    },
+    {
+      "speed_ms": 0.5,
+      "speed_options_ms": [
+        0.5
+      ],
+      "power_supply": "AC 3 phase, 5 wire, 50Hz / 60Hz",
+      "installation": "Indoor / Outdoor",
+      "standard_ref": "EN 115-1:2017",
+      "id": "FEW",
+      "name": "FEW",
+      "family": "FEW",
+      "category": "conveyor",
+      "series_en": "FEW Horizontal Moving Walk",
+      "series_id": "Lift Jalan Horizontal FEW",
+      "angle_deg": 0,
+      "inclination_deg": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "pallet_widths_mm": [
+        1000,
+        1200,
+        1400
+      ],
+      "step_widths_mm": [
+        1000,
+        1200,
+        1400
+      ],
+      "horizontal_run_mm": [
+        0
+      ],
+      "rise_min_m": 0,
+      "rise_max_m": 0,
+      "length_min_m": 20,
+      "length_max_m": 120,
+      "aa_mm": 0,
+      "bb_mm": 0,
+      "cc_factor": 1,
+      "outer_widths": {
+        "1000": {
+          "B": 1310,
+          "C": 1595,
+          "D": 1670,
+          "E": 1840
+        },
+        "1200": {
+          "B": 1510,
+          "C": 1795,
+          "D": 1870,
+          "E": 2040
+        },
+        "1400": {
+          "B": 1710,
+          "C": 1995,
+          "D": 2070,
+          "E": 2240
+        }
+      },
+      "reaction_note": "R1 55/64/73 kN, R2 53/61/69 kN, R3 90/110/125 kN, R4 5 kN for 1000/1200/1400 mm."
+    },
+    {
+      "speed_ms": 0.5,
+      "speed_options_ms": [
+        0.5
+      ],
+      "power_supply": "AC 3 phase, 5 wire, 50Hz / 60Hz",
+      "installation": "Indoor / Outdoor",
+      "standard_ref": "EN 115-1:2017",
+      "id": "FEB-302",
+      "name": "FEB-302",
+      "family": "FEB",
+      "category": "conveyor",
+      "series_en": "FEB Trolley Conveyor",
+      "series_id": "Konveyor Troli FEB",
+      "angle_deg": 30,
+      "step_widths_mm": [
+        600,
+        800,
+        1000
+      ],
+      "pallet_widths_mm": [
+        600,
+        800,
+        1000
+      ],
+      "horizontal_run_mm": [
+        800
+      ],
+      "rise_min_m": 2,
+      "rise_max_m": 7.5,
+      "aa_mm": 2195,
+      "bb_mm": 2449,
+      "cc_factor": 1.732,
+      "outer_widths": {
+        "600": {
+          "B": 837,
+          "C": 1145,
+          "D": 1200,
+          "E": 1720
+        },
+        "800": {
+          "B": 1037,
+          "C": 1345,
+          "D": 1400,
+          "E": 1920
+        },
+        "1000": {
+          "B": 1237,
+          "C": 1545,
+          "D": 1600,
+          "E": 2120
+        }
+      },
+      "reaction_note": "R1=3.35L+15.5, R2=3.35L+10 (no support); one support R1=3.35L2+11.5, R2=3.35L1+4.5, R3=3.35L+3.5. Not compliant with EN 115.",
+      "en115_compliant": false
     }
   ],
-  "pass2_hotspots": [
+  "escalator_features": [
+    {
+      "no": 1,
+      "name_en": "Stop button",
+      "name_id": "Tombol stop",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 2,
+      "name_en": "Key switch",
+      "name_id": "Saklar kunci",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 3,
+      "name_en": "Handrail entrance contact",
+      "name_id": "Kontak pintu handrail",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 4,
+      "name_en": "Pallet/Step-chain broken contact",
+      "name_id": "Kontak rantai pallet/tangga putus",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 5,
+      "name_en": "Pallet/Step sag contact",
+      "name_id": "Kontak pallet/tangga melendut",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 6,
+      "name_en": "Phase monitor",
+      "name_id": "Monitor fasa",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 7,
+      "name_en": "Zinc steel flying wheel cover",
+      "name_id": "Pelindung roda terbang baja galvanis",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 8,
+      "name_en": "Pallet/Step reversing fences",
+      "name_id": "Pagar pembalik pallet/tangga",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 9,
+      "name_en": "Motor overload",
+      "name_id": "Proteksi beban lebih motor",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 10,
+      "name_en": "Motor overheat",
+      "name_id": "Proteksi panas lebih motor",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 11,
+      "name_en": "Comb contact",
+      "name_id": "Kontak sisir",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 12,
+      "name_en": "Maintenance interlock",
+      "name_id": "Interlock perawatan",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 13,
+      "name_en": "Alarm buzzer",
+      "name_id": "Buzzer alarm",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 14,
+      "name_en": "Overspeed & unintended reversal monitor",
+      "name_id": "Monitor kecepatan lebih & pembalikan tak diinginkan",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 15,
+      "name_en": "Handrail anti-static roller",
+      "name_id": "Roller anti-statis handrail",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 16,
+      "name_en": "Pallet/Step anti-static brush",
+      "name_id": "Sikat anti-statis pallet/tangga",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 17,
+      "name_en": "Service brake release contact",
+      "name_id": "Kontak rilis rem servis",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 18,
+      "name_en": "Soft stop",
+      "name_id": "Soft stop",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 19,
+      "name_en": "Handrail speed monitor",
+      "name_id": "Monitor kecepatan handrail",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 20,
+      "name_en": "Switchboard/power box",
+      "name_id": "Panel saklar/kotak daya",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 21,
+      "name_en": "Landing plate switch",
+      "name_id": "Saklar pelat pendarat",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 22,
+      "name_en": "Alarm for stop distance overrun",
+      "name_id": "Alarm jarak berhenti berlebih",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 23,
+      "name_en": "Pallet/Step missing contact",
+      "name_id": "Kontak pallet/tangga hilang",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 24,
+      "name_en": "Auto lubrication system (with oil collector)",
+      "name_id": "Sistem pelumasan otomatis (dengan penampung oli)",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 25,
+      "name_en": "LCD fault display (on the outer decking)",
+      "name_id": "Display gangguan LCD (pada dek luar)",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 26,
+      "name_en": "Earth leakage circuit-breaker for illumination circuit",
+      "name_id": "Pemutus arus bocor untuk sirkuit penerangan",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 27,
+      "name_en": "Fire interface (110V)",
+      "name_id": "Antarmuka kebakaran (110V)",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "●",
+      "FEW": "●"
+    },
+    {
+      "no": 28,
+      "name_en": "Step upthrust contact",
+      "name_id": "Kontak dorong atas tangga",
+      "FES": "●",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "X",
+      "FEW": "X"
+    },
+    {
+      "no": 29,
+      "name_en": "Safety brake on main shaft",
+      "name_id": "Rem keselamatan poros utama",
+      "FES": "○",
+      "FEH": "●",
+      "FEH20": "●",
+      "FET_FEF": "○",
+      "FEW": "○"
+    },
+    {
+      "no": 30,
+      "name_en": "Additional emergency stop device",
+      "name_id": "Perangkat stop darurat tambahan",
+      "FES": "○",
+      "FEH": "○",
+      "FEH20": "○",
+      "FET_FEF": "●",
+      "FEW": "○"
+    },
+    {
+      "no": 31,
+      "name_en": "Skirting contact",
+      "name_id": "Kontak skirting",
+      "FES": "○",
+      "FEH": "○",
+      "FEH20": "○",
+      "FET_FEF": "X",
+      "FEW": "○"
+    },
+    {
+      "no": 32,
+      "name_en": "Pallet/Step gap illumination",
+      "name_id": "Penerangan celah pallet/tangga",
+      "FES": "○",
+      "FEH": "○",
+      "FEH20": "○",
+      "FET_FEF": "○",
+      "FEW": "○"
+    },
+    {
+      "no": 33,
+      "name_en": "Broken drive-chain contact",
+      "name_id": "Kontak rantai penggerak putus",
+      "FES": "○",
+      "FEH": "○",
+      "FEH20": "○",
+      "FET_FEF": "○",
+      "FEW": "○"
+    },
+    {
+      "no": 34,
+      "name_en": "4 dry contacts for remote monitoring",
+      "name_id": "4 kontak kering untuk pemantauan jarak jauh",
+      "FES": "○",
+      "FEH": "○",
+      "FEH20": "○",
+      "FET_FEF": "○",
+      "FEW": "○"
+    },
+    {
+      "no": 35,
+      "name_en": "Skirting lighting",
+      "name_id": "Penerangan skirting",
+      "FES": "○",
+      "FEH": "○",
+      "FEH20": "○",
+      "FET_FEF": "○",
+      "FEW": "○"
+    },
+    {
+      "no": 36,
+      "name_en": "LED comb lighting",
+      "name_id": "Penerangan sisir LED",
+      "FES": "○",
+      "FEH": "○",
+      "FEH20": "○",
+      "FET_FEF": "○",
+      "FEW": "○"
+    },
+    {
+      "no": 37,
+      "name_en": "Balustrade lighting",
+      "name_id": "Penerangan balustrade",
+      "FES": "○",
+      "FEH": "○",
+      "FEH20": "○",
+      "FET_FEF": "○",
+      "FEW": "○"
+    },
+    {
+      "no": 38,
+      "name_en": "LED traffic light",
+      "name_id": "Lampu lalu lintas LED",
+      "FES": "○",
+      "FEH": "○",
+      "FEH20": "○",
+      "FET_FEF": "○",
+      "FEW": "○"
+    },
+    {
+      "no": 39,
+      "name_en": "Machine room lighting",
+      "name_id": "Penerangan ruang mesin",
+      "FES": "○",
+      "FEH": "○",
+      "FEH20": "○",
+      "FET_FEF": "○",
+      "FEW": "○"
+    },
+    {
+      "no": 40,
+      "name_en": "Cable connector for divided pieces",
+      "name_id": "Konektor kabel untuk bagian terpisah",
+      "FES": "○",
+      "FEH": "○",
+      "FEH20": "○",
+      "FET_FEF": "○",
+      "FEW": "○"
+    },
+    {
+      "no": 41,
+      "name_en": "Special requirement for cable",
+      "name_id": "Persyaratan khusus kabel",
+      "FES": "○",
+      "FEH": "○",
+      "FEH20": "○",
+      "FET_FEF": "○",
+      "FEW": "○"
+    },
+    {
+      "no": 42,
+      "name_en": "Handrail broken contact",
+      "name_id": "Kontak handrail putus",
+      "FES": "○",
+      "FEH": "○",
+      "FEH20": "○",
+      "FET_FEF": "○",
+      "FEW": "○"
+    },
+    {
+      "no": 43,
+      "name_en": "Machine room stair",
+      "name_id": "Tangga ruang mesin",
+      "FES": "○",
+      "FEH": "○",
+      "FEH20": "○",
+      "FET_FEF": "○",
+      "FEW": "○"
+    },
+    {
+      "no": 44,
+      "name_en": "Outside cladding",
+      "name_id": "Cladding luar",
+      "FES": "○",
+      "FEH": "○",
+      "FEH20": "○",
+      "FET_FEF": "○",
+      "FEW": "○"
+    },
+    {
+      "no": 45,
+      "name_en": "Fire interface (24V)",
+      "name_id": "Antarmuka kebakaran (24V)",
+      "FES": "○",
+      "FEH": "○",
+      "FEH20": "○",
+      "FET_FEF": "○",
+      "FEW": "○"
+    },
+    {
+      "no": 46,
+      "name_en": "Skirting brush",
+      "name_id": "Sikat skirting",
+      "FES": "○",
+      "FEH": "○",
+      "FEH20": "○",
+      "FET_FEF": "○",
+      "FEW": "○"
+    },
+    {
+      "no": 47,
+      "name_en": "Anti-climb device",
+      "name_id": "Perangkat anti-panjat",
+      "FES": "○",
+      "FEH": "○",
+      "FEH20": "○",
+      "FET_FEF": "○",
+      "FEW": "○"
+    },
+    {
+      "no": 48,
+      "name_en": "Semi-outdoor installation package",
+      "name_id": "Paket instalasi semi-luar",
+      "FES": "○",
+      "FEH": "○",
+      "FEH20": "○",
+      "FET_FEF": "○",
+      "FEW": "○"
+    },
+    {
+      "no": 49,
+      "name_en": "Outdoor installation package",
+      "name_id": "Paket instalasi luar",
+      "FES": "○",
+      "FEH": "○",
+      "FEH20": "●",
+      "FET_FEF": "○",
+      "FEW": "○"
+    },
+    {
+      "no": 50,
+      "name_en": "Comb heater",
+      "name_id": "Pemanas sisir",
+      "FES": "○",
+      "FEH": "○",
+      "FEH20": "○",
+      "FET_FEF": "○",
+      "FEW": "○"
+    },
+    {
+      "no": 51,
+      "name_en": "Truss and comb heater",
+      "name_id": "Pemanas truss dan sisir",
+      "FES": "○",
+      "FEH": "○",
+      "FEH20": "○",
+      "FET_FEF": "○",
+      "FEW": "○"
+    }
+  ],
+  "elevator_functions": {
+    "standard": [
+      {
+        "group": "Drive & Leveling",
+        "items": [
+          "Direct travel leveling",
+          "Optimum speed curve generation",
+          "Motor auto-tuning (loaded / unloaded)",
+          "Shaft learning",
+          "Automatic re-running after power restore",
+          "Floor position auto-correction",
+          "Terminal-floor position adjustment",
+          "Automatic startup torque compensation"
+        ]
+      },
+      {
+        "group": "Usage & Fault Logging",
+        "items": [
+          "Running count recording",
+          "Cumulative running hours recording",
+          "Fault data recording — last 11 faults with code, time, floor + last-fault detail"
+        ]
+      },
+      {
+        "group": "Electrical & Mechanical Protection",
+        "items": [
+          "Over-voltage protection (>120%)",
+          "Phase trip / reversal protection",
+          "Over-current protection",
+          "Motor overheat protection",
+          "Encoder trip protection",
+          "Contactor stuck protection",
+          "Bidirectional overspeed protection",
+          "Running-direction reversal protection",
+          "Travel overtime protection",
+          "Final terminal protection",
+          "Car overload protection (door held open, buzzer + lamp)",
+          "Anti-door-lock-bridge check"
+        ]
+      },
+      {
+        "group": "Operation & Safety Logic",
+        "items": [
+          "Automatic cancellation of opposite-direction car calls at reversal / terminal",
+          "Full-load non-stop bypass (>80% load)",
+          "Low-speed re-leveling to nearest floor after certain faults",
+          "Next-floor retry on door-open fault",
+          "Out-of-door-zone stop warning"
+        ]
+      },
+      {
+        "group": "Car Comfort, Emergency & Control",
+        "items": [
+          "Emergency car lighting on COP",
+          "Passenger emergency alarm",
+          "Automatic car fan & lighting shutoff after idle timeout",
+          "Fire return feedback signal",
+          "Settable floor labels (0–9, A–Z, excluding I/O on some displays)",
+          "Automatic return to parking floor",
+          "Manual car fan key switch on COP"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "group": "Attendant & Service Modes",
+        "items": [
+          "Manual car lighting control",
+          "Attendant Operation",
+          "Attendant Non-stop",
+          "Door-open hold button in attendant window (max 1,000 s)",
+          "Independent running (IND)",
+          "VIP service",
+          "Peak service",
+          "Time-scheduled landing service",
+          "Security floor (night stop)"
+        ]
+      },
+      {
+        "group": "Call & Door Handling",
+        "items": [
+          "Car call anti-nuisance (>3 + weighed passenger count)",
+          "Car call cancelable (double-press)",
+          "Settable door-open time",
+          "Auto-bypass of mechanically jammed hall buttons",
+          "Selective collective (DOWN collective option)",
+          "Pre-opening door",
+          "Automatic re-leveling with open door",
+          "Door safety device — 3D light curtain",
+          "Door safety device — 2D + safety edges",
+          "Door safety device — 3D + safety edges"
+        ]
+      },
+      {
+        "group": "Fire, Rescue & Structural Options",
+        "items": [
+          "Fire return by building fire system",
+          "Fire return switch (Phase I)",
+          "Fireman service (EN 81-72, Phase II)",
+          "Earthquake protection",
+          "ARD for MRL (standard for MRL)",
+          "Remote manual brake release (MRL)",
+          "UCMP (unintended car movement protection)",
+          "Shaft lighting",
+          "Shaft cable trunk (plastic or metal)",
+          "Separate landing door lock / vice-contact check",
+          "Door-lock-bridge check before exiting inspection",
+          "Power-saving regenerative drive (~30% typical savings)",
+          "Video cable (co-axial or CAT5) & audio cable in traveling cable",
+          "Parking key switch",
+          "Remote shutdown dry-contact interface"
+        ]
+      },
+      {
+        "group": "Accessibility & Communications",
+        "items": [
+          "Tactile / Braille / sound buttons (EN 81-70)",
+          "Disability COP (EN 81-70)",
+          "Disability FOB (EN 81-70, separate indicator 1.8–2.5 m)",
+          "Handrail HC-104 (EN 81-70)",
+          "Half-height rear mirror",
+          "Voice announcer (English standard; custom MP3 supported)",
+          "Arrival gong on car (proposed) & on landing (customized)",
+          "Access control (IC card)"
+        ]
+      },
+      {
+        "group": "Interphone System",
+        "items": [
+          "Standard 5-terminal (monitoring room, machine room, car top, car, pit)",
+          "Option 3-terminal (machine room, car, main floor)",
+          "4+ lifts use center management phone; 4–22 lifts wire individually; 23–254 lifts via BUS"
+        ]
+      },
+      {
+        "group": "Remote Monitoring",
+        "items": [
+          "4 dry-contact interface: AUTO, INSPECTION, FAULT, PARKING",
+          "RS485 / Intranet interface: full lift status, car floor/direction, door status, door zone, fault info",
+          "PC monitoring system (SJEC hardware + software; field cabling and PC by customer)"
+        ]
+      }
+    ]
+  },
+  "hotspots": [
     {
       "id": "ecom-controller",
       "product": "elevator",
-      "anchor": [1.2, 1.25, -0.45],
-      "codeRef": "E-COM · EN 81-20 §5.12 · Permenaker 6/2017 Pasal 27–33",
-      "title": { "en": "E-COM All-in-One VVVF Controller", "id": "Kontroler VVVF All-in-One E-COM" },
+      "anchor": [
+        1.6,
+        2.2,
+        -0.3
+      ],
+      "codeRef": "E-COM",
+      "title": {
+        "en": "All-in-One E-COM Controller",
+        "id": "Kontroler E-COM All-in-One"
+      },
       "summary": {
-        "en": "Integrated VVVF drive and logic board computes N-curve direct landing with zero creep. Permenaker 6/2017 Pasal 7–52 technical safety stays active under Permenaker 11/2026 (only Pasal 1 angka 22, 77, 85, 88 were revoked).",
-        "id": "Inverter VVVF dan board logika terpadu menghitung pendaratan langsung kurva-N tanpa merayap. Keselamatan teknis Permenaker 6/2017 Pasal 7–52 tetap berlaku di bawah Permenaker 11/2026 (hanya Pasal 1 angka 22, 77, 85, 88 yang dicabut)."
+        "en": "Integrated VVVF drive + logic control, N-curve direct landing and hibernation.",
+        "id": "Inverter VVVF + logika terpadu, pendaratan langsung kurva-N dan hibernasi."
       },
       "oemEdge": {
-        "en": "In-house SMT line and 140 m test tower validate every board before dispatch.",
-        "id": "Lini SMT internal dan menara uji 140 m memvalidasi tiap board sebelum kirim."
+        "en": "SJEC all-in-one drive",
+        "id": "Penggerak all-in-one SJEC"
       }
     },
     {
       "id": "pm-traction",
       "product": "elevator",
-      "anchor": [0, 3.02, -0.35],
-      "codeRef": "PM Gearless · EN 81-20 §5.10 · Permenaker 6/2017",
-      "title": { "en": "PM Synchronous Gearless Traction Machine", "id": "Mesin Traksi Gearless PM Sinkron" },
+      "anchor": [
+        0,
+        2.95,
+        0.2
+      ],
+      "codeRef": "PM Gearless",
+      "title": {
+        "en": "PM Synchronous Gearless Machine",
+        "id": "Mesin Gearless PM Sinkron"
+      },
       "summary": {
-        "en": "Oil-free permanent-magnet motor with 2:1 roping cuts energy 30–60% versus geared drives with low noise and vibration.",
-        "id": "Motor magnet permanen bebas oli dengan roping 2:1 menghemat energi 30–60% dibanding penggerak geared dengan kebisingan rendah."
+        "en": "30–60% lower energy use, oil-free and quiet.",
+        "id": "Hemat energi 30–60%, bebas oli dan senyap."
       },
       "oemEdge": {
-        "en": "SJEC's 140 m test tower certifies drives up to 10.0 m/s; M300 ships at 1.0–2.5 m/s.",
-        "id": "Menara uji SJEC 140 m mensertifikasi penggerak hingga 10,0 m/s; M300 tersedia 1,0–2,5 m/s."
+        "en": "SJEC PM traction",
+        "id": "Traksi PM SJEC"
       }
     },
     {
       "id": "ucmp-brake",
       "product": "elevator",
-      "anchor": [0.52, 2.98, -0.35],
-      "codeRef": "EN 81-20 §5.6.2.2.1 · Permenaker 6/2017 Pasal 36",
-      "title": { "en": "Dual-Caliper Brake & UCMP Protection", "id": "Rem Kaliper Ganda & Proteksi UCMP" },
+      "anchor": [
+        0.2,
+        2.85,
+        0.6
+      ],
+      "codeRef": "UCMP",
+      "title": {
+        "en": "UCMP Brake & Remote Release",
+        "id": "Rem UCMP & Rilis Jarak Jauh"
+      },
       "summary": {
-        "en": "Two independent brake calipers hold the sheave; unintended car movement protection stops the car before it leaves the door zone.",
-        "id": "Dua kaliper rem independen menahan sheave; proteksi pergerakan tak disengaja (UCMP) menghentikan kereta sebelum keluar zona pintu."
+        "en": "Unintended car movement protection with remote manual brake release.",
+        "id": "Proteksi gerakan tak disengaja dengan rilis rem manual jarak jauh."
       },
       "oemEdge": {
-        "en": "Redundant coils self-test every run cycle; EN 81-20/50 certified (TÜV SÜD).",
-        "id": "Koil redundan diuji otomatis setiap siklus; tersertifikasi EN 81-20/50 (TÜV SÜD)."
+        "en": "SJEC safety brake",
+        "id": "Rem keselamatan SJEC"
       }
     },
     {
       "id": "ard-rescue",
       "product": "elevator",
-      "anchor": [1.2, 2.05, -0.45],
-      "codeRef": "EN 81-20 §5.9.2 · SNI 03-6574:2001",
-      "title": { "en": "Standard ARD — Automatic Rescue Device", "id": "ARD Standar — Penyelamat Otomatis" },
+      "anchor": [
+        -1.5,
+        1.2,
+        -0.2
+      ],
+      "codeRef": "ARD",
+      "title": {
+        "en": "Automatic Rescue Device",
+        "id": "Perangkat Penyelamat Otomatis"
+      },
       "summary": {
-        "en": "On mains blackout, battery power levels the car to the nearest landing and opens the doors; cabin emergency LED follows SNI 03-6574.",
-        "id": "Saat listrik padam, baterai menurunkan kereta ke lantai terdekat dan membuka pintu; LED darurat kabin mengikuti SNI 03-6574."
+        "en": "Standard MRL power-failure rescue to nearest floor.",
+        "id": "Penyelamatan standar MRL saat listrik padam ke lantai terdekat."
       },
       "oemEdge": {
-        "en": "Standard on M300 and M670; auto-return closes doors and parks after 8 seconds.",
-        "id": "Standar pada M300 dan M670; pintu menutup otomatis dan parkir setelah 8 detik."
+        "en": "Standard on MRL",
+        "id": "Standar pada MRL"
       }
     },
     {
       "id": "seismic-sensor",
       "product": "elevator",
-      "anchor": [-1.2, 1.62, -0.78],
-      "codeRef": "EN 81-77:2022 · SNI 1726:2019 · Permenaker 6/2017",
-      "title": { "en": "EN 81-77:2022 Seismic Detection & Park", "id": "Deteksi & Parkir Seismik EN 81-77:2022" },
+      "anchor": [
+        0,
+        2.4,
+        -1
+      ],
+      "codeRef": "EN 81-77",
+      "title": {
+        "en": "Seismic Protection",
+        "id": "Proteksi Gempa"
+      },
       "summary": {
-        "en": "Dual P-wave and S-wave monitoring triggers early recall, parks the car at the nearest landing with doors open and locks the counterweight.",
-        "id": "Pemantauan gelombang-P dan gelombang-S memicu pemanggilan dini, memarkir kereta di lantai terdekat dengan pintu terbuka, dan mengunci beban penyeimbang."
+        "en": "Earthquake sensor stops at nearest floor and opens doors.",
+        "id": "Sensor gempa berhenti di lantai terdekat dan membuka pintu."
       },
       "oemEdge": {
-        "en": "Full EN 81-77:2022 coverage across seismic zones; TKE EOX is limited to Zones 0–2.",
-        "id": "Cakupan penuh EN 81-77:2022 di semua zona gempa; TKE EOX terbatas pada Zona 0–2."
+        "en": "EN 81-77 option",
+        "id": "Opsi EN 81-77"
       }
     },
     {
       "id": "ir-curtain",
       "product": "elevator",
-      "anchor": [0.47, 1.15, 0.78],
-      "codeRef": "EN 81-20 §5.5.2.1.2 · EN 81-70",
-      "title": { "en": "2D/3D Infrared Light Curtain", "id": "Tirai Cahaya Inframerah 2D/3D" },
+      "anchor": [
+        0,
+        1.15,
+        1.2
+      ],
+      "codeRef": "2D/3D Light Curtain",
+      "title": {
+        "en": "Door Safety Light Curtain",
+        "id": "Tirai Cahaya Keselamatan Pintu"
+      },
       "summary": {
-        "en": "Multi-beam infrared curtain spans the full door height and reopens the doors on any obstruction; EN 81-70 accessibility compliant.",
-        "id": "Tirai inframerah multi-berkas melindungi seluruh tinggi pintu dan membuka kembali pintu saat terhalang; sesuai aksesibilitas EN 81-70."
+        "en": "2D standard; 3D and safety edges optional.",
+        "id": "2D standar; 3D dan safety edge opsional."
       },
       "oemEdge": {
-        "en": "3D multi-beam option resists sunlight interference in glass lobbies.",
-        "id": "Opsi multi-berkas 3D tahan gangguan cahaya matahari di lobi kaca."
+        "en": "EN 81-20",
+        "id": "EN 81-20"
       }
     },
     {
       "id": "overspeed-governor",
-      "product": "elevator",
-      "anchor": [-0.92, 2.92, -0.45],
-      "codeRef": "EN 81-20 §5.6.2.2.2 · Permenaker 6/2017 Pasal 37",
-      "title": { "en": "Overspeed Governor & Progressive Safety Gear", "id": "Governor Kecepatan Lebih & Safety Gear Progresif" },
+      "product": "escalator",
+      "anchor": [
+        -0.9,
+        3.1,
+        -2.4
+      ],
+      "codeRef": "Governor",
+      "title": {
+        "en": "Overspeed & Reversal Governor",
+        "id": "Governor Kecepatan & Pembalikan"
+      },
       "summary": {
-        "en": "Trips at calibrated overspeed or free-fall and drives progressive safety gear onto the guide rails to stop the car safely.",
-        "id": "Terpicu pada kecepatan berlebih atau jatuh bebas terkalibrasi, lalu menggerakkan safety gear progresif ke rel pemandu untuk menghentikan kereta."
+        "en": "Monitors handrail and step speed with unintended reversal protection.",
+        "id": "Memantau kecepatan handrail dan tangga dengan proteksi pembalikan."
       },
       "oemEdge": {
-        "en": "Calibrated and sealed at the 140 m test tower; testable without removing the car.",
-        "id": "Dikalibrasi dan disegel di menara uji 140 m; dapat diuji tanpa melepas kereta."
-      }
-    },
-    {
-      "id": "fireman-return",
-      "product": "elevator",
-      "anchor": [-0.62, 1.42, 0.74],
-      "codeRef": "SNI 03-6574:2001 · Permenaker 6/2017 · EN 81-73",
-      "title": { "en": "Fireman Return — Phase I & II", "id": "Mode Petugas Pemadam — Fase I & II" },
-      "summary": {
-        "en": "Phase I recalls the car to the designated evacuation floor on fire alarm; Phase II gives firefighter key control inside the car.",
-        "id": "Fase I memanggil kereta ke lantai evakuasi saat alarm kebakaran; Fase II memberi kendali kunci petugas di dalam kereta."
-      },
-      "oemEdge": {
-        "en": "Integrated in the E-COM board with SNI 03-6574 / EN 81-73 logic; no extra relay panel.",
-        "id": "Terintegrasi di board E-COM dengan logika SNI 03-6574 / EN 81-73; tanpa panel relay tambahan."
+        "en": "EN 115-1",
+        "id": "EN 115-1"
       }
     },
     {
       "id": "skirt-brushes",
       "product": "escalator",
-      "anchor": [0.58, 0.82, 2.78],
-      "codeRef": "EN 115-1 §5.3.4 · Permenaker 6/2017",
-      "title": { "en": "Skirt Deflector Brushes & Skirt Panels", "id": "Sikat Deflektor Skirt & Panel Skirt" },
+      "anchor": [
+        1,
+        0.3,
+        1.8
+      ],
+      "codeRef": "Skirting Brush",
+      "title": {
+        "en": "Skirting Brush & Contact",
+        "id": "Sikat & Kontak Skirting"
+      },
       "summary": {
-        "en": "Continuous deflector brushes along the skirt reduce entrapment between step and skirt; low-friction skirt panels ease contact.",
-        "id": "Sikat deflektor menerus di sepanjang skirt mengurangi risiko terjepit antara anak tangga dan skirt; panel skirt friksi rendah meminimalkan gesekan."
+        "en": "Keeps debris from step gaps; skirt contact detects entrapment.",
+        "id": "Menjaga celah tangga dari kotoran; kontak skirting mendeteksi jepitan."
       },
       "oemEdge": {
-        "en": "Curved skirt profile with anti-climb lip and optional skirt LED on every FES/FEH unit.",
-        "id": "Profil skirt melengkung dengan bibir anti-climb dan LED skirt opsional di setiap unit FES/FEH."
+        "en": "EN 115-1",
+        "id": "EN 115-1"
       }
     },
     {
       "id": "comb-switch",
       "product": "escalator",
-      "anchor": [0.32, 0.06, 5.9],
-      "codeRef": "EN 115-1 §5.3.3 · §5.11.2 · Permenaker 6/2017",
-      "title": { "en": "Comb Plates & Comb-Line Safety Switch", "id": "Piring Sisir & Saklar Garis Sisir" },
+      "anchor": [
+        0.9,
+        0.12,
+        2.8
+      ],
+      "codeRef": "Comb Contact",
+      "title": {
+        "en": "Comb Plate & Contact",
+        "id": "Pelat Sisir & Kontak"
+      },
       "summary": {
-        "en": "Yellow demarcated comb plates mesh with the cleats; comb-line switches stop the steps if an obstruction enters the comb.",
-        "id": "Piring sisir bertanda kuning bertaut dengan pijakan; saklar garis sisir menghentikan anak tangga bila ada benda tersangkut."
+        "en": "Yellow comb segments with contact switch stop on obstruction.",
+        "id": "Sisir kuning dengan saklar kontak berhenti saat terhalang."
       },
       "oemEdge": {
-        "en": "Dual break-safe switch contacts monitored by the E-CON controller.",
-        "id": "Kontak saklar break-safe ganda dipantau oleh kontroler E-CON."
+        "en": "EN 115-1",
+        "id": "EN 115-1"
       }
     },
     {
       "id": "anti-climb",
       "product": "escalator",
-      "anchor": [0.66, 0.66, 5.3],
-      "codeRef": "EN 115-1 §5.5.3 · SNI 03-6573:2001",
-      "title": { "en": "Anti-Climb & Anti-Slide Balustrade Guards", "id": "Pelindung Anti-Panjat & Anti-Gelincir Balustrade" },
+      "anchor": [
+        1.05,
+        1,
+        1
+      ],
+      "codeRef": "Anti-climb",
+      "title": {
+        "en": "Anti-Climb Device",
+        "id": "Perangkat Anti-Panjat"
+      },
       "summary": {
-        "en": "Outer-deck guards prevent climbing and sliding over the balustrade; slim-glass outer width is 837–1237 mm for tight retrofits.",
-        "id": "Pelindung dek luar mencegah memanjat dan tergelincir di atas balustrade; lebar luar kaca ramping 837–1237 mm untuk retrofit sempit."
+        "en": "Optional outer balustrade guard prevents children climbing.",
+        "id": "Pelindung balustrade luar opsional mencegah anak memanjat."
       },
       "oemEdge": {
-        "en": "Slim-glass and inclined brushed-SS balustrades share one truss platform.",
-        "id": "Balustrade kaca ramping dan SS brushed miring memakai satu platform truss."
+        "en": "SJEC option",
+        "id": "Opsi SJEC"
       }
     },
     {
       "id": "handrail-monitor",
       "product": "escalator",
-      "anchor": [-0.66, 5.32, -5.98],
-      "codeRef": "EN 115-1 §5.7 · §5.12",
-      "title": { "en": "Handrail Drive & Speed Monitor", "id": "Penggerak Handrail & Pemantau Kecepatan" },
+      "anchor": [
+        -1.05,
+        1.1,
+        -0.5
+      ],
+      "codeRef": "Handrail Monitor",
+      "title": {
+        "en": "Handrail Speed Monitor",
+        "id": "Monitor Kecepatan Handrail"
+      },
       "summary": {
-        "en": "Handrail speed is matched to step speed; entry and exit monitors stop the unit if a hand or object is drawn into the newel.",
-        "id": "Kecepatan handrail disinkronkan dengan anak tangga; pemantau ujung atas-bawah menghentikan unit bila tangan atau benda tertarik ke ujung."
+        "en": "Detects handrail slip or stop versus step chain.",
+        "id": "Mendeteksi selip atau berhentinya handrail dibanding rantai tangga."
       },
       "oemEdge": {
-        "en": "Continuous handrail loop with tension carriage and slip detection.",
-        "id": "Loop handrail menerus dengan tension carriage dan deteksi selip."
+        "en": "EN 115-1",
+        "id": "EN 115-1"
       }
     },
     {
       "id": "step-chain-guard",
       "product": "escalator",
-      "anchor": [-0.5, 2.05, 0.1],
-      "codeRef": "EN 115-1 §5.4 · Permenaker 6/2017 Pasal 42–48",
-      "title": { "en": "Step Chain, Drive Chain & Guards", "id": "Rantai Anak Tangga, Rantai Penggerak & Pelindung" },
+      "anchor": [
+        0,
+        0.5,
+        -1.4
+      ],
+      "codeRef": "Chain Guard",
+      "title": {
+        "en": "Step Chain Broken Guard",
+        "id": "Pelindung Rantai Tangga Putus"
+      },
       "summary": {
-        "en": "Heavy steel step chain runs on a tension carriage; guards enclose chain and sprockets while an anti-reversal device blocks reverse travel.",
-        "id": "Rantai anak tangga baja berjalan di tension carriage; pelindung menutup rantai dan sproket serta perangkat anti-balik menahan laju mundur."
+        "en": "Zinc steel flying-wheel cover and broken-chain contact.",
+        "id": "Penutup roda terbang baja galvanis dan kontak rantai putus."
       },
       "oemEdge": {
-        "en": "FEH302 uses up-rated chain and heavier truss chords for transit duty.",
-        "id": "FEH302 memakai rantai kelas atas dan batang truss lebih tebal untuk layanan transit."
+        "en": "EN 115-1",
+        "id": "EN 115-1"
       }
     },
     {
       "id": "econ-aux-brake",
       "product": "escalator",
-      "anchor": [0, 3.72, -5.2],
-      "codeRef": "EN 115-1 §5.12 · Permenaker 6/2017",
-      "title": { "en": "E-CON Controller & Auxiliary Brake", "id": "Kontroler E-CON & Rem Auxiliary" },
+      "anchor": [
+        0,
+        2.8,
+        -2.6
+      ],
+      "codeRef": "Safety Brake",
+      "title": {
+        "en": "Main Shaft Safety Brake",
+        "id": "Rem Keselamatan Poros Utama"
+      },
       "summary": {
-        "en": "Two independent brakes stop a fully loaded escalator within the allowed distance on power loss; auto-start/stop trims standby energy.",
-        "id": "Dua rem independen menghentikan eskalator bermuatan penuh dalam jarak yang diizinkan saat listrik padam; auto-start/stop menghemat energi siaga."
+        "en": "Standard on FEH/FEH20; optional on FES and conveyors.",
+        "id": "Standar pada FEH/FEH20; opsional pada FES dan konveyor."
       },
       "oemEdge": {
-        "en": "E-CON dual controller with auxiliary main-shaft brake; X-Ray reveals drive chain and brake.",
-        "id": "Kontroler ganda E-CON dengan rem poros utama auxiliary; X-Ray menampilkan rantai penggerak dan rem."
+        "en": "SJEC safety brake",
+        "id": "Rem keselamatan SJEC"
       }
     }
   ]
