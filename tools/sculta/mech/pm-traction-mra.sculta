@@ -1,0 +1,73 @@
+# Q1 — SJEC PM gearless traction machine (PASS2_5 hero GLB)
+# Sculta-Pipe is Z-up; exported GLB is Y-up meters. Origin at base center (z=0 mount plane).
+# Final named parts become scene nodes. Underscore-prefixed temps stay out of export.
+
+# ── base mounting flange + saddles (dark cast steel) ─────────────────────────
+_base = box(1.16,0.84,0.06, at=(0,0,0.03)) | bevel(all,0.012)
+_saddle_l = box(0.16,0.44,0.15, at=(-0.20,0.14,0.135)) | bevel(all,0.015)
+_saddle_r = box(0.16,0.44,0.15, at=(0.20,0.14,0.135)) | bevel(all,0.015)
+base_frame = union([_base,_saddle_l,_saddle_r]) | mat("dark_steel", color=(0.17,0.19,0.22), metallic=0.70, roughness=0.50)
+
+# ── four hex mounting bolts on the flange ────────────────────────────────────
+_bolt1 = cyl(0.036,0.028,segs=6, at=(-0.49,-0.34,0.073)) | bevel(top_rim,0.004)
+_bolt2 = cyl(0.036,0.028,segs=6, at=( 0.49,-0.34,0.073)) | bevel(top_rim,0.004)
+_bolt3 = cyl(0.036,0.028,segs=6, at=(-0.49, 0.34,0.073)) | bevel(top_rim,0.004)
+_bolt4 = cyl(0.036,0.028,segs=6, at=( 0.49, 0.34,0.073)) | bevel(top_rim,0.004)
+mounting_bolts = union([_bolt1,_bolt2,_bolt3,_bolt4]) | mat("machined_steel", color=(0.72,0.74,0.77), metallic=0.92, roughness=0.28)
+
+# ── cast-aluminum finned stator housing + terminal box ──────────────────────
+_drum = cyl(0.295,0.40,segs=24,axis=y, at=(0,0.16,0.50)) | bevel(top_rim,0.010) | bevel(bottom_rim,0.010)
+_fin = box(0.085,0.30,0.024, at=(0.315,0,0)) | bevel(all,0.005)
+_fins = union([_fin | rot(0, i*22.5, 0) for i in range(16)]) | move(0,0.16,0.50)
+_jbox = box(0.24,0.15,0.11, at=(0.12,0.28,0.845)) | bevel(all,0.012)
+stator_housing = union([_drum,_fins,_jbox]) | smooth(32) | mat("cast_aluminum", color=(0.66,0.68,0.70), metallic=0.65, roughness=0.55)
+
+# ── grooved multi-rope traction sheave (5 rope grooves, 6 lands) + hub ──────
+_groove_profile = [
+  (0.075,-0.075),(0.250,-0.075),(0.265,-0.068),(0.265,-0.061),
+  (0.232,-0.0575),(0.232,-0.0465),(0.265,-0.043),(0.265,-0.035),
+  (0.232,-0.0315),(0.232,-0.0205),(0.265,-0.017),(0.265,-0.009),
+  (0.232,-0.0055),(0.232,0.0055),(0.265,0.009),(0.265,0.017),
+  (0.232,0.0205),(0.232,0.0315),(0.265,0.035),(0.265,0.043),
+  (0.232,0.0465),(0.232,0.0575),(0.265,0.061),(0.265,0.068),
+  (0.250,0.075),(0.075,0.075),(0.075,-0.075)
+]
+_sheave_disc = revolve(_groove_profile, segs=24) | smooth(30) | rot(90,0,0) | move(0,-0.15,0.50)
+_hub = cyl(0.085,0.22,segs=20,axis=y, at=(0,-0.13,0.50)) | bevel(top_rim,0.008) | bevel(bottom_rim,0.008)
+_shaft = cyl(0.052,0.062,segs=16,axis=y, at=(0,-0.269,0.50)) | bevel(top_rim,0.006)
+sheave = union([_sheave_disc,_hub,_shaft]) | smooth(32) | mat("machined_steel", color=(0.74,0.76,0.79), metallic=0.94, roughness=0.25)
+
+# ── dual black electromagnetic caliper brakes (left + right) ────────────────
+_brake_body_r = box(0.12,0.21,0.21, at=( 0.325,-0.15,0.50)) | bevel(all,0.022)
+_brake_pad_r  = box(0.024,0.19,0.14, at=( 0.262,-0.15,0.50)) | bevel(all,0.007)
+_brake_body_l = box(0.12,0.21,0.21, at=(-0.325,-0.15,0.50)) | bevel(all,0.022)
+_brake_pad_l  = box(0.024,0.19,0.14, at=(-0.262,-0.15,0.50)) | bevel(all,0.007)
+brakes = union([_brake_body_r,_brake_pad_r,_brake_body_l,_brake_pad_l]) | mat("brake_black", color=(0.048,0.050,0.056), metallic=0.32, roughness=0.42)
+
+# ── brake actuator coils + mounting stanchions (dark steel) ─────────────────
+_coil_r = cyl(0.060,0.052,segs=16,axis=x, at=( 0.402,-0.15,0.50)) | bevel(top_rim,0.007) | bevel(bottom_rim,0.007)
+_coil_l = cyl(0.060,0.052,segs=16,axis=x, at=(-0.402,-0.15,0.50)) | bevel(top_rim,0.007) | bevel(bottom_rim,0.007)
+_stanchion_r = box(0.075,0.14,0.34, at=( 0.345,-0.08,0.23)) | bevel(all,0.012)
+_stanchion_l = box(0.075,0.14,0.34, at=(-0.345,-0.08,0.23)) | bevel(all,0.012)
+brake_hardware = union([_coil_r,_coil_l,_stanchion_r,_stanchion_l]) | mat("dark_steel", color=(0.17,0.19,0.22), metallic=0.70, roughness=0.50)
+
+# ── safety-yellow protective sheave shroud (curved arch canopy) ─────────────
+_arch_profile = [
+  (0.33829,0.12313),(0.31177,0.18),(0.27578,0.2314),(0.2314,0.27578),(0.18,0.31177),
+  (0.12313,0.33829),(0.06251,0.35453),(0.0,0.36),(-0.06251,0.35453),(-0.12313,0.33829),
+  (-0.18,0.31177),(-0.2314,0.27578),(-0.27578,0.2314),(-0.31177,0.18),(-0.33829,0.12313),
+  (-0.3007,0.10945),(-0.27713,0.16),(-0.24513,0.20569),(-0.20569,0.24513),(-0.16,0.27713),
+  (-0.10945,0.3007),(-0.05557,0.31514),(0.0,0.32),(0.05557,0.31514),(0.10945,0.3007),
+  (0.16,0.27713),(0.20569,0.24513),(0.24513,0.20569),(0.27713,0.16),(0.3007,0.10945)
+]
+_arch = extrude2d(_arch_profile, 0, 0.24) | bevel(all,0.0035) | rot(90,0,0) | move(0,-0.03,0.50)
+_tab_l = box(0.060,0.10,0.07, at=(-0.322,0.030,0.612)) | bevel(all,0.009)
+_tab_r = box(0.060,0.10,0.07, at=( 0.322,0.030,0.612)) | bevel(all,0.009)
+shroud = union([_arch,_tab_l,_tab_r]) | smooth(30) | mat("safety_yellow", color=(0.97,0.72,0.06), metallic=0.15, roughness=0.42)
+
+# Part-level tints for reference (exported as separate meshes):
+# base_frame + brake_hardware = dark steel; mounting_bolts + sheave = precision steel;
+# stator_housing = cast aluminum; brakes = black; shroud = safety yellow.
+
+# MRA heavy overhead bedplate
+bedplate_mra = box(1.70,1.20,0.14, at=(0,0,0.07)) | bevel(all,0.018) | mat("mra_bedplate", color=(0.20,0.22,0.25), metallic=0.72, roughness=0.48)

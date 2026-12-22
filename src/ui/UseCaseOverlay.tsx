@@ -1,111 +1,116 @@
-import type { JSX } from 'react';
-import { USE_CASE_PRESETS } from '../data/catalog';
+import { useState } from 'react';
+import { USE_CASE_IDS, USE_CASE_PRESETS } from '../data/catalog';
 import { localized, useT } from '../i18n/translations';
 import { useAppStore } from '../store/useAppStore';
+import type { UseCaseId } from '../types/sjec';
 
-const USE_CASE_ORDER = ['office', 'mall', 'hospital', 'hotel'] as const;
+const useCaseImages = import.meta.glob('../../public/images/use-cases/*.webp', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+}) as Record<string, string>;
 
-/**
- * Calm full-viewport frosted launcher shown on first boot over the live 3D
- * scene. Lets the visitor pick a building type or bypass straight to the
- * raw engineer configurator.
- */
-export function UseCaseOverlay(): JSX.Element | null {
+function imageFor(id: UseCaseId): string | null {
+  for (const [key, url] of Object.entries(useCaseImages)) {
+    if (key.endsWith(`/${id}.webp`)) return url;
+  }
+  return null;
+}
+
+const FALLBACK_GRADIENTS: Record<UseCaseId, [string, string]> = {
+  office: ['#3f556c', '#c7b9a4'],
+  mall: ['#5c4c61', '#d7b78a'],
+  hospital: ['#256b6d', '#cfe4e1'],
+  hotel: ['#4a3525', '#b88d58'],
+  transit: ['#2e4f6d', '#bcc7ce'],
+  cargo: ['#3c3f40', '#d9a400'],
+};
+
+export function UseCaseOverlay() {
   const t = useT();
-  const locale = t.locale;
-
-  const showUseCaseOverlay = useAppStore((s) => s.showUseCaseOverlay);
-  const embedMode = useAppStore((s) => s.embedMode);
+  const locale = useAppStore((s) => s.locale);
+  const active = useAppStore((s) => s.useCase);
   const selectUseCase = useAppStore((s) => s.selectUseCase);
   const skipToEngineer = useAppStore((s) => s.skipToEngineer);
-
-  if (!showUseCaseOverlay || embedMode) return null;
+  const dismissUseCasePicker = useAppStore((s) => s.dismissUseCasePicker);
+  const [failed, setFailed] = useState<Record<string, boolean>>({});
 
   return (
-    <section
-      className="use-case-overlay"
-      data-testid="use-case-overlay"
-      aria-label={t('overlay.title')}
+    <div
+      className="uc-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="uc-title"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) dismissUseCasePicker();
+      }}
     >
-      <div className="use-case-overlay-inner">
-        <header className="use-case-header">
-          <div className="use-case-heading">
-            <p className="ui-eyebrow">{t('overlay.eyebrow')}</p>
-            <h1 className="use-case-title">{t('overlay.title')}</h1>
-            <p className="use-case-subtitle">{t('overlay.subtitle')}</p>
+      <div className="uc-modal">
+        <div className="uc-head">
+          <div>
+            <div className="uc-eyebrow">{t('overlay.eyebrow')}</div>
+            <h1 className="uc-title" id="uc-title">{t('overlay.title')}</h1>
+            <p className="uc-subtitle">{t('overlay.subtitle')}</p>
           </div>
-          <button
-            type="button"
-            data-testid="skip-to-engineer"
-            onClick={skipToEngineer}
-            className="engineer-bypass"
-          >
-            {t('overlay.skipEngineer')}
+          <button type="button" className="btn-primary" onClick={skipToEngineer}>
+            {t('overlay.skip')}
           </button>
-        </header>
+        </div>
 
-        <div className="use-case-grid">
-          {USE_CASE_ORDER.map((id) => {
+        <div className="uc-grid">
+          {USE_CASE_IDS.map((id) => {
             const preset = USE_CASE_PRESETS[id];
-            const title = localized(
-              locale,
-              preset.title.en,
-              preset.title.id,
-            );
-            const pitch = localized(
-              locale,
-              preset.pitch.en,
-              preset.pitch.id,
-            );
-            const isEscalator = preset.productMode === 'escalator';
-            const modelLabel = isEscalator
-              ? t('esc.model.fes302')
-              : preset.modelId === 'sjec-m300'
-                ? t('model.m300')
-                : t('model.m670');
-
+            const imgSrc = imageFor(id);
+            const imgFailed = failed[id];
+            const [c1, c2] = FALLBACK_GRADIENTS[id];
             return (
               <button
                 key={id}
                 type="button"
-                data-testid={`use-case-card-${id}`}
-                aria-label={t('overlay.cardAria', { title })}
+                className={`uc-card ${active === id ? 'is-active' : ''}`}
                 onClick={() => selectUseCase(id)}
-                className="use-case-card"
+                data-usecase={id}
               >
-                <span className="use-case-wardrobe" aria-hidden="true">
-                  {preset.wardrobe.map((color, index) => (
-                    <span
-                      key={`${color}-${index}`}
-                      className="use-case-swatch"
-                      style={{ backgroundColor: color }}
+                <div
+                  className="uc-hero"
+                  style={{ ['--c1' as any]: c1, ['--c2' as any]: c2 }}
+                >
+                  {imgSrc && !imgFailed ? (
+                    <img
+                      src={imgSrc}
+                      alt=""
+                      loading="lazy"
+                      onError={() => setFailed((prev) => ({ ...prev, [id]: true }))}
                     />
-                  ))}
-                </span>
-                <span className="use-case-card-title">{title}</span>
-                <span className="use-case-pitch">{pitch}</span>
-                <span className="use-case-specs">
-                  {preset.specs.map((spec, index) => (
-                    <span key={index} className="use-case-spec">
-                      {localized(locale, spec.en, spec.id)}
-                    </span>
-                  ))}
-                </span>
-                <span className="use-case-card-foot">
-                  <span className="use-case-tag">
-                    {isEscalator
-                      ? t('overlay.escalatorTag')
-                      : t('overlay.elevatorTag')}
+                  ) : (
+                    <div className="uc-hero-fallback" aria-hidden="true" />
+                  )}
+                  <span className="uc-hero-tag" style={{ position: 'absolute', left: 10, top: 10, zIndex: 2 }}>
+                    {t(`cat.${preset.productCategory}`)}
                   </span>
-                  <span className="use-case-model">{modelLabel}</span>
-                </span>
+                </div>
+                <div className="uc-card-body">
+                  <div className="uc-card-title-row">
+                    <span className="uc-card-title">{localized(preset.title, locale)}</span>
+                    <span className="uc-card-cat">{preset.modelId}</span>
+                  </div>
+                  <p className="uc-card-pitch">{localized(preset.pitch, locale)}</p>
+                  <ul className="uc-specs">
+                    {preset.specs.slice(0, 3).map((spec, i) => (
+                      <li key={i}>{localized(spec, locale)}</li>
+                    ))}
+                  </ul>
+                  <div className="uc-card-foot">
+                    <span>{t('overlay.explore')}</span>
+                    <span>→</span>
+                  </div>
+                </div>
               </button>
             );
           })}
         </div>
-
-        <p className="use-case-hint">{t('overlay.hint')}</p>
+        <div className="uc-hint">{t('overlay.escToClose')}</div>
       </div>
-    </section>
+    </div>
   );
 }

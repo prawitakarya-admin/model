@@ -1,786 +1,789 @@
-import type { JSX } from 'react';
-import { useEffect, useRef } from 'react';
-import { Check } from 'lucide-react';
+import { useMemo } from 'react';
 import {
-  MACHINE_EXPLAINER,
-  cabinPresets,
+  buttons as buttonFinishes,
+  ceilings,
+  conveyorModels,
+  cops,
+  displays,
+  elevatorFunctions,
+  escalatorFeatures,
+  escalatorModels,
+  floors,
+  getCapacitySpec,
+  getEscalatorModel,
+  getModelById,
   getPresetById,
+  handrailColors,
   handrails,
-  type CabinPreset,
+  walls,
 } from '../data/catalog';
-import {
-  localized,
-  pickLabel,
-  type TranslationKey,
-  useT,
-} from '../i18n/translations';
+import { localized, pickLabel, useT } from '../i18n/translations';
 import { useAppStore } from '../store/useAppStore';
-import type {
-  ButtonCode,
-  DisplayCode,
-  FocusTargetId,
-  GuidedStepId,
-  HandrailPlacement,
-} from '../types/sjec';
+import type { EscalatorConfig, GuidedStepId, ModelId } from '../types/sjec';
+import { computeEscalatorLayout, computeReactionForces } from '../scene/escalator/escalatorMath';
 
-const STEPS: GuidedStepId[] = ['machine', 'cabin', 'touch', 'tech'];
+const STEP_ORDER: GuidedStepId[] = ['machine', 'cabin', 'touch', 'tech'];
 
-const STEP_LABEL_KEYS: Record<GuidedStepId, TranslationKey> = {
-  machine: 'wizard.step.machine',
-  cabin: 'wizard.step.cabin',
-  touch: 'wizard.step.touch',
-  tech: 'wizard.step.tech',
-};
-
-const FOCUS_KEYS: Record<'walls' | 'ceiling' | 'floor', TranslationKey> = {
-  walls: 'wizard.focus.walls',
-  ceiling: 'wizard.focus.ceiling',
-  floor: 'wizard.focus.floor',
-};
-
-interface MoodSpec {
-  id: string;
-  labelKey: TranslationKey;
-  swatches: string[];
-  presetId: string | null;
+function formatM(mm: number): string {
+  return (mm / 1000).toFixed(2);
 }
 
-function findPresetByKeywords(
-  keywords: string[],
-  fallbackKnownId: string,
-  fallbackIndex: number,
-): string | null {
-  const pool = cabinPresets as CabinPreset[];
-  const hit = pool.find((preset) => {
-    const haystack = `${preset.name_en} ${preset.name_id} ${preset.series} ${preset.tag_en} ${preset.tag_id}`.toLowerCase();
-    return keywords.some((word) => haystack.includes(word));
-  });
-  if (hit) return hit.id;
-  const indexed = pool[fallbackIndex]?.id ?? null;
-  if (indexed) return indexed;
-  if (getPresetById(fallbackKnownId)) return fallbackKnownId;
-  return pool[0]?.id ?? null;
-}
-
-const MOODS: MoodSpec[] = [
-  {
-    id: 'walnut',
-    labelKey: 'wizard.mood.walnut',
-    swatches: ['#b6895b', '#6b4f3a', '#e8dccb', '#8b5e3c'],
-    presetId: findPresetByKeywords(
-      ['walnut', 'boutique', 'hospitality'],
-      'JH-001',
-      0,
-    ),
-  },
-  {
-    id: 'titanium',
-    labelKey: 'wizard.mood.titanium',
-    swatches: ['#2b2f36', '#4a4f57', '#8d949c', '#1c1f24'],
-    presetId: findPresetByKeywords(
-      ['titanium', 'executive', 'dark', 'graphite'],
-      'JH-001',
-      1,
-    ),
-  },
-  {
-    id: 'silver',
-    labelKey: 'wizard.mood.silver',
-    swatches: ['#c9ced4', '#9aa2aa', '#e6e9ec', '#7c848c'],
-    presetId: findPresetByKeywords(
-      ['silver', 'brushed', 'modern', 'contemporary'],
-      'JC-002',
-      2,
-    ),
-  },
-  {
-    id: 'steel',
-    labelKey: 'wizard.mood.steel',
-    swatches: ['#d8dadd', '#a7acb2', '#f0f1f2', '#6e747b'],
-    presetId: findPresetByKeywords(
-      ['hairline', 'steel', 'classic', 'stainless'],
-      'JC-003B',
-      3,
-    ),
-  },
-];
-
-const BUTTON_OPTIONS: { code: ButtonCode; labelKey: TranslationKey }[] = [
-  { code: 'BC001', labelKey: 'wizard.touch.round' },
-  { code: 'BS001', labelKey: 'wizard.touch.square' },
-];
-
-const DISPLAY_OPTIONS: { code: DisplayCode; labelKey: TranslationKey }[] = [
-  { code: 'segment-led', labelKey: 'display.segment' },
-  { code: 'dot-matrix', labelKey: 'display.dot' },
-  { code: 'lcd-10', labelKey: 'display.lcd' },
-];
-
-const HANDRAIL_OPTIONS: {
-  code: HandrailPlacement;
-  labelKey: TranslationKey;
-}[] = [
-  { code: 'none', labelKey: 'placement.none' },
-  { code: 'rear', labelKey: 'placement.rear' },
-  { code: 'sides', labelKey: 'placement.sides' },
-  { code: 'three-sides', labelKey: 'placement.threeSides' },
-];
-
-/**
- * Default Guided Mode: one calm, visual decision per step in a slim floating
- * panel (never wider than 340 px).
- */
-export function GuidedWizard(): JSX.Element | null {
+export function GuidedWizard() {
   const t = useT();
-  const locale = t.locale;
-
-  const config = useAppStore((s) => s.config);
+  const locale = useAppStore((s) => s.locale);
   const productMode = useAppStore((s) => s.productMode);
+  const productCategory = useAppStore((s) => s.productCategory);
   const experienceMode = useAppStore((s) => s.experienceMode);
-  const showUseCaseOverlay = useAppStore((s) => s.showUseCaseOverlay);
+  const showOverlay = useAppStore((s) => s.showUseCaseOverlay);
+  const presentationMode = useAppStore((s) => s.presentationMode);
   const embedMode = useAppStore((s) => s.embedMode);
   const guidedStep = useAppStore((s) => s.guidedStep);
-  const focusTarget = useAppStore((s) => s.focusTarget);
-  const pressedFloor = useAppStore((s) => s.pressedFloor);
+  const activeModel = useAppStore((s) => s.activeModel);
+  const config = useAppStore((s) => s.config);
+  const escalatorConfig = useAppStore((s) => s.escalatorConfig);
+  const conveyorConfig = useAppStore((s) => s.conveyorConfig);
   const xrayMode = useAppStore((s) => s.xrayMode);
   const simMode = useAppStore((s) => s.simMode);
   const mechMotion = useAppStore((s) => s.mechMotion);
-  const escalatorRunning = useAppStore((s) => s.escalatorConfig.running);
+  const pressedFloor = useAppStore((s) => s.pressedFloor);
 
-  const setModel = useAppStore((s) => s.setModel);
+  const setGuidedStep = useAppStore((s) => s.setGuidedStep);
+  const setActiveModel = useAppStore((s) => s.setActiveModel);
   const applyPreset = useAppStore((s) => s.applyPreset);
   const patchConfig = useAppStore((s) => s.patchConfig);
-  const setGuidedStep = useAppStore((s) => s.setGuidedStep);
-  const setExperienceMode = useAppStore((s) => s.setExperienceMode);
-  const focusPart = useAppStore((s) => s.focusPart);
-  const setProductMode = useAppStore((s) => s.setProductMode);
-  const setXrayMode = useAppStore((s) => s.setXrayMode);
-  const setSimMode = useAppStore((s) => s.setSimMode);
-  const setMechMotion = useAppStore((s) => s.setMechMotion);
-  const setPressedFloor = useAppStore((s) => s.setPressedFloor);
+  const patchEscalatorConfig = useAppStore((s) => s.patchEscalatorConfig);
+  const patchConveyorConfig = useAppStore((s) => s.patchConveyorConfig);
   const toggleEscalatorRunning = useAppStore((s) => s.toggleEscalatorRunning);
+  const toggleConveyorRunning = useAppStore((s) => s.toggleConveyorRunning);
+  const setPressedFloor = useAppStore((s) => s.setPressedFloor);
+  const setMechMotion = useAppStore((s) => s.setMechMotion);
+  const setSimMode = useAppStore((s) => s.setSimMode);
+  const setXrayMode = useAppStore((s) => s.setXrayMode);
+  const focusPart = useAppStore((s) => s.focusPart);
 
-  const stepIndex = Math.max(0, STEPS.indexOf(guidedStep));
-  const isVisible =
-    experienceMode === 'guided' && !showUseCaseOverlay && !embedMode;
+  if (experienceMode !== 'guided' || showOverlay || presentationMode || embedMode) return null;
 
-  const lastStepRef = useRef<GuidedStepId | null>(null);
-
-  // Auto-frame each step on entry without hijacking an active escalator view.
-  useEffect(() => {
-    if (!isVisible) return;
-    if (lastStepRef.current === guidedStep) return;
-    lastStepRef.current = guidedStep;
-
-    if (guidedStep === 'machine' && productMode === 'elevator') {
-      focusPart('machine-top');
-    } else if (guidedStep === 'cabin' && productMode === 'elevator') {
-      focusPart('walls');
-    } else if (guidedStep === 'touch' && productMode === 'elevator') {
-      focusPart('buttons');
-    } else if (guidedStep === 'tech') {
-      if (!xrayMode) setXrayMode(true);
-      focusPart('xray');
-    }
-    // Focus should only re-run when the guided step changes.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [guidedStep, isVisible]);
-
-  if (!isVisible) return null;
-
-  const goNext = () => {
-    if (stepIndex < STEPS.length - 1) {
-      setGuidedStep(STEPS[stepIndex + 1]);
-    } else {
-      setExperienceMode('engineer');
-    }
-  };
-
-  const goBack = () => {
-    if (stepIndex > 0) setGuidedStep(STEPS[stepIndex - 1]);
-  };
-
-  const ensureElevator = () => {
-    if (productMode === 'escalator') setProductMode('elevator');
-  };
-
-  const handleModelSelect = (modelId: 'sjec-m300' | 'sjec-m670') => {
-    setModel(modelId);
-    ensureElevator();
-    focusPart('machine-top');
-  };
-
-  const handleFocusSurface = (surface: 'walls' | 'ceiling' | 'floor') => {
-    const target: FocusTargetId = surface;
-    focusPart(target);
-  };
-
-  const toggleMechMotion = () => {
-    ensureElevator();
-    if (!mechMotion) setXrayMode(true);
-    setMechMotion(!mechMotion);
-  };
-
-  const toggleSim = (mode: 'ard' | 'seismic') => {
-    ensureElevator();
-    setSimMode(simMode === mode ? 'idle' : mode);
-  };
+  const isEsc = productMode === 'escalator';
+  const stepIndex = STEP_ORDER.indexOf(guidedStep);
+  const stepLabels = isEsc
+    ? [t('wizard.esc.step1'), t('wizard.esc.step2'), t('wizard.esc.step3'), t('wizard.esc.step4')]
+    : [t('wizard.elevator.step1'), t('wizard.elevator.step2'), t('wizard.elevator.step3'), t('wizard.elevator.step4')];
 
   return (
-    <aside
-      className="guided-wizard ui-panel"
-      data-testid="guided-wizard"
-      aria-label={t('wizard.aria')}
-    >
-      <header className="wizard-header">
-        <div className="wizard-header-top">
-          <p className="ui-eyebrow">{t('wizard.eyebrow')}</p>
-          <span className="wizard-step-count">
-            {t('wizard.stepCount', { n: stepIndex + 1 })}
-          </span>
+    <aside className="wizard-panel" aria-label={t('wizard.eyebrow')}>
+      <div className="panel-head">
+        <div>
+          <div className="panel-eyebrow">{t('wizard.eyebrow')}</div>
+          <h2 className="panel-title">{stepLabels[stepIndex] ?? stepLabels[0]}</h2>
         </div>
-        <h2 className="wizard-title">{t(STEP_LABEL_KEYS[guidedStep])}</h2>
-        <div className="wizard-progress" aria-hidden="true">
-          {STEPS.map((step, index) => (
-            <span
-              key={step}
-              className={`wizard-progress-seg${
-                index <= stepIndex ? ' is-done' : ''
-              }${index === stepIndex ? ' is-current' : ''}`}
-            />
-          ))}
-        </div>
-      </header>
-
-      <div className="wizard-body">
-        {guidedStep === 'machine' ? (
-          <div className="wizard-section">
-            <h3 className="wizard-heading">
-              {t('wizard.step.machine.heading')}
-            </h3>
-            <p className="wizard-sub">{t('wizard.step.machine.sub')}</p>
-
-            <div className="wizard-model-list">
-              {MACHINE_EXPLAINER.map((card) => {
-                const active = config.modelId === card.modelId;
-                const title = localized(
-                  locale,
-                  card.title.en,
-                  card.title.id,
-                );
-                return (
-                  <button
-                    key={card.id}
-                    type="button"
-                    data-testid={`wizard-model-${card.modelId}`}
-                    aria-pressed={active}
-                    aria-label={t('wizard.model.aria', {
-                      model: card.model,
-                      title,
-                    })}
-                    onClick={() => handleModelSelect(card.modelId)}
-                    className="wizard-card wizard-model-card"
-                  >
-                    <span className="wizard-card-top">
-                      <span className="wizard-model-code">{card.model}</span>
-                      <span className="wizard-check" aria-hidden="true">
-                        {active ? (
-                          <Check size={13} strokeWidth={2.6} />
-                        ) : null}
-                      </span>
-                    </span>
-                    <span className="wizard-card-title">{title}</span>
-                    <span className="wizard-card-text">
-                      {localized(locale, card.summary.en, card.summary.id)}
-                    </span>
-                    <span className="wizard-bullets">
-                      {card.bullets.map((bullet, index) => (
-                        <span key={index} className="wizard-bullet">
-                          {localized(locale, bullet.en, bullet.id)}
-                        </span>
-                      ))}
-                    </span>
-                    {active ? (
-                      <span className="wizard-selected-tag">
-                        {t('wizard.model.selected')}
-                      </span>
-                    ) : null}
-                  </button>
-                );
-              })}
-            </div>
-
-            {productMode === 'escalator' ? (
-              <div className="wizard-note">
-                <p>{t('wizard.machine.escalatorNote')}</p>
-                <button
-                  type="button"
-                  data-testid="wizard-machine-switch-elevator"
-                  onClick={() => setProductMode('elevator')}
-                  className="wizard-inline-btn"
-                >
-                  {t('wizard.machine.switchElevator')}
-                </button>
-              </div>
-            ) : null}
-          </div>
-        ) : null}
-
-        {guidedStep === 'cabin' ? (
-          <div className="wizard-section">
-            <h3 className="wizard-heading">
-              {t('wizard.step.cabin.heading')}
-            </h3>
-            <p className="wizard-sub">{t('wizard.step.cabin.sub')}</p>
-
-            <div className="wizard-mood-list">
-              {MOODS.map((mood) => {
-                const active =
-                  mood.presetId !== null && config.presetId === mood.presetId;
-                const name = t(mood.labelKey);
-                return (
-                  <button
-                    key={mood.id}
-                    type="button"
-                    data-testid={`wizard-mood-${mood.id}`}
-                    aria-pressed={active}
-                    aria-label={t('wizard.mood.applyAria', { name })}
-                    onClick={() => {
-                      if (mood.presetId) applyPreset(mood.presetId);
-                    }}
-                    className="wizard-card wizard-mood-card"
-                  >
-                    <span className="wizard-card-top">
-                      <span className="wizard-card-title">{name}</span>
-                      <span className="wizard-check" aria-hidden="true">
-                        {active ? (
-                          <Check size={13} strokeWidth={2.6} />
-                        ) : null}
-                      </span>
-                    </span>
-                    <span className="wizard-mood-meta">
-                      <span className="wizard-swatches" aria-hidden="true">
-                        {mood.swatches.map((color) => (
-                          <span
-                            key={color}
-                            className="wizard-swatch"
-                            style={{ backgroundColor: color }}
-                          />
-                        ))}
-                      </span>
-                      <span className="wizard-sku">
-                        {mood.presetId ?? '—'}
-                      </span>
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div
-              className="wizard-surface-row"
-              role="group"
-              aria-label={t('wizard.step.cabin.heading')}
-            >
-              {(['walls', 'ceiling', 'floor'] as const).map((surface) => {
-                const active = focusTarget === surface;
-                const label = t(FOCUS_KEYS[surface]);
-                return (
-                  <button
-                    key={surface}
-                    type="button"
-                    data-testid={`wizard-focus-${surface}`}
-                    aria-pressed={active}
-                    aria-label={t('wizard.focus.aria', { surface: label })}
-                    onClick={() => handleFocusSurface(surface)}
-                    className="wizard-pill"
-                  >
-                    {active ? (
-                      <Check size={12} strokeWidth={2.6} aria-hidden="true" />
-                    ) : null}
-                    <span>{label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        ) : null}
-
-        {guidedStep === 'touch' ? (
-          <div className="wizard-section">
-            <h3 className="wizard-heading">
-              {t('wizard.step.touch.heading')}
-            </h3>
-            <p className="wizard-sub">{t('wizard.step.touch.sub')}</p>
-
-            <div className="wizard-field">
-              <span className="wizard-field-label">
-                {t('wizard.touch.buttons')}
-              </span>
-              <div className="wizard-choice-grid two">
-                {BUTTON_OPTIONS.map((option) => {
-                  const active = config.button === option.code;
-                  const label = t(option.labelKey);
-                  return (
-                    <button
-                      key={option.code}
-                      type="button"
-                      data-testid={`wizard-button-${option.code}`}
-                      aria-pressed={active}
-                      aria-label={t('wizard.touch.buttonAria', {
-                        style: label,
-                      })}
-                      onClick={() => patchConfig({ button: option.code })}
-                      className="wizard-choice"
-                    >
-                      <span
-                        className={`wizard-button-glyph ${
-                          option.code === 'BC001'
-                            ? 'is-round'
-                            : 'is-square'
-                        }`}
-                        aria-hidden="true"
-                      >
-                        <span className="wizard-button-core" />
-                      </span>
-                      <span className="wizard-choice-text">
-                        <span>{label}</span>
-                        <span className="wizard-sku">{option.code}</span>
-                      </span>
-                      {active ? (
-                        <Check size={13} strokeWidth={2.6} aria-hidden="true" />
-                      ) : null}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="wizard-field">
-              <span className="wizard-field-label">
-                {t('wizard.touch.display')}
-              </span>
-              <div className="wizard-choice-grid three">
-                {DISPLAY_OPTIONS.map((option) => {
-                  const active = config.display === option.code;
-                  return (
-                    <button
-                      key={option.code}
-                      type="button"
-                      data-testid={`wizard-display-${option.code}`}
-                      aria-pressed={active}
-                      onClick={() => patchConfig({ display: option.code })}
-                      className="wizard-pill wizard-pill--stack"
-                    >
-                      {active ? (
-                        <Check
-                          size={12}
-                          strokeWidth={2.6}
-                          aria-hidden="true"
-                        />
-                      ) : null}
-                      <span>{t(option.labelKey)}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="wizard-field">
-              <span className="wizard-field-label">
-                {t('wizard.touch.handrail')}
-              </span>
-              <div className="wizard-pill-row">
-                {HANDRAIL_OPTIONS.map((option) => {
-                  const active = config.handrailPlacement === option.code;
-                  return (
-                    <button
-                      key={option.code}
-                      type="button"
-                      data-testid={`wizard-handrail-${option.code}`}
-                      aria-pressed={active}
-                      onClick={() =>
-                        patchConfig({ handrailPlacement: option.code })
-                      }
-                      className="wizard-pill"
-                    >
-                      {active ? (
-                        <Check
-                          size={12}
-                          strokeWidth={2.6}
-                          aria-hidden="true"
-                        />
-                      ) : null}
-                      <span>{t(option.labelKey)}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="wizard-field">
-              <label
-                className="wizard-field-label"
-                htmlFor="wizard-handrail-finish"
-              >
-                {t('wizard.touch.handrailFinish')}
-              </label>
-              <select
-                id="wizard-handrail-finish"
-                data-testid="wizard-handrail-finish"
-                value={config.handrail}
-                onChange={(event) =>
-                  patchConfig({ handrail: event.target.value })
-                }
-                className="wizard-select"
-              >
-                {handrails.map((finish) => (
-                  <option key={finish.code} value={finish.code}>
-                    {pickLabel(finish, locale)} · {finish.code}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="wizard-field">
-              <button
-                type="button"
-                role="switch"
-                data-testid="wizard-disability-toggle"
-                aria-checked={config.auxiliaryDisabilityCop}
-                onClick={() =>
-                  patchConfig({
-                    auxiliaryDisabilityCop:
-                      !config.auxiliaryDisabilityCop,
-                  })
-                }
-                className="wizard-toggle-card"
-              >
-                <span className="wizard-toggle-text">
-                  <span className="wizard-field-label">
-                    {t('wizard.touch.disability')}
-                  </span>
-                  <span className="wizard-field-hint">
-                    {t('wizard.touch.disabilityHint')}
-                  </span>
-                </span>
-                <span
-                  className={`wizard-switch${
-                    config.auxiliaryDisabilityCop ? ' is-on' : ''
-                  }`}
-                  aria-hidden="true"
-                >
-                  <span className="wizard-switch-knob" />
-                </span>
-              </button>
-            </div>
-
-            <div className="wizard-field">
-              <span className="wizard-field-label">
-                {t('wizard.touch.floorTitle')}
-              </span>
-              <span className="wizard-field-hint">
-                {t('wizard.touch.floorSub')}
-              </span>
-              <div
-                className="wizard-floor-grid"
-                role="group"
-                aria-label={t('wizard.touch.floorTitle')}
-              >
-                {Array.from({ length: 12 }, (_, index) => index + 1).map(
-                  (floor) => {
-                    const active = pressedFloor === floor;
-                    return (
-                      <button
-                        key={floor}
-                        type="button"
-                        data-testid={`wizard-floor-${floor}`}
-                        aria-pressed={active}
-                        aria-label={t('wizard.touch.floorAria', {
-                          n: floor,
-                        })}
-                        onClick={() => setPressedFloor(floor)}
-                        className="wizard-floor-btn"
-                      >
-                        {active ? (
-                          <Check
-                            size={11}
-                            strokeWidth={2.8}
-                            aria-hidden="true"
-                          />
-                        ) : null}
-                        <span>{floor}</span>
-                      </button>
-                    );
-                  },
-                )}
-              </div>
-              <p className="wizard-readout" aria-live="polite">
-                {t('wizard.touch.floorPressed', { n: pressedFloor })}
-              </p>
-            </div>
-          </div>
-        ) : null}
-
-        {guidedStep === 'tech' ? (
-          <div className="wizard-section">
-            <h3 className="wizard-heading">
-              {t('wizard.step.tech.heading')}
-            </h3>
-            <p className="wizard-sub">{t('wizard.step.tech.sub')}</p>
-
-            <div className="wizard-toggle-list">
-              <button
-                type="button"
-                data-testid="wizard-xray-toggle"
-                aria-pressed={xrayMode}
-                onClick={() => setXrayMode(!xrayMode)}
-                className="wizard-toggle-card"
-              >
-                <span className="wizard-toggle-text">
-                  <span className="wizard-field-label">
-                    {t('xray.toggle')}
-                  </span>
-                  <span className="wizard-field-hint">
-                    {t('wizard.tech.xrayDesc')}
-                  </span>
-                </span>
-                <span className="wizard-check" aria-hidden="true">
-                  {xrayMode ? <Check size={13} strokeWidth={2.6} /> : null}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                data-testid="wizard-mech-motion"
-                aria-pressed={mechMotion}
-                onClick={toggleMechMotion}
-                className="wizard-toggle-card"
-              >
-                <span className="wizard-toggle-text">
-                  <span className="wizard-field-label">
-                    {t('wizard.tech.mechMotion')}
-                  </span>
-                  <span className="wizard-field-hint">
-                    {t('wizard.tech.mechMotionDesc')}
-                  </span>
-                </span>
-                <span className="wizard-check" aria-hidden="true">
-                  {mechMotion ? (
-                    <Check size={13} strokeWidth={2.6} />
-                  ) : null}
-                </span>
-              </button>
-            </div>
-
-            <div className="wizard-demo-grid">
-              <button
-                type="button"
-                data-testid="wizard-demo-ard"
-                aria-pressed={simMode === 'ard'}
-                onClick={() => toggleSim('ard')}
-                className="wizard-card wizard-demo-card"
-              >
-                <span className="wizard-card-top">
-                  <span className="wizard-card-title">
-                    {t('sim.ard')}
-                  </span>
-                  <span className="wizard-check" aria-hidden="true">
-                    {simMode === 'ard' ? (
-                      <Check size={13} strokeWidth={2.6} />
-                    ) : null}
-                  </span>
-                </span>
-                <span className="wizard-card-text">
-                  {t('wizard.tech.ardDesc')}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                data-testid="wizard-demo-seismic"
-                aria-pressed={simMode === 'seismic'}
-                onClick={() => toggleSim('seismic')}
-                className="wizard-card wizard-demo-card"
-              >
-                <span className="wizard-card-top">
-                  <span className="wizard-card-title">
-                    {t('sim.seismic')}
-                  </span>
-                  <span className="wizard-check" aria-hidden="true">
-                    {simMode === 'seismic' ? (
-                      <Check size={13} strokeWidth={2.6} />
-                    ) : null}
-                  </span>
-                </span>
-                <span className="wizard-card-text">
-                  {t('wizard.tech.seismicDesc')}
-                </span>
-              </button>
-            </div>
-
-            {simMode !== 'idle' ? (
-              <button
-                type="button"
-                data-testid="wizard-sim-stop"
-                onClick={() => setSimMode('idle')}
-                className="wizard-inline-btn"
-              >
-                {t('sim.stop')}
-              </button>
-            ) : null}
-
-            {productMode === 'escalator' ? (
-              <div className="wizard-note">
-                <p>{t('wizard.tech.escalatorNote')}</p>
-                <div className="wizard-note-actions">
-                  <button
-                    type="button"
-                    data-testid="wizard-escalator-motion"
-                    aria-pressed={escalatorRunning}
-                    onClick={toggleEscalatorRunning}
-                    className="wizard-inline-btn"
-                  >
-                    {escalatorRunning
-                      ? `${t('esc.motion.pause')} · ${t('esc.motion.running')}`
-                      : `${t('esc.motion.play')} · ${t('esc.motion.paused')}`}
-                  </button>
-                  <button
-                    type="button"
-                    data-testid="wizard-tech-switch-elevator"
-                    onClick={() => setProductMode('elevator')}
-                    className="wizard-inline-btn"
-                  >
-                    {t('wizard.tech.switchElevator')}
-                  </button>
-                </div>
-              </div>
-            ) : null}
-          </div>
-        ) : null}
+        <div className="badge crimson">{isEsc ? getEscalatorModel(activeModel as any).family : activeModel}</div>
+      </div>
+      <div className="wizard-steps" role="tablist" aria-label={t('wizard.eyebrow')}>
+        {stepLabels.map((label, i) => (
+          <button
+            key={STEP_ORDER[i]}
+            type="button"
+            role="tab"
+            aria-selected={i === stepIndex}
+            className={`wizard-step ${i === stepIndex ? 'is-active' : i < stepIndex ? 'is-done' : ''}`}
+            onClick={() => setGuidedStep(STEP_ORDER[i])}
+            title={label}
+          >
+            {i + 1}. {label}
+          </button>
+        ))}
       </div>
 
-      <footer className="wizard-footer">
+      <div className="wizard-body">
+        {isEsc ? (
+          <EscalatorSteps
+            step={guidedStep}
+            config={productCategory === 'conveyor' ? conveyorConfig : escalatorConfig}
+            patch={productCategory === 'conveyor' ? patchConveyorConfig : patchEscalatorConfig}
+            activeModel={activeModel}
+            onModel={(id) => setActiveModel(id)}
+            onToggleRun={() => {
+              if (productCategory === 'conveyor') toggleConveyorRunning();
+              else toggleEscalatorRunning();
+            }}
+            xrayMode={xrayMode}
+            onXray={(v) => setXrayMode(v)}
+            onFocus={focusPart}
+            locale={locale}
+            t={t}
+          />
+        ) : (
+          <ElevatorSteps
+            step={guidedStep}
+            activeModel={activeModel}
+            onModel={(id) => setActiveModel(id)}
+            config={config}
+            patchConfig={patchConfig}
+            applyPreset={applyPreset}
+            pressedFloor={pressedFloor}
+            setPressedFloor={setPressedFloor}
+            xrayMode={xrayMode}
+            simMode={simMode}
+            mechMotion={mechMotion}
+            setMechMotion={setMechMotion}
+            setSimMode={setSimMode}
+            setXrayMode={setXrayMode}
+            focusPart={focusPart}
+            locale={locale}
+            t={t}
+          />
+        )}
+      </div>
+
+      <div className="wizard-foot">
         <button
           type="button"
-          data-testid="wizard-back"
-          onClick={goBack}
-          disabled={stepIndex === 0}
-          className="wizard-nav-btn"
+          className="btn-secondary"
+          disabled={stepIndex <= 0}
+          style={{ opacity: stepIndex <= 0 ? 0.4 : 1 }}
+          onClick={() => setGuidedStep(STEP_ORDER[Math.max(0, stepIndex - 1)])}
         >
-          {t('wizard.back')}
+          ← {t('wizard.back')}
         </button>
+        <span className="wizard-count">{t('wizard.stepOf', { n: stepIndex + 1 })}</span>
         <button
           type="button"
-          data-testid="wizard-next"
-          onClick={goNext}
-          className="wizard-nav-btn is-primary"
+          className="btn-primary"
+          onClick={() => {
+            if (stepIndex >= 3) {
+              setXrayMode(true);
+              focusPart(isEsc ? 'esc-truss' : 'xray');
+            } else {
+              setGuidedStep(STEP_ORDER[stepIndex + 1]);
+            }
+          }}
         >
-          {stepIndex === STEPS.length - 1
-            ? t('wizard.finish')
-            : t('wizard.next')}
+          {stepIndex >= 3 ? t('wizard.finish') : `${t('wizard.next')} →`}
         </button>
-      </footer>
+      </div>
     </aside>
+  );
+}
+
+type TFunc = ReturnType<typeof useT>;
+
+function OptionButton({
+  active,
+  title,
+  sub,
+  dot,
+  onClick,
+}: {
+  active: boolean;
+  title: string;
+  sub?: string;
+  dot?: string;
+  onClick: () => void;
+}) {
+  return (
+    <button type="button" className={`wiz-option ${active ? 'is-active' : ''}`} onClick={onClick} aria-pressed={active}>
+      {dot ? <span className="wiz-dot">{dot}</span> : null}
+      <span className="wiz-option-main">
+        <span className="wiz-option-title">{title}</span>
+        {sub ? <span className="wiz-option-sub">{sub}</span> : null}
+      </span>
+    </button>
+  );
+}
+
+function ElevatorSteps({
+  step,
+  activeModel,
+  onModel,
+  config,
+  patchConfig,
+  applyPreset,
+  pressedFloor,
+  setPressedFloor,
+  xrayMode,
+  simMode,
+  mechMotion,
+  setMechMotion,
+  setSimMode,
+  setXrayMode,
+  focusPart,
+  locale,
+  t,
+}: {
+  step: GuidedStepId;
+  activeModel: string;
+  onModel: (id: ModelId) => void;
+  config: ReturnType<typeof useAppStore.getState>['config'];
+  patchConfig: (p: Partial<ReturnType<typeof useAppStore.getState>['config']>) => void;
+  applyPreset: (id: string) => void;
+  pressedFloor: number;
+  setPressedFloor: (n: number) => void;
+  xrayMode: boolean;
+  simMode: string;
+  mechMotion: boolean;
+  setMechMotion: (v: boolean) => void;
+  setSimMode: (m: any) => void;
+  setXrayMode: (v: boolean) => void;
+  focusPart: (f: any) => void;
+  locale: 'en' | 'id';
+  t: TFunc;
+}) {
+  const cap = getCapacitySpec(config.modelId, config.capacityId);
+  const machineChoices: Array<{ id: ModelId; dot: string }> = [
+    { id: 'M300', dot: 'M3' },
+    { id: 'M670', dot: 'M6' },
+    { id: 'S810', dot: 'S8' },
+    { id: 'HC-007', dot: 'HC' },
+    { id: 'A100', dot: 'A1' },
+  ];
+  const curated = ['JC-002', 'JC-003B', 'JH-001', 'JR-001', 'JR-104', 'JC-102', 'VC-007', 'VC-008A'];
+  const wallOptions = walls.filter((w) => !w.code.startsWith('ES-') || true);
+  const stdItems = useMemo(() => elevatorFunctions.standard.slice(0, 3).flatMap((g) => g.items), []);
+  const optGroupCount = elevatorFunctions.optional.length;
+
+  if (step === 'machine') {
+    return (
+      <>
+        <p className="wizard-hint">{t('wizard.machineHint')}</p>
+        <div className="option-list">
+          {machineChoices.map(({ id, dot }) => {
+            const model = getModelById(id);
+            return (
+              <OptionButton
+                key={id}
+                active={activeModel === id || (id === 'HC-007' && activeModel.startsWith('HC-'))}
+                dot={dot}
+                title={`${model.model} · ${locale === 'id' ? model.series_id : model.series_en}`}
+                sub={locale === 'id' ? model.note_id : model.note_en}
+                onClick={() => onModel(id)}
+              />
+            );
+          })}
+        </div>
+        <div className="split">
+          <div className="stat-card">
+            <div className="stat-label">{t('dock.dim')}</div>
+            <div className="stat-value mono">{cap ? `${cap.car_w_mm}×${cap.car_d_mm}×${cap.car_h_mm}` : '—'}</div>
+            <div className="stat-sub">{t('common.mm')} · {cap?.load_kg ?? 0} kg</div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-label">{t('wizard.standardWord')} / {t('wizard.optionalWord')}</div>
+            <div className="stat-value">ARD · UCMP</div>
+            <div className="stat-sub">EN 81-20/50 · EN 12015/16</div>
+          </div>
+        </div>
+        <div className="note-box">{localized({ en: getModelById(config.modelId).note_en, id: getModelById(config.modelId).note_id }, locale)}</div>
+      </>
+    );
+  }
+
+  if (step === 'cabin') {
+    return (
+      <>
+        <p className="wizard-hint">{t('wizard.cabinHint')}</p>
+        <div className="chip-row">
+          <button type="button" className="chip" onClick={() => focusPart('walls')}>{t('wizard.focusWalls')}</button>
+          <button type="button" className="chip" onClick={() => focusPart('ceiling')}>{t('wizard.focusCeiling')}</button>
+          <button type="button" className="chip" onClick={() => focusPart('floor')}>{t('wizard.focusFloor')}</button>
+        </div>
+        <div className="option-list">
+          {curated.map((id) => {
+            const p = getPresetById(id);
+            if (!p) return null;
+            return (
+              <button
+                key={id}
+                type="button"
+                className={`wiz-option ${config.presetId === id ? 'is-active' : ''}`}
+                onClick={() => applyPreset(id)}
+              >
+                <span className="wiz-dot">{p.series.slice(0, 2)}</span>
+                <span className="wiz-option-main">
+                  <span className="wiz-option-title">{locale === 'id' ? p.name_id : p.name_en}</span>
+                  <span className="wiz-option-sub">{locale === 'id' ? p.tag_id : p.tag_en}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="field-row">
+          <label className="field">
+            <span className="field-label">{t('dock.wallFinish')}</span>
+            <select className="select" value={config.sideWall} onChange={(e) => patchConfig({ sideWall: e.target.value })}>
+              {wallOptions.map((w) => (
+                <option key={w.code} value={w.code}>{w.code} · {pickLabel(w, locale)}</option>
+              ))}
+            </select>
+          </label>
+          <label className="field">
+            <span className="field-label">{t('dock.rearWall')}</span>
+            <select className="select" value={config.rearWall} onChange={(e) => patchConfig({ rearWall: e.target.value })}>
+              {wallOptions.map((w) => (
+                <option key={w.code} value={w.code}>{w.code} · {pickLabel(w, locale)}</option>
+              ))}
+            </select>
+          </label>
+          <label className="field">
+            <span className="field-label">{t('dock.ceilingFinish')}</span>
+            <select className="select" value={config.ceiling} onChange={(e) => patchConfig({ ceiling: e.target.value })}>
+              {ceilings.map((c) => (
+                <option key={c.code} value={c.code}>{c.code} · {pickLabel(c, locale)}</option>
+              ))}
+            </select>
+          </label>
+          <label className="field">
+            <span className="field-label">{t('dock.floorFinish')}</span>
+            <select className="select" value={config.floor} onChange={(e) => patchConfig({ floor: e.target.value })}>
+              {floors.map((f) => (
+                <option key={f.code} value={f.code}>{f.code} · {pickLabel(f, locale)}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+      </>
+    );
+  }
+
+  if (step === 'touch') {
+    return (
+      <>
+        <p className="wizard-hint">{t('wizard.touchHint')}</p>
+        <div className="chip-row">
+          <button type="button" className="chip" onClick={() => focusPart('cop')}>{t('wizard.focusCop')}</button>
+          <button type="button" className="chip" onClick={() => focusPart('buttons')}>{t('wizard.focusButtons')}</button>
+          <button type="button" className="chip" onClick={() => focusPart('handrail')}>{t('wizard.focusHandrail')}</button>
+        </div>
+        <div className="wiz-display">
+          <div>
+            <div className="wiz-display-meta">{t('wizard.liveDisplay')} · {config.cop}</div>
+            <strong>{pressedFloor}</strong>
+          </div>
+          <div className="wiz-display-meta" style={{ alignItems: 'flex-end' }}>
+            <span>{t('wizard.selectedFloor')}</span>
+            <span className="wiz-display-arrow">▲</span>
+          </div>
+        </div>
+        <div className="field-row">
+          <label className="field">
+            <span className="field-label">{t('wizard.copSelect')}</span>
+            <select className="select" value={config.cop} onChange={(e) => patchConfig({ cop: e.target.value as any })}>
+              {cops.map((c) => <option key={c.code} value={c.code}>{c.code}</option>)}
+            </select>
+          </label>
+          <label className="field">
+            <span className="field-label">{t('wizard.displaySelect')}</span>
+            <select className="select" value={config.display} onChange={(e) => patchConfig({ display: e.target.value as any })}>
+              {displays.map((d) => <option key={d.code} value={d.code}>{pickLabel(d, locale)}</option>)}
+            </select>
+          </label>
+          <label className="field">
+            <span className="field-label">{t('wizard.buttonSelect')}</span>
+            <select className="select" value={config.button} onChange={(e) => patchConfig({ button: e.target.value as any })}>
+              {buttonFinishes.map((b) => <option key={b.code} value={b.code}>{b.code}</option>)}
+            </select>
+          </label>
+          <label className="field">
+            <span className="field-label">{t('dock.handrail')}</span>
+            <select className="select" value={config.handrail} onChange={(e) => patchConfig({ handrail: e.target.value })}>
+              {handrails.map((h) => <option key={h.code} value={h.code}>{h.code} · {pickLabel(h, locale)}</option>)}
+            </select>
+          </label>
+          <label className="field">
+            <span className="field-label">{t('wizard.handrailPlacement')}</span>
+            <select className="select" value={config.handrailPlacement} onChange={(e) => patchConfig({ handrailPlacement: e.target.value as any })}>
+              {['none', 'rear', 'sides', 'three-sides'].map((p) => (
+                <option key={p} value={p}>{t(`wizard.placement.${p}`)}</option>
+              ))}
+            </select>
+          </label>
+          <label className="field">
+            <span className="field-label">{t('wizard.auxCop')}</span>
+            <button
+              type="button"
+              className={`chip ${config.auxiliaryDisabilityCop ? 'is-active' : ''}`}
+              onClick={() => patchConfig({ auxiliaryDisabilityCop: !config.auxiliaryDisabilityCop })}
+              style={{ height: 31, justifyContent: 'center' }}
+            >
+              {config.auxiliaryDisabilityCop ? t('common.on') : t('common.off')}
+            </button>
+          </label>
+        </div>
+        <div>
+          <span className="field-label">{t('wizard.pressFloor')}</span>
+          <div className="floor-grid">
+            {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => (
+              <button
+                key={n}
+                type="button"
+                className={`floor-btn ${pressedFloor === n ? 'is-active' : ''}`}
+                onClick={() => {
+                  setPressedFloor(n);
+                  focusPart('buttons');
+                }}
+              >
+                {n}
+              </button>
+            ))}
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  // tech step
+  return (
+    <>
+      <p className="wizard-hint">{t('wizard.techHint')}</p>
+      <div className="option-list">
+        <OptionButton
+          active={mechMotion}
+          dot="⚙"
+          title={mechMotion ? t('wizard.stopMechanism') : t('wizard.runMechanism')}
+          sub="PM gearless · rope & counterweight"
+          onClick={() => {
+            setMechMotion(!mechMotion);
+            focusPart('xray');
+          }}
+        />
+        <OptionButton
+          active={simMode === 'ard'}
+          dot="↯"
+          title={t('wizard.runArd')}
+          sub="Auto-wakeup · nearest floor · doors open"
+          onClick={() => {
+            setSimMode('ard');
+            setXrayMode(true);
+            focusPart('xray');
+          }}
+        />
+        <OptionButton
+          active={simMode === 'seismic'}
+          dot="≈"
+          title={t('wizard.runSeismic')}
+          sub="Earthquake sensor · nearest floor stop"
+          onClick={() => {
+            setSimMode('seismic');
+            setXrayMode(true);
+            focusPart('xray');
+          }}
+        />
+        <OptionButton
+          active={xrayMode}
+          dot="◇"
+          title={t('wizard.xray')}
+          sub="Hoistway cutaway · guide rails · traction"
+          onClick={() => {
+            setXrayMode(!xrayMode);
+            focusPart('xray');
+          }}
+        />
+      </div>
+      {(simMode !== 'idle' || mechMotion) ? (
+        <div className="note-box">
+          {simMode === 'ard' ? t('wizard.ardActive') : simMode === 'seismic' ? t('wizard.seismicActive') : t('wizard.live')}
+        </div>
+      ) : null}
+      <div className="badge-row">
+        <span className="badge crimson">{t('wizard.standardCount')}</span>
+        <span className="badge">{t('wizard.optionalFeatures')}: {optGroupCount}</span>
+      </div>
+      <div className="feature-list">
+        {stdItems.slice(0, 9).map((item, i) => (
+          <div className="feature-row" key={i}><span>{item}</span><span className="feature-code">●</span></div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+function EscalatorSteps({
+  step,
+  config,
+  patch,
+  activeModel,
+  onModel,
+  onToggleRun,
+  xrayMode,
+  onXray,
+  onFocus,
+  locale,
+  t,
+}: {
+  step: GuidedStepId;
+  config: EscalatorConfig;
+  patch: (p: Partial<EscalatorConfig>) => void;
+  activeModel: string;
+  onModel: (id: any) => void;
+  onToggleRun: () => void;
+  xrayMode: boolean;
+  onXray: (v: boolean) => void;
+  onFocus: (f: any) => void;
+  locale: 'en' | 'id';
+  t: TFunc;
+}) {
+  const layout = useMemo(() => computeEscalatorLayout(config), [config]);
+  const reactions = useMemo(() => computeReactionForces(config), [config]);
+  const model = layout.model;
+
+  if (step === 'machine') {
+    const groups: Array<{ key: string; ids: string[] }> = [
+      { key: 'commercial', ids: ['FES-302', 'FES-352', 'FES-303'] },
+      { key: 'public', ids: ['FEH302', 'FEH303', 'FEH352'] },
+      { key: 'highRise', ids: ['FEH20'] },
+      { key: 'conveyor', ids: ['FET10', 'FET12', 'FEF10', 'FEF12', 'FEB-302'] },
+      { key: 'movingWalk', ids: ['FEW'] },
+    ];
+    return (
+      <>
+        <p className="wizard-hint">{t('wizard.esc.machineHint')}</p>
+        {groups.map((g) => (
+          <div key={g.key}>
+            <span className="field-label">{t(`wizard.${g.key}`)}</span>
+            <div className="option-list">
+              {g.ids.map((id) => {
+                const m = escalatorModels.find((x) => x.id === id);
+                if (!m) return null;
+                const isConv = m.category === 'conveyor';
+                return (
+                  <OptionButton
+                    key={id}
+                    active={activeModel === id}
+                    dot={m.family.slice(0, 3)}
+                    title={`${m.id} · ${m.angle_deg}°${m.id === 'FEW' ? ' · 0–6°' : ''}`}
+                    sub={`${isConv ? t('wizard.conveyor') : t('wizard.public')} · ${m.speed_ms} m/s · ${m.id === 'FEW' ? '20–120 m' : `${m.rise_min_m}–${m.rise_max_m} m`}`}
+                    onClick={() => onModel(m.id)}
+                  />
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </>
+    );
+  }
+
+  if (step === 'cabin') {
+    const isFEW = model.id === 'FEW';
+    const riseMin = isFEW ? 20000 : Math.round(model.rise_min_m * 1000);
+    const riseMax = isFEW ? 30000 : Math.round(model.rise_max_m * 1000);
+    const step = isFEW ? 500 : model.rise_max_m > 10 ? 100 : 50;
+    const widths = model.step_widths_mm;
+    return (
+      <>
+        <p className="wizard-hint">{t('wizard.esc.sizeHint')}</p>
+        <div className="range-wrap">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+            <span className="field-label">{isFEW ? t('wizard.length') : t('wizard.rise')}</span>
+            <strong style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>
+              {isFEW ? `${formatM(config.riseMm)} m` : `${formatM(config.riseMm)} m`}
+            </strong>
+          </div>
+          <input
+            className="range"
+            type="range"
+            min={riseMin}
+            max={riseMax}
+            step={step}
+            value={Math.min(riseMax, Math.max(riseMin, config.riseMm))}
+            onChange={(e) => patch({ riseMm: Number(e.target.value) })}
+          />
+          <div style={{ display: 'flex', justifyContent: 'space-between' }} className="stat-sub">
+            <span>{formatM(riseMin)} m</span>
+            <span>{formatM(riseMax)} m</span>
+          </div>
+        </div>
+        <div>
+          <span className="field-label">{isFEW ? t('wizard.palletWidth') : t('wizard.stepWidth')}</span>
+          <div className="chip-row">
+            {widths.map((w) => (
+              <button
+                key={w}
+                type="button"
+                className={`chip ${config.stepWidthMm === w ? 'is-active' : ''}`}
+                onClick={() => patch({ stepWidthMm: w })}
+              >
+                {w} mm
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="split">
+          <div className="stat-card">
+            <div className="stat-label">{isFEW ? t('wizard.length') : t('wizard.rise')}</div>
+            <div className="stat-value mono">{layout.lengthM.toFixed(2)} m</div>
+            <div className="stat-sub">{isFEW ? 'L walk' : `L = AA + H×${model.cc_factor} + BB`}</div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-label">{t('wizard.steps')}</div>
+            <div className="stat-value mono">{layout.stepCount}</div>
+            <div className="stat-sub">{model.angle_deg > 0 ? `${model.angle_deg}° · 400 mm pitch` : '400 mm pallet pitch'}</div>
+          </div>
+        </div>
+        <div>
+          <span className="field-label">{t('wizard.reactions')} · kN</span>
+          <div className="split">
+            <div className="stat-card">
+              <div className="stat-label">R1</div>
+              <div className="stat-value mono">{reactions.R1.toFixed(1)}</div>
+            </div>
+            <div className="stat-card">
+              <div className="stat-label">R2</div>
+              <div className="stat-value mono">{reactions.R2.toFixed(1)}</div>
+            </div>
+            <div className="stat-card">
+              <div className="stat-label">R3</div>
+              <div className="stat-value mono">{reactions.R3.toFixed(1)}</div>
+            </div>
+            {reactions.R4 != null ? (
+              <div className="stat-card">
+                <div className="stat-label">R4</div>
+                <div className="stat-value mono">{reactions.R4.toFixed(1)}</div>
+              </div>
+            ) : null}
+          </div>
+          <div className="note-box" style={{ marginTop: 6 }}>{reactions.note}</div>
+        </div>
+        {isFEW ? <div className="note-box">{t('wizard.fewNote')}</div> : null}
+      </>
+    );
+  }
+
+  if (step === 'touch') {
+    return (
+      <>
+        <p className="wizard-hint">{t('wizard.esc.styleHint')}</p>
+        <div className="chip-row">
+          <button type="button" className="chip" onClick={() => onFocus('esc-comb')}>{t('wizard.focusNewel')}</button>
+          <button type="button" className="chip" onClick={() => onFocus('esc-hero')}>{t('wizard.focusHero')}</button>
+        </div>
+        <div>
+          <span className="field-label">{t('wizard.balustrade')}</span>
+          <div className="option-list">
+            <OptionButton
+              active={config.balustrade === 'slim-glass'}
+              dot="◌"
+              title={t('wizard.balustrade.glass')}
+              sub="FES / FEH / FET / FEW"
+              onClick={() => patch({ balustrade: 'slim-glass' })}
+            />
+            <OptionButton
+              active={config.balustrade === 'inclined-ss'}
+              dot="▰"
+              title={t('wizard.balustrade.ss')}
+              sub="Stainless steel cladding option"
+              onClick={() => patch({ balustrade: 'inclined-ss' })}
+            />
+          </div>
+        </div>
+        <div>
+          <span className="field-label">{t('wizard.handrailColor')}</span>
+          <div className="swatch-row">
+            {handrailColors.map((c) => (
+              <button
+                key={c.name}
+                type="button"
+                className={`swatch-btn ${config.handrailColor === c.name ? 'is-active' : ''}`}
+                title={locale === 'id' ? c.label_id : c.name}
+                onClick={() => patch({ handrailColor: c.name as any })}
+              >
+                <span style={{ background: c.swatch }} />
+              </button>
+            ))}
+          </div>
+          <div className="stat-sub" style={{ marginTop: 4 }}>{locale === 'id' ? handrailColors.find((c) => c.name === config.handrailColor)?.label_id : config.handrailColor}</div>
+        </div>
+        <div className="split">
+          <button
+            type="button"
+            className={`chip ${config.skirtLed ? 'is-active' : ''}`}
+            onClick={() => patch({ skirtLed: !config.skirtLed })}
+            style={{ justifyContent: 'center', padding: '8px 10px' }}
+          >
+            {t('wizard.skirtLed')}: {config.skirtLed ? t('common.on') : t('common.off')}
+          </button>
+          <button
+            type="button"
+            className={`chip ${config.combLed ? 'is-active' : ''}`}
+            onClick={() => patch({ combLed: !config.combLed })}
+            style={{ justifyContent: 'center', padding: '8px 10px' }}
+          >
+            {t('wizard.combLed')}: {config.combLed ? t('common.on') : t('common.off')}
+          </button>
+        </div>
+        <div className="split">
+          <div className="stat-card">
+            <div className="stat-label">{t('wizard.speed')}</div>
+            <div className="stat-value mono">{model.speed_ms} m/s</div>
+            <div className="stat-sub">{model.speed_options_ms.join(' / ')} m/s</div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-label">{t('wizard.inclination')}</div>
+            <div className="stat-value mono">{model.angle_deg}°</div>
+            <div className="stat-sub">{model.standard_ref}</div>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  // tech step
+  const col =
+    model.id === 'FES-302' || model.id === 'FES-352' || model.id === 'FES-303' || model.id === 'FEB-302'
+      ? 'FES'
+      : model.id === 'FEH20'
+        ? 'FEH20'
+        : model.id.startsWith('FEH')
+          ? 'FEH'
+          : model.id === 'FEW'
+            ? 'FEW'
+            : 'FET_FEF';
+  const rows = escalatorFeatures.filter((f) => (f as any)[col] !== 'X').slice(0, 10);
+  const stdCount = escalatorFeatures.filter((f) => (f as any)[col] === '●').length;
+  const optCount = escalatorFeatures.filter((f) => (f as any)[col] === '○').length;
+  return (
+    <>
+      <p className="wizard-hint">{t('wizard.esc.techHint')}</p>
+      <div className="option-list">
+        <OptionButton
+          active={config.running}
+          dot={config.running ? '■' : '▶'}
+          title={config.running ? t('wizard.pause') : t('wizard.play')}
+          sub="Step chain · 400 mm pitch · 0.5 m/s"
+          onClick={onToggleRun}
+        />
+        <OptionButton
+          active={xrayMode}
+          dot="◇"
+          title={t('wizard.xray')}
+          sub="Warren truss · drive sprocket · main shaft brake"
+          onClick={() => {
+            onXray(!xrayMode);
+            onFocus('esc-truss');
+          }}
+        />
+      </div>
+      <div className="chip-row">
+        <button type="button" className="chip" onClick={() => onFocus('esc-truss')}>{t('wizard.focusTruss')}</button>
+        <button type="button" className="chip" onClick={() => onFocus('esc-comb')}>{t('wizard.focusNewel')}</button>
+      </div>
+      <div className="badge-row">
+        <span className="badge crimson">{stdCount} {t('wizard.standardWord')}</span>
+        <span className="badge">{optCount} {t('wizard.optionalWord')}</span>
+        <span className="badge">{model.standard_ref}</span>
+      </div>
+      {model.id === 'FEB-302' ? <div className="note-box">{t('wizard.febNote')}</div> : null}
+      <div className="feature-list">
+        {rows.map((f) => {
+          const sym = (f as any)[col];
+          return (
+            <div className="feature-row" key={f.no}>
+              <span>{locale === 'id' ? f.name_id : f.name_en}</span>
+              <span className={`feature-code ${sym === '●' ? 'matrix-yes' : sym === '○' ? 'matrix-opt' : 'matrix-no'}`}>{sym}</span>
+            </div>
+          );
+        })}
+      </div>
+      <div className="note-box">{t('wizard.catalogNote')}</div>
+    </>
   );
 }

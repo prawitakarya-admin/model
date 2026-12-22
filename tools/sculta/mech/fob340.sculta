@@ -1,0 +1,38 @@
+# SJEC FOB-340 lobby hall call box — wall-mounted, upper recessed glass screen + lower hairline plate
+# Authored x=width, y=height, z=depth (0 mount back .. front), then rot x90.
+# Exported GLB: Y-up, front +Z, mount-back plane at z=0, centered x/y.
+
+body0 = box(0.150,0.240,0.018, at=(0,0,0.009)) | bevel(all,0.006,2)
+screen_pocket = box(0.114,0.090,0.042, at=(0,0.056,0.028)) | bevel(all,0.0022,1)
+body = body0 | cut(screen_pocket)
+body = body | rot(90,0,0) | smooth(35) | mat("fob_stainless", color=(0.60,0.63,0.66), metallic=0.9, roughness=0.32)
+
+display = box(0.110,0.086,0.0035, at=(0,0.056,0.00975)) | bevel(all,0.0010,1)
+display = display | rot(90,0,0) | smooth(35) | mat("fob_glass", color=(0.012,0.020,0.028), metallic=0.18, roughness=0.06)
+
+plate = box(0.120,0.086,0.0032, at=(0,-0.052,0.0176)) | bevel(all,0.0014,2)
+plate = plate | rot(90,0,0) | smooth(35) | mat("fob_hairline_steel", color=(0.66,0.68,0.70), metallic=0.95, roughness=0.40)
+
+# Small status line on glass (emissive)
+screen_led = box(0.034,0.0015,0.0010, at=(0,0.029,0.0119)) | bevel(all,0.0003,1)
+screen_led = screen_led | rot(90,0,0) | mat("fob_screen_led", color=(0.22,0.45,0.58), metallic=0, roughness=0.3, emissive=(0.16,0.42,0.58))
+
+# Two compact hall-call buttons on the hairline plate
+collar_prof = [(0.0094,0.0),(0.0120,0.0),(0.0120,0.0020),(0.0112,0.0028),(0.0100,0.0028),(0.0094,0.0020),(0.0094,0.0)]
+cap_prof = [(0.0,0.0),(0.0078,0.0),(0.0078,0.0045),(0.0070,0.0056),(0.0048,0.0063),(0.0,0.0065)]
+halo_prof = [(0.0078,0.0016),(0.0094,0.0016),(0.0094,0.0031),(0.0078,0.0031),(0.0078,0.0016)]
+
+ring_l = revolve(collar_prof, segs=32) | move(-0.026,-0.052,0.0190) | rot(90,0,0)
+ring_r = revolve(collar_prof, segs=32) | move(0.026,-0.052,0.0190) | rot(90,0,0)
+collars = [ring_l, ring_r] | smooth(32) | mat("fob_btn_collar", color=(0.78,0.80,0.82), metallic=0.95, roughness=0.22)
+
+halo_l = revolve(halo_prof, segs=32) | move(-0.026,-0.052,0.0190) | rot(90,0,0)
+halo_r = revolve(halo_prof, segs=32) | move(0.026,-0.052,0.0190) | rot(90,0,0)
+halos = [halo_l, halo_r] | smooth(32) | mat("fob_btn_halo", color=(0.25,0.50,0.62), metallic=0, roughness=0.3, emissive=(0.12,0.48,0.68))
+
+cap_l = revolve(cap_prof, segs=32) | move(-0.026,-0.052,0.0190) | rot(90,0,0)
+cap_r = revolve(cap_prof, segs=32) | move(0.026,-0.052,0.0190) | rot(90,0,0)
+caps = [cap_l, cap_r] | smooth(32) | mat("fob_btn_cap", color=(0.48,0.50,0.53), metallic=0.85, roughness=0.26)
+
+del("body0"); del("screen_pocket")
+del("ring_l"); del("ring_r"); del("halo_l"); del("halo_r"); del("cap_l"); del("cap_r")

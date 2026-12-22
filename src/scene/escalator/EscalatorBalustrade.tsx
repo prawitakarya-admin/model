@@ -1,498 +1,269 @@
-/**
- * EscalatorBalustrade — slim-glass or inclined-stainless balustrades with
- * chamfered 10 mm single-pass tempered glass (zero transmission), continuous
- * glossy black rubber handrail loops sweeping around 180° newels capped with
- * `NewelCapAsset`, red E-stop + key switch hardware, skirt deflector brushes,
- * and additive skirt/comb LED strips. Geometry is merged per material for lean
- * draw calls; textures ≤ 1.
- */
-import { memo, useEffect, useMemo } from 'react';
-import type { JSX } from 'react';
+import { useMemo } from 'react';
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import type { BalustradeType, EscalatorConfig } from '../../types/sjec';
+import { getHandrailColor } from '../../data/catalog';
+import { getPbrMaterial } from '../materials/pbrLibrary';
+import { EscNewelAsset } from '../assets/AssetLoader';
 import type { EscalatorLayout } from './escalatorMath';
-import { ESCALATOR_COMB_INSET_M, ESCALATOR_LANDING_Y_M } from './escalatorMath';
-import { NewelCapAsset } from '../assets/MechAssetLoader';
 
-const RAIL_H = 0.95; // handrail centerline above steps / landing
-const GLASS_TOP = 0.9; // glass head below the steel cap
-const GLASS_LO = 0.07; // glass foot tucked into the skirt channel
-const GLASS_THICKNESS = 0.01; // 10 mm single-pass tempered glass
-const GLASS_CHAMFER = 0.01; // chamfered polished edge
-const SS_THICKNESS = 0.016;
-const NEWEL_R = 0.12; // 180° handrail newel bend radius
-const RAIL_DROP = 2 * NEWEL_R; // return handrail vertical drop
-const RAIL_TUBE_R = 0.034;
-
-type P2 = { z: number; y: number };
-type V2 = [number, number];
-type V3 = [number, number, number];
-
-function box(
-  w: number,
-  h: number,
-  d: number,
-  x: number,
-  y: number,
-  z: number,
-  rx = 0,
-  rz = 0,
-): THREE.BufferGeometry {
-  const g = new THREE.BoxGeometry(w, h, d);
-  if (rx !== 0 || rz !== 0) {
-    const m = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rx, 0, rz));
-    m.setPosition(x, y, z);
-    g.applyMatrix4(m);
-  } else {
-    g.translate(x, y, z);
-  }
-  return g;
-}
-
-/** Box beam between two profile points at a fixed x (length along local Z). */
-function beam(x: number, p1: P2, p2: P2, w: number, h: number): THREE.BufferGeometry {
-  const dz = p2.z - p1.z;
-  const dy = p2.y - p1.y;
-  const len = Math.max(0.01, Math.hypot(dz, dy));
-  const g = new THREE.BoxGeometry(w, h, len);
-  const m = new THREE.Matrix4().makeRotationX(Math.atan2(-dy, dz));
-  m.setPosition(x, (p1.y + p2.y) / 2, (p1.z + p2.z) / 2);
-  g.applyMatrix4(m);
-  return g;
-}
-
-/** Cylinder with its axis along world Z (newel E-stop buttons / key barrels). */
-function cylZ(r: number, len: number, x: number, y: number, z: number, seg = 14): THREE.BufferGeometry {
-  const g = new THREE.CylinderGeometry(r, r, len, seg);
-  g.rotateX(Math.PI / 2);
-  g.translate(x, y, z);
-  return g;
-}
-
-function mergeParts(parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
-  if (parts.length === 0) return new THREE.BufferGeometry();
-  const fallback = parts[0].clone();
-  const merged = mergeGeometries(parts, false);
-  parts.forEach((p) => p.dispose());
-  if (merged) {
-    fallback.dispose();
-    return merged;
-  }
-  return fallback;
-}
-
-/**
- * Chamfer-edged vertical panel spanning p1→p2 between heights lo/hi above the
- * step line. Built as a thin extrusion of the (z,y) parallelogram along X so
- * the glass thickness stays exactly 10 mm and corners carry a real chamfer.
- */
-function chamferedPanel(
-  p1: P2,
-  p2: P2,
-  xPlane: number,
-  lo: number,
-  hi: number,
+function prismGeometry(
+  z1: number,
+  y1: number,
+  z2: number,
+  y2: number,
+  height: number,
   thickness: number,
-  chamfer: number,
 ): THREE.BufferGeometry {
-  const raw: V2[] = [
-    [-p1.z, p1.y + lo],
-    [-p2.z, p2.y + lo],
-    [-p2.z, p2.y + hi],
-    [-p1.z, p1.y + hi],
+  const t = thickness / 2;
+  const verts = new Float32Array([
+    -t, y1, z1, -t, y2, z2, -t, y2 + height, z2, -t, y1 + height, z1,
+    t, y1, z1, t, y2, z2, t, y2 + height, z2, t, y1 + height, z1,
+  ]);
+  const idx = [
+    0, 2, 1, 0, 3, 2,
+    4, 5, 6, 4, 6, 7,
+    0, 1, 5, 0, 5, 4,
+    1, 2, 6, 1, 6, 5,
+    2, 3, 7, 2, 7, 6,
+    3, 0, 4, 3, 4, 7,
   ];
-  // Ensure CCW winding so ExtrudeGeometry normals point consistently.
-  let area = 0;
-  for (let i = 0; i < raw.length; i++) {
-    const a = raw[i];
-    const b = raw[(i + 1) % raw.length];
-    area += a[0] * b[1] - b[0] * a[1];
-  }
-  if (area < 0) raw.reverse();
-
-  const n = raw.length;
-  const pts: V2[] = [];
-  for (let i = 0; i < n; i++) {
-    const prev = raw[(i + n - 1) % n];
-    const cur = raw[i];
-    const next = raw[(i + 1) % n];
-    let vx = cur[0] - prev[0];
-    let vy = cur[1] - prev[1];
-    let l = Math.hypot(vx, vy) || 1;
-    vx /= l;
-    vy /= l;
-    pts.push([cur[0] - vx * chamfer, cur[1] - vy * chamfer]);
-    vx = next[0] - cur[0];
-    vy = next[1] - cur[1];
-    l = Math.hypot(vx, vy) || 1;
-    vx /= l;
-    vy /= l;
-    pts.push([cur[0] + vx * chamfer, cur[1] + vy * chamfer]);
-  }
-
-  const shape = new THREE.Shape();
-  shape.moveTo(pts[0][0], pts[0][1]);
-  for (let i = 1; i < pts.length; i++) shape.lineTo(pts[i][0], pts[i][1]);
-  shape.closePath();
-
-  const geo = new THREE.ExtrudeGeometry(shape, {
-    depth: thickness,
-    bevelEnabled: false,
-    steps: 1,
-    curveSegments: 1,
-  });
-  // Local z (extrusion) → world X thickness; local x (-z) → world Z.
-  geo.translate(0, 0, -thickness / 2);
-  geo.rotateY(-Math.PI / 2);
-  geo.translate(xPlane, 0, 0);
-  return geo;
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(verts, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
 }
 
-interface BalustradeGeometry {
-  panelGeo: THREE.BufferGeometry;
-  steelGeo: THREE.BufferGeometry;
-  rubberGeo: THREE.BufferGeometry;
-  redGeo: THREE.BufferGeometry;
-  ledSkirtGeo: THREE.BufferGeometry;
-  ledCombGeo: THREE.BufferGeometry;
-  newelCaps: { position: V3; rotation: V3 }[];
+interface Segment {
+  z1: number;
+  y1: number;
+  z2: number;
+  y2: number;
+  length: number;
 }
 
-function buildGeometry(layout: EscalatorLayout, balustrade: BalustradeType): BalustradeGeometry {
-  const yBot = layout.landingYM || ESCALATOR_LANDING_Y_M;
-  const H = layout.topY;
-  const W = layout.stepWidthM;
-  const Wo = layout.outerWidthM;
-  const combInset = layout.combInsetM || ESCALATOR_COMB_INSET_M;
-  const zBc = layout.bottomEdgeZ - combInset;
-  const zTc = layout.topEdgeZ + combInset;
-  const zBi = layout.inclineBottomZ;
-  const zTi = layout.inclineTopZ;
+export function EscalatorBalustrade({ layout, xrayMode }: { layout: EscalatorLayout; xrayMode: boolean }) {
+  const sideX = layout.outerWidthM / 2 - 0.075;
+  const deckY = layout.baseDeckY + 0.02;
+  const rise = layout.riseM;
+  const lowerEnd = layout.lowerLandingZ + 0.14;
+  const upperEnd = layout.upperLandingZ - 0.14;
+  const bottomIncline = layout.inclineBottomZ;
+  const topIncline = layout.inclineTopZ;
+  const topY = deckY + rise;
+  const color = getHandrailColor(layout.config.handrailColor);
+  const isGlass = layout.config.balustrade === 'slim-glass';
 
-  const xPanel = W / 2 + 0.06;
-  const xSkirt = W / 2 + 0.045;
-  const xRail = xPanel;
-
-  const panels: THREE.BufferGeometry[] = [];
-  const steel: THREE.BufferGeometry[] = [];
-  const rubber: THREE.BufferGeometry[] = [];
-  const red: THREE.BufferGeometry[] = [];
-  const ledSkirt: THREE.BufferGeometry[] = [];
-  const ledComb: THREE.BufferGeometry[] = [];
-
-  const profileSegs: [P2, P2][] = [
-    [{ z: zBc, y: yBot }, { z: zBi, y: yBot }],
-    [{ z: zBi, y: yBot }, { z: zTi, y: H }],
-    [{ z: zTi, y: H }, { z: zTc, y: H }],
-  ];
-
-  const isGlass = balustrade === 'slim-glass';
-  const panelThickness = isGlass ? GLASS_THICKNESS : SS_THICKNESS;
-  const panelChamfer = isGlass ? GLASS_CHAMFER : 0.012;
-
-  for (const s of [-1, 1]) {
-    const xg = s * xPanel;
-
-    // ── Chamfered glass / inclined stainless panels following the profile ──
-    for (const [p1, p2] of profileSegs) {
-      panels.push(
-        chamferedPanel(
-          p1,
-          p2,
-          xg,
-          GLASS_LO,
-          GLASS_TOP,
-          panelThickness,
-          panelChamfer,
-        ),
-      );
-    }
-
-    // ── Brushed-steel base skirt (≤0.28 m) + top cap + newel end posts ──
-    for (const [p1, p2] of profileSegs) {
-      steel.push(
-        beam(s * xSkirt, { z: p1.z, y: p1.y + 0.14 }, { z: p2.z, y: p2.y + 0.14 }, 0.03, 0.28),
-      );
-      steel.push(
-        beam(
-          xg,
-          { z: p1.z, y: p1.y + 0.925 },
-          { z: p2.z, y: p2.y + 0.925 },
-          0.058,
-          0.05,
-        ),
-      );
-      // Additive skirt LED strip tucked along the step-side lower skirt.
-      ledSkirt.push(
-        beam(
-          s * (W / 2 + 0.014),
-          { z: p1.z, y: p1.y + 0.02 },
-          { z: p2.z, y: p2.y + 0.02 },
-          0.014,
-          0.014,
-        ),
-      );
-      // Skirt deflector brush strips (dark bristles along every step edge).
-      rubber.push(
-        beam(
-          s * (W / 2 + 0.022),
-          { z: p1.z, y: p1.y + 0.062 },
-          { z: p2.z, y: p2.y + 0.062 },
-          0.028,
-          0.056,
-        ),
-      );
-    }
-
-    // Newel end posts (revised slim steel cheeks carrying the cap + hardware)
-    steel.push(box(0.06, 0.82, 0.16, xg, yBot + 0.45, zBc));
-    steel.push(box(0.06, 0.82, 0.16, xg, H + 0.45, zTc));
-
-    // ── Anti-climb guard: angled plate at the lower landing outer edge ──
-    steel.push(
-      box(
-        0.24,
-        0.02,
-        0.36,
-        s * (Wo / 2 - 0.1),
-        0.66,
-        layout.bottomEdgeZ - 0.9,
-        0,
-        s * 0.55,
-      ),
-    );
-
-    // ── Continuous glossy black rubber handrail loop ──
-    const pts: THREE.Vector3[] = [];
-    const push = (z: number, y: number) => pts.push(new THREE.Vector3(xg, y, z));
-    const flatN = 4;
-    const incN = 6;
-    const base = yBot + RAIL_H;
-    const topRail = H + RAIL_H;
-    const retBot = base - RAIL_DROP;
-    const retTop = topRail - RAIL_DROP;
-
-    for (let i = 0; i <= flatN; i++) {
-      push(zBc + ((zBi - zBc) * i) / flatN, base);
-    }
-    for (let i = 1; i <= incN; i++) {
-      const t = i / incN;
-      push(zBi + (zTi - zBi) * t, base + (H - yBot) * t);
-    }
-    for (let i = 1; i <= flatN; i++) {
-      push(zTi + ((zTc - zTi) * i) / flatN, topRail);
-    }
-    // Top newel 180° around the NewelCapAsset (bulges toward −Z)
-    const topArcN = 9;
-    for (let i = 1; i <= topArcN; i++) {
-      const phi = (i / topArcN) * Math.PI;
-      push(zTc - NEWEL_R * Math.sin(phi), topRail - NEWEL_R + NEWEL_R * Math.cos(phi));
-    }
-    // Return flat under the top landing, toward +Z
-    for (let i = 1; i <= flatN; i++) {
-      push(zTc + ((zTi - zTc) * i) / flatN, retTop);
-    }
-    // Return incline down, toward +Z
-    for (let i = 1; i <= incN; i++) {
-      const t = i / incN;
-      push(zTi + (zBi - zTi) * t, retTop - (H - yBot) * t);
-    }
-    // Return flat under the bottom landing, toward +Z
-    for (let i = 1; i <= flatN; i++) {
-      push(zBi + ((zBc - zBi) * i) / flatN, retBot);
-    }
-    // Bottom newel 180° around the NewelCapAsset (bulges toward +Z)
-    const botArcN = 9;
-    for (let i = 1; i <= botArcN; i++) {
-      const phi = (i / botArcN) * Math.PI;
-      push(zBc + NEWEL_R * Math.sin(phi), base - NEWEL_R - NEWEL_R * Math.cos(phi));
-    }
-    const curve = new THREE.CatmullRomCurve3(pts, true, 'centripetal', 0.5);
-    rubber.push(new THREE.TubeGeometry(curve, 200, RAIL_TUBE_R, 8, true));
-  }
-
-  // ── Newel hardware: red E-stop (left newel) + key switch (right newel) ──
-  for (const end of [0, 1]) {
-    const yBase = end === 0 ? yBot : H;
-    const zNewel = end === 0 ? zBc : zTc;
-    const dirOut = end === 0 ? 1 : -1;
-    const zFace = zNewel + dirOut * 0.08;
-    const yHw = yBase + 0.62;
-
-    // Red mushroom E-stop on the left cheek
-    const xStop = -xRail;
-    steel.push(cylZ(0.045, 0.012, xStop, yHw, zFace + dirOut * 0.006, 16));
-    red.push(cylZ(0.036, 0.012, xStop, yHw, zFace + dirOut * 0.016, 16));
-    red.push(cylZ(0.028, 0.028, xStop, yHw, zFace + dirOut * 0.034, 16));
-
-    // Key switch barrel on the right cheek
-    const xKey = xRail;
-    steel.push(cylZ(0.026, 0.014, xKey, yHw, zFace + dirOut * 0.007, 14));
-    steel.push(cylZ(0.019, 0.028, xKey, yHw, zFace + dirOut * 0.024, 14));
-    // Dark key slot (dark rubber material)
-    rubber.push(
-      box(0.005, 0.022, 0.012, xKey, yHw, zFace + dirOut * 0.04),
-    );
-  }
-
-  // ── Additive comb-edge LED strips under both stationary comb plates ──
-  ledComb.push(box(W + 0.07, 0.012, 0.022, 0, yBot - 0.004, zBc + 0.105));
-  ledComb.push(box(W + 0.07, 0.012, 0.022, 0, H - 0.004, zTc - 0.105));
-
-  const newelCaps: { position: V3; rotation: V3 }[] = [];
-  const yCapBot = yBot + RAIL_H - NEWEL_R;
-  const yCapTop = H + RAIL_H - NEWEL_R;
-  for (const s of [-1, 1]) {
-    newelCaps.push({ position: [s * xRail, yCapBot, zBc], rotation: [0, 0, 0] });
-    newelCaps.push({ position: [s * xRail, yCapTop, zTc], rotation: [0, Math.PI, 0] });
-  }
-
-  return {
-    panelGeo: mergeParts(panels),
-    steelGeo: mergeParts(steel),
-    rubberGeo: mergeParts(rubber),
-    redGeo: mergeParts(red),
-    ledSkirtGeo: mergeParts(ledSkirt),
-    ledCombGeo: mergeParts(ledComb),
-    newelCaps,
-  };
-}
-
-interface BalustradeMaterials {
-  panelMat: THREE.MeshStandardMaterial;
-  steelMat: THREE.MeshStandardMaterial;
-  rubberMat: THREE.MeshStandardMaterial;
-  redMat: THREE.MeshStandardMaterial;
-  ledSkirtMat: THREE.MeshBasicMaterial;
-  ledCombMat: THREE.MeshBasicMaterial;
-}
-
-function buildMaterials(
-  balustrade: BalustradeType,
-  xrayMode: boolean,
-): BalustradeMaterials {
-  const panelMat: THREE.MeshStandardMaterial =
-    balustrade === 'slim-glass'
-      ? new THREE.MeshStandardMaterial({
-          color: '#d2e4ea',
-          transparent: true,
-          opacity: xrayMode ? 0.12 : 0.22,
-          roughness: 0.06,
-          metalness: 0,
-          depthWrite: false,
-          side: THREE.DoubleSide,
-        })
-      : new THREE.MeshStandardMaterial({
-          color: '#b7bcc2',
-          metalness: 0.88,
-          roughness: 0.28,
-          transparent: xrayMode,
-          opacity: xrayMode ? 0.4 : 1,
-          depthWrite: !xrayMode,
-          side: THREE.DoubleSide,
-        });
-
-  return {
-    panelMat,
-    steelMat: new THREE.MeshStandardMaterial({
-      color: '#c8ccd2',
-      metalness: 0.86,
-      roughness: 0.3,
-    }),
-    rubberMat: new THREE.MeshStandardMaterial({
-      color: '#111316',
-      metalness: 0.08,
-      roughness: 0.22,
-    }),
-    redMat: new THREE.MeshStandardMaterial({
-      color: '#c8102e',
-      metalness: 0.25,
-      roughness: 0.36,
-    }),
-    ledSkirtMat: new THREE.MeshBasicMaterial({
-      color: '#eaf6ff',
+  const mats = useMemo(() => {
+    const glass = new THREE.MeshStandardMaterial({
+      color: '#bcdbe8',
+      metalness: 0.1,
+      roughness: 0.06,
       transparent: true,
-      opacity: 0.78,
-      blending: THREE.AdditiveBlending,
+      opacity: xrayMode ? 0.09 : 0.17,
       depthWrite: false,
-      toneMapped: false,
-    }),
-    ledCombMat: new THREE.MeshBasicMaterial({
-      color: '#ffe9c2',
-      transparent: true,
-      opacity: 0.78,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-      toneMapped: false,
-    }),
-  };
-}
+      side: THREE.DoubleSide,
+    });
+    const ss = new THREE.MeshStandardMaterial({
+      color: '#bdc2c6',
+      metalness: 0.9,
+      roughness: 0.27,
+      transparent: xrayMode,
+      opacity: xrayMode ? 0.28 : 1,
+      depthWrite: !xrayMode,
+      side: THREE.DoubleSide,
+    });
+    const handrail = new THREE.MeshStandardMaterial({
+      color: color.swatch,
+      metalness: layout.config.handrailColor === 'White' ? 0.05 : 0.14,
+      roughness: 0.48,
+    });
+    return {
+      glass,
+      ss,
+      panel: isGlass ? glass : ss,
+      handrail,
+      steel: getPbrMaterial('hairline'),
+      mirror: getPbrMaterial('mirror'),
+      dark: getPbrMaterial('dark'),
+      yellow: getPbrMaterial('yellow'),
+      led: new THREE.MeshStandardMaterial({ color: '#fff1cf', emissive: '#ffd489', emissiveIntensity: 1.55, roughness: 0.4 }),
+      red: new THREE.MeshStandardMaterial({ color: '#c21e26', emissive: '#52080b', emissiveIntensity: 0.6, roughness: 0.35 }),
+      green: new THREE.MeshStandardMaterial({ color: '#64e6a6', emissive: '#1fc176', emissiveIntensity: 1.4, roughness: 0.35 }),
+    };
+  }, [isGlass, xrayMode, color.swatch, layout.config.handrailColor]);
 
-export const EscalatorBalustrade = memo(function EscalatorBalustrade(props: {
-  layout: EscalatorLayout;
-  xrayMode: boolean;
-  /** Optional additive config; frozen two-prop calls default to slim glass + LEDs on. */
-  config?: EscalatorConfig;
-}): JSX.Element {
-  const { layout, xrayMode, config } = props;
-  const balustrade: BalustradeType = config?.balustrade ?? 'slim-glass';
-  const skirtLed = config?.skirtLed ?? true;
-  const combLed = config?.combLed ?? true;
+  const segments = useMemo<Segment[]>(() => {
+    const arr: Segment[] = [];
+    arr.push({ z1: lowerEnd, y1: deckY, z2: bottomIncline, y2: deckY, length: Math.max(0.05, lowerEnd - bottomIncline) });
+    arr.push({ z1: bottomIncline, y1: deckY, z2: topIncline, y2: topY, length: Math.hypot(bottomIncline - topIncline, rise) });
+    arr.push({ z1: topIncline, y1: topY, z2: upperEnd, y2: topY, length: Math.max(0.05, topIncline - upperEnd) });
+    return arr;
+  }, [lowerEnd, upperEnd, bottomIncline, topIncline, deckY, topY, rise]);
 
-  const geo = useMemo(() => buildGeometry(layout, balustrade), [layout, balustrade]);
-  const mats = useMemo(
-    () => buildMaterials(balustrade, xrayMode),
-    [balustrade, xrayMode],
+  const geometries = useMemo(
+    () => ({
+      panels: segments.map((s) => prismGeometry(s.z1, s.y1, s.z2, s.y2, 0.92, isGlass ? 0.02 : 0.045)),
+      skirts: segments.map((s) => prismGeometry(s.z1, s.y1, s.z2, s.y2, 0.22, 0.055)),
+      ledLow: segments.map((s) => prismGeometry(s.z1, s.y1 + 0.06, s.z2, s.y2 + 0.06, 0.018, 0.02)),
+      ledHigh: segments.map((s) => prismGeometry(s.z1, s.y1 + 0.96, s.z2, s.y2 + 0.96, 0.018, 0.018)),
+    }),
+    [segments, isGlass],
   );
 
-  useEffect(() => {
-    return () => {
-      geo.panelGeo.dispose();
-      geo.steelGeo.dispose();
-      geo.rubberGeo.dispose();
-      geo.redGeo.dispose();
-      geo.ledSkirtGeo.dispose();
-      geo.ledCombGeo.dispose();
+  const handrailCurves = useMemo(() => {
+    const hY = deckY + 1.03;
+    const make = (x: number) => {
+      const pts: THREE.Vector3[] = [
+        new THREE.Vector3(x, hY + rise, upperEnd + 0.02),
+        new THREE.Vector3(x, hY + rise, topIncline - 0.08),
+        new THREE.Vector3(x, hY + rise, topIncline),
+        new THREE.Vector3(x, hY, bottomIncline),
+        new THREE.Vector3(x, hY, bottomIncline + 0.08),
+        new THREE.Vector3(x, hY, lowerEnd - 0.02),
+      ];
+      const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.2);
+      return new THREE.TubeGeometry(curve, 64, 0.033, 10, false);
     };
-  }, [geo]);
+    return { left: make(-sideX), right: make(sideX) };
+  }, [sideX, lowerEnd, upperEnd, bottomIncline, topIncline, deckY, rise]);
 
-  useEffect(() => {
-    return () => {
-      mats.panelMat.dispose();
-      mats.steelMat.dispose();
-      mats.rubberMat.dispose();
-      mats.redMat.dispose();
-      mats.ledSkirtMat.dispose();
-      mats.ledCombMat.dispose();
-    };
-  }, [mats]);
+  const combY = layout.baseDeckY + 0.035;
+  const combBottomZ = lowerEnd - 0.06;
+  const combTopZ = upperEnd + 0.06;
 
   return (
     <group>
-      <mesh geometry={geo.panelGeo} material={mats.panelMat} castShadow={false} renderOrder={2} />
-      <mesh geometry={geo.steelGeo} material={mats.steelMat} castShadow={false} />
-      <mesh geometry={geo.rubberGeo} material={mats.rubberMat} castShadow={false} />
-      <mesh geometry={geo.redGeo} material={mats.redMat} castShadow={false} />
-      {skirtLed && (
-        <mesh
-          geometry={geo.ledSkirtGeo}
-          material={mats.ledSkirtMat}
-          castShadow={false}
-          renderOrder={3}
-        />
-      )}
-      {combLed && (
-        <mesh
-          geometry={geo.ledCombGeo}
-          material={mats.ledCombMat}
-          castShadow={false}
-          renderOrder={3}
-        />
-      )}
-      {geo.newelCaps.map((cap, i) => (
-        <NewelCapAsset key={i} position={cap.position} rotation={cap.rotation} />
+      {[-1, 1].map((side) => {
+        const x = side * sideX;
+        return (
+          <group key={`bal-${side}`}>
+            {/* glass / inclined stainless panels */}
+            {geometries.panels.map((g, i) => (
+              <mesh key={`panel-${i}`} geometry={g} position={[x, 0, 0]} material={mats.panel} />
+            ))}
+            {/* stainless skirting base panels */}
+            {geometries.skirts.map((g, i) => (
+              <mesh key={`skirt-${i}`} geometry={g} position={[x + side * 0.008, 0, 0]} material={mats.steel} castShadow />
+            ))}
+            {/* skirting / deck LED strips */}
+            {layout.config.skirtLed
+              ? geometries.ledLow.map((g, i) => (
+                  <mesh key={`ledlow-${i}`} geometry={g} position={[x + side * 0.04, 0, 0]} material={mats.led} />
+                ))
+              : null}
+            {layout.config.combLed
+              ? geometries.ledHigh.map((g, i) => (
+                  <mesh key={`ledhigh-${i}`} geometry={g} position={[x + side * 0.026, 0, 0]} material={mats.led} />
+                ))
+              : null}
+
+            {/* curved 180° newel caps at both ends */}
+            <group position={[x, deckY - 0.02, lowerEnd + 0.02]} scale={0.42}>
+              <EscNewelAsset />
+            </group>
+            <group position={[x, topY - 0.02, upperEnd - 0.02]} rotation={[0, Math.PI, 0]} scale={0.42}>
+              <EscNewelAsset />
+            </group>
+            {/* handrail nose returns */}
+            <mesh position={[x, deckY + 1.03, lowerEnd + 0.02]} rotation={[Math.PI / 2, 0, 0]} material={mats.handrail}>
+              <torusGeometry args={[0.175, 0.033, 10, 24, Math.PI]} />
+            </mesh>
+            <mesh position={[x, deckY + 1.03 + rise, upperEnd - 0.02]} rotation={[Math.PI / 2, 0, Math.PI]} material={mats.handrail}>
+              <torusGeometry args={[0.175, 0.033, 10, 24, Math.PI]} />
+            </mesh>
+
+            {/* balustrade upper cap rail / glass clamp */}
+            {segments.map((s, i) => {
+              const y1 = s.y1 + 0.92;
+              const y2 = s.y2 + 0.92;
+              return (
+                <mesh key={`cap-${i}`} geometry={prismGeometry(s.z1, y1, s.z2, y2, 0.04, 0.045)} position={[x, 0, 0]} material={mats.steel} />
+              );
+            })}
+          </group>
+        );
+      })}
+
+      {/* continuous rubber handrails */}
+      <mesh geometry={handrailCurves.left} material={mats.handrail} castShadow />
+      <mesh geometry={handrailCurves.right} material={mats.handrail} castShadow />
+
+      {/* comb plates with yellow teeth + optional LED comb lighting */}
+      {[combBottomZ, combTopZ].map((z, idx) => {
+        const y = combY + (idx === 1 ? rise : 0);
+        return (
+          <group key={`comb-${idx}`} position={[0, y, z]}>
+            <mesh material={mats.dark}>
+              <boxGeometry args={[layout.widthM + 0.04, 0.026, 0.16]} />
+            </mesh>
+            <mesh position={[0, 0.018, 0]} material={mats.yellow}>
+              <boxGeometry args={[layout.widthM + 0.02, 0.024, 0.12]} />
+            </mesh>
+            {Array.from({ length: 9 }).map((_, ti) => (
+              <mesh key={`tooth-${ti}`} position={[-layout.widthM / 2 + 0.07 + ti * ((layout.widthM - 0.14) / 8), 0.034, idx === 0 ? 0.065 : -0.065]} material={mats.dark}>
+                <boxGeometry args={[0.012, 0.01, 0.035]} />
+              </mesh>
+            ))}
+            {layout.config.combLed ? (
+              <mesh position={[0, 0.008, idx === 0 ? 0.105 : -0.105]} material={mats.led}>
+                <boxGeometry args={[layout.widthM * 0.92, 0.008, 0.018]} />
+              </mesh>
+            ) : null}
+          </group>
+        );
+      })}
+
+      {/* operating panels at both landings with red e-stop + key switch */}
+      {[0, 1].map((end) => {
+        const z = end === 0 ? lowerEnd + 0.12 : upperEnd - 0.12;
+        const y = (end === 0 ? deckY : topY) + 0.58;
+        return (
+          <group key={`op-${end}`} position={[sideX - 0.1, y, z]}>
+            <mesh material={mats.dark}>
+              <boxGeometry args={[0.09, 0.32, 0.15]} />
+            </mesh>
+            <mesh position={[-0.049, 0.07, 0]} rotation={[0, 0, Math.PI / 2]} material={mats.red}>
+              <cylinderGeometry args={[0.026, 0.022, 0.014, 20]} />
+            </mesh>
+            <mesh position={[-0.049, -0.045, 0]} rotation={[0, 0, Math.PI / 2]} material={mats.mirror}>
+              <cylinderGeometry args={[0.018, 0.018, 0.012, 18]} />
+            </mesh>
+            <mesh position={[-0.047, -0.125, 0.03]} material={mats.steel}>
+              <boxGeometry args={[0.006, 0.04, 0.05]} />
+            </mesh>
+          </group>
+        );
+      })}
+
+      {/* FEH20 LED traffic light */}
+      {layout.model.family === 'FEH20' ? (
+        <group>
+          {[0, 1].map((end) => {
+            const z = end === 0 ? lowerEnd + 0.16 : upperEnd - 0.16;
+            const y = (end === 0 ? deckY : topY) + 1.38;
+            return (
+              <group key={`light-${end}`} position={[sideX, y, z]}>
+                <mesh material={mats.dark}>
+                  <boxGeometry args={[0.11, 0.22, 0.07]} />
+                </mesh>
+                <mesh position={[sideX > 0 ? 0.045 : -0.045, 0.05, 0]} rotation={[0, 0, Math.PI / 2]} material={mats.red}>
+                  <cylinderGeometry args={[0.03, 0.03, 0.025, 20]} />
+                </mesh>
+                <mesh position={[sideX > 0 ? 0.045 : -0.045, -0.05, 0]} rotation={[0, 0, Math.PI / 2]} material={mats.green}>
+                  <cylinderGeometry args={[0.03, 0.03, 0.025, 20]} />
+                </mesh>
+              </group>
+            );
+          })}
+        </group>
+      ) : null}
+
+      {/* anti-climb / inner brush hint along deck edges */}
+      {[-1, 1].map((side) => (
+        <mesh key={`inner-skirt-${side}`} position={[side * (layout.widthM / 2 + 0.035), layout.baseDeckY + 0.1, (layout.inclineBottomZ + layout.inclineTopZ) / 2]} material={mats.dark}>
+          <boxGeometry args={[0.025, 0.18, Math.abs(layout.inclineBottomZ - layout.inclineTopZ) * 0.6]} />
+        </mesh>
       ))}
     </group>
   );
-});
+}

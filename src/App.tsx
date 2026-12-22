@@ -4,7 +4,7 @@ import { AppShell } from './ui/AppShell';
 import { useAppStore } from './store/useAppStore';
 import { ELEVATOR_CAMERA_IDS, ESCALATOR_CAMERA_IDS } from './data/catalog';
 
-const CAMERA_KEYS = ['1', '2', '3', '4', '5'] as const;
+const CAMERA_KEYS = ['1', '2', '3', '4', '5', '6'] as const;
 
 function isTextInput(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
@@ -40,9 +40,10 @@ export default function App() {
       const key = e.key.toLowerCase();
       const store = useAppStore.getState();
 
-      // Esc closes an active hotspot sheet first, otherwise stops a running simulation.
       if (e.key === 'Escape') {
-        if (store.activeHotspot !== null) {
+        if (store.showUseCaseOverlay) {
+          store.dismissUseCasePicker();
+        } else if (store.activeHotspot !== null) {
           store.selectHotspot(null);
         } else if (store.simMode !== 'idle') {
           store.setSimMode('idle');
@@ -81,26 +82,37 @@ export default function App() {
         store.setExperienceMode(store.experienceMode === 'guided' ? 'engineer' : 'guided');
         return;
       }
-      if (key === 'w') {
-        store.setCrowdEnabled(!store.crowdEnabled);
+      if (key === 'x') {
+        store.toggleXrayMode();
         return;
       }
       if (key === 'm') {
         store.setMechMotion(!store.mechMotion);
         return;
       }
-      if (key === 'x') {
-        store.toggleXrayMode();
+      if (key === 'w') {
+        store.setCrowdEnabled(!store.crowdEnabled);
         return;
       }
       if (key === 'e') {
-        store.setProductMode(store.productMode === 'elevator' ? 'escalator' : 'elevator');
+        if (store.productCategory === 'elevator' || store.productCategory === 'observation' || store.productCategory === 'cargo') {
+          store.setProductCategory('escalator');
+        } else if (store.productCategory === 'escalator') {
+          store.setProductCategory('conveyor');
+        } else {
+          store.setProductCategory('elevator');
+        }
         return;
       }
       if (e.code === 'Space' || key === ' ') {
-        if (store.productMode === 'escalator' && !isInteractive(e.target)) {
+        if (!isInteractive(e.target)) {
           e.preventDefault();
-          store.toggleEscalatorRunning();
+          if (store.productMode === 'escalator') {
+            if (store.productCategory === 'conveyor') store.toggleConveyorRunning();
+            else store.toggleEscalatorRunning();
+          } else {
+            store.toggleDoorOpen();
+          }
         }
       }
     };
