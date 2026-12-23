@@ -122,7 +122,9 @@ export function CameraSystem() {
     const c = ref.current;
     if (!c) return;
     const onUpdate = () => {
-      if (guarding.current || useShowroom.getState().cameraMode !== 'orbit') return;
+      const ss = useShowroom.getState();
+      // X-ray: the target sits inside the shaft behind the (now translucent) core wall, so the wall must not push the camera in
+      if (guarding.current || ss.cameraMode !== 'orbit' || ss.xray) return;
       c.getTarget(tmpT);
       const allowed = clearDistance(tmpT, camera.position, camera);
       const dist = camera.position.distanceTo(tmpT);

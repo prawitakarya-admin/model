@@ -168,7 +168,7 @@ function Bridge() {
       setWorld: (id: keyof typeof WORLDS) => { cancelDirector(); st().setWorld(id); },
       runStory: (id: 'ride' | 'ard' | 'seismic') => runStory(id),
       setCameraMode: (m: 'orbit' | 'walk' | 'tour') => st().setCameraMode(m),
-      setOrbitAzimuth: (rad: number) => { void cameraApi.controls?.rotateAzimuthTo(rad, false); cameraApi.controls?.update(0); invalidate(); },
+      setOrbitAzimuth: (rad: number) => { const c = cameraApi.controls; if (!c) return; c.stop(); void c.rotateAzimuthTo(rad, false); c.update(0); c.update(0); invalidate(); },
       setFocus: (f: 'home' | 'cop' | 'xray' | 'comb' | 'walkway' | 'interior') => st().setFocus(f),
       set: (p: Record<string, unknown>) => st().set(p),
       actorCount: () => { let n = 0; scene.traverse((o) => { if (o.userData?.mixer) n++; }); return n; },

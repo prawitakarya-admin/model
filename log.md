@@ -28,3 +28,14 @@ Audited at 1440×900 and 390×844 in headless Chromium; fixed:
 5. Showroom on 390×844 showed only one door (fixed 40° FOV) → FOV widens with portrait aspect (up to 72°).
 6. Mobile scene label covered the Walk/Orbit row; hint covered the Panel button → moved/narrowed.
 No horizontal overflow at 390 px. `/` initial JS ≈ 76 KB gz (index + vendor-react), zero canvases.
+
+## Task 4 — adversarial QA ✅
+`node tools/qa/theater-qa.mjs` (headless Chromium, SwiftShader GL) → `docs/previews/qa-report.json`, all gates green:
+- landing zero WebGL canvases · 390 px no horizontal scroll · deep links `/?world=hospital` and `/?kiosk=1` bypass to `/showroom` (kiosk HUD-free)
+- 8-azimuth orbit: office + mall, insideRoomBounds true and wallOccluded false at all 8
+- WASD wall-ram (W+A held 3 s into the west wall): camera stays inside (x = −6.28, wall at −7)
+- budgets: max 58 draw calls, 23 textures across 6 worlds · 0 console errors / page errors / context losses
+- build: `/` JS 75.7 KB gz (index 8.0 + vendor-react 67.2 + runtime 0.5), three.js only in the lazy chunk, `dist/_redirects`, absolute og:image
+- grep: 0 hits for tenkailift / V300 / ops.prawitakarya / wholesale / about / news / careers routes
+Flaws found and fixed in this pass: X-ray shot pulled into the core wall (guard now off in X-ray); mall orbit escaped the room at 90° during the intro transition (debug azimuth stops transitions first).
+Preview shots: docs/previews/theater-01…10.png.

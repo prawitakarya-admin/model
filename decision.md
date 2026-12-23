@@ -14,3 +14,7 @@
 - Elevator sim emits on `call/setDoor/place` so the demand frameloop wakes up; without it the ARD rescue sat frozen at 1.35 m.
 - `VITE_SITE_URL` (absolute og:image) set to `https://prawitakarya.app` in `.env` as a placeholder. Change it to the real domain before deploy.
 - HUD shipped in the Task 1 commit (stories need their buttons); Task 3 commit is the landing + HUD audit fixes.
+- Orbit guard is skipped while X-ray is on: the X-ray target sits inside the shaft behind the translucent core, and the guard was pushing the camera into the wall (blank QA shot 08).
+- `__SJEC_DEBUG__.setWalk / faceCop` place the walk camera directly: software GL in the QA rig walks ~0.1 m/s, so the wall-ram starts 0.5 m from the wall and the cabin shot teleports inside the car. Real-time walking is unchanged.
+- Portrait FOV: 40° vertical at desktop, widening to 72° at 390×844 so phones see the whole lobby.
+- Removed two spec numbers not on Josef's verified list from world tags ("30°" escalator angle, "5,000 kg" A100 load). The geometry still uses a 30° incline.

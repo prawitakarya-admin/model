@@ -7,9 +7,9 @@ const WORLDS = [
   { id: 'office', en: 'Grade-A Office Lobby', idn: 'Lobi Kantor Grade-A', model: 'M300 · MRL' },
   { id: 'hospital', en: 'Hospital Bed-Lift Wing', idn: 'Sayap Lift Ranjang RS', model: 'M670 · Mini-MR' },
   { id: 'hotel', en: 'Boutique Hotel Foyer', idn: 'Foyer Hotel Butik', model: 'M670 · walnut' },
-  { id: 'mall', en: 'Retail Atrium', idn: 'Atrium Ritel', model: 'FES-302 · 30°' },
+  { id: 'mall', en: 'Retail Atrium', idn: 'Atrium Ritel', model: 'FES-302 · atrium' },
   { id: 'transit', en: 'Metro Concourse', idn: 'Konkurs Stasiun', model: 'FEH20 · FEW' },
-  { id: 'cargo', en: 'Logistics Loading Bay', idn: 'Area Bongkar Muat', model: 'A100 · 5,000 kg' },
+  { id: 'cargo', en: 'Logistics Loading Bay', idn: 'Area Bongkar Muat', model: 'A100 · freight' },
 ] as const;
 
 const TECH_LINKS: Record<string, string> = {

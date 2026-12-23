@@ -1,0 +1,397 @@
+{
+  "gates": {
+    "landingZeroWebGL": {
+      "pass": true,
+      "canvases": 0
+    },
+    "mobileNoHorizontalScroll": {
+      "pass": true,
+      "overflowPx": 0
+    },
+    "deepLinkBypass": {
+      "pass": true,
+      "hospital": {
+        "path": "/showroom",
+        "world": "hospital",
+        "landing": false
+      },
+      "kiosk": {
+        "path": "/showroom",
+        "hud": false
+      }
+    },
+    "orbit8AzimuthOffice": {
+      "pass": true,
+      "states": [
+        {
+          "position": [
+            -0.9,
+            1.986,
+            10.081
+          ],
+          "target": [
+            -0.9,
+            1.45,
+            1.2
+          ],
+          "mode": "orbit",
+          "insideRoomBounds": true,
+          "wallOccluded": false
+        },
+        {
+          "position": [
+            5.379,
+            1.986,
+            7.479
+          ],
+          "target": [
+            -0.9,
+            1.45,
+            1.2
+          ],
+          "mode": "orbit",
+          "insideRoomBounds": true,
+          "wallOccluded": false
+        },
+        {
+          "position": [
+            6.581,
+            1.901,
+            1.2
+          ],
+          "target": [
+            -0.9,
+            1.45,
+            1.2
+          ],
+          "mode": "orbit",
+          "insideRoomBounds": true,
+          "wallOccluded": false
+        },
+        {
+          "position": [
+            -0.152,
+            1.514,
+            0.452
+          ],
+          "target": [
+            -0.9,
+            1.45,
+            1.2
+          ],
+          "mode": "orbit",
+          "insideRoomBounds": true,
+          "wallOccluded": false
+        },
+        {
+          "position": [
+            -0.9,
+            1.49,
+            0.539
+          ],
+          "target": [
+            -0.9,
+            1.45,
+            1.2
+          ],
+          "mode": "orbit",
+          "insideRoomBounds": true,
+          "wallOccluded": false
+        },
+        {
+          "position": [
+            -1.367,
+            1.49,
+            0.733
+          ],
+          "target": [
+            -0.9,
+            1.45,
+            1.2
+          ],
+          "mode": "orbit",
+          "insideRoomBounds": true,
+          "wallOccluded": false
+        },
+        {
+          "position": [
+            -1.561,
+            1.49,
+            1.2
+          ],
+          "target": [
+            -0.9,
+            1.45,
+            1.2
+          ],
+          "mode": "orbit",
+          "insideRoomBounds": true,
+          "wallOccluded": false
+        },
+        {
+          "position": [
+            -1.367,
+            1.49,
+            1.667
+          ],
+          "target": [
+            -0.9,
+            1.45,
+            1.2
+          ],
+          "mode": "orbit",
+          "insideRoomBounds": true,
+          "wallOccluded": false
+        }
+      ]
+    },
+    "wasdWallRam": {
+      "pass": true,
+      "state": {
+        "position": [
+          -6.275,
+          1.68,
+          5.028
+        ],
+        "target": [
+          -7.275,
+          1.68,
+          5.028
+        ],
+        "mode": "walk",
+        "insideRoomBounds": true,
+        "wallOccluded": false
+      }
+    },
+    "orbit8AzimuthEscalator": {
+      "pass": true,
+      "states": [
+        {
+          "position": [
+            0,
+            4.4,
+            14.542
+          ],
+          "target": [
+            0,
+            2.1,
+            0.5
+          ],
+          "mode": "orbit",
+          "insideRoomBounds": true,
+          "wallOccluded": false
+        },
+        {
+          "position": [
+            9.929,
+            4.4,
+            10.429
+          ],
+          "target": [
+            0,
+            2.1,
+            0.5
+          ],
+          "mode": "orbit",
+          "insideRoomBounds": true,
+          "wallOccluded": false
+        },
+        {
+          "position": [
+            11.584,
+            3.997,
+            0.5
+          ],
+          "target": [
+            0,
+            2.1,
+            0.5
+          ],
+          "mode": "orbit",
+          "insideRoomBounds": true,
+          "wallOccluded": false
+        },
+        {
+          "position": [
+            8.191,
+            3.997,
+            -7.691
+          ],
+          "target": [
+            0,
+            2.1,
+            0.5
+          ],
+          "mode": "orbit",
+          "insideRoomBounds": true,
+          "wallOccluded": false
+        },
+        {
+          "position": [
+            0,
+            3.997,
+            -11.084
+          ],
+          "target": [
+            0,
+            2.1,
+            0.5
+          ],
+          "mode": "orbit",
+          "insideRoomBounds": true,
+          "wallOccluded": false
+        },
+        {
+          "position": [
+            -8.191,
+            3.997,
+            -7.691
+          ],
+          "target": [
+            0,
+            2.1,
+            0.5
+          ],
+          "mode": "orbit",
+          "insideRoomBounds": true,
+          "wallOccluded": false
+        },
+        {
+          "position": [
+            -11.584,
+            3.997,
+            0.5
+          ],
+          "target": [
+            0,
+            2.1,
+            0.5
+          ],
+          "mode": "orbit",
+          "insideRoomBounds": true,
+          "wallOccluded": false
+        },
+        {
+          "position": [
+            -8.191,
+            3.997,
+            8.691
+          ],
+          "target": [
+            0,
+            2.1,
+            0.5
+          ],
+          "mode": "orbit",
+          "insideRoomBounds": true,
+          "wallOccluded": false
+        }
+      ]
+    },
+    "budgets": {
+      "pass": true,
+      "max": {
+        "drawCalls": 58,
+        "textures": 23
+      },
+      "overBudget": []
+    },
+    "zeroConsoleAndPageErrors": {
+      "pass": true,
+      "count": 0
+    }
+  },
+  "metrics": {
+    "landingHorizontalOverflowPx": 0,
+    "office": {
+      "drawCalls": 55,
+      "triangles": 148982,
+      "textures": 21,
+      "geometries": 42,
+      "programs": 14,
+      "world": "office",
+      "phase": "IDLE_OPEN",
+      "floor": 1
+    },
+    "walkIntoCar": {
+      "position": [
+        -0.24,
+        1.68,
+        -1.38
+      ],
+      "target": [
+        0.433,
+        1.68,
+        -0.641
+      ],
+      "mode": "walk",
+      "insideRoomBounds": true,
+      "wallOccluded": false
+    },
+    "officeAfterWalk": {
+      "drawCalls": 53,
+      "triangles": 148934,
+      "textures": 21,
+      "geometries": 42,
+      "programs": 15,
+      "world": "office",
+      "phase": "IDLE_OPEN",
+      "floor": 1
+    },
+    "ctxLostOffice": 0,
+    "hospitalXray": {
+      "drawCalls": 48,
+      "triangles": 31826,
+      "textures": 23,
+      "geometries": 59,
+      "programs": 17,
+      "world": "hospital",
+      "phase": "IDLE_OPEN",
+      "floor": 1
+    },
+    "mall": {
+      "drawCalls": 47,
+      "triangles": 194616,
+      "textures": 21,
+      "geometries": 35,
+      "programs": 19,
+      "world": "mall",
+      "phase": "IDLE_OPEN",
+      "floor": 1
+    },
+    "hotel": {
+      "drawCalls": 55,
+      "triangles": 144558,
+      "textures": 21,
+      "geometries": 42,
+      "programs": 15,
+      "world": "hotel",
+      "phase": "IDLE_OPEN",
+      "floor": 1
+    },
+    "transit": {
+      "drawCalls": 58,
+      "triangles": 231094,
+      "textures": 20,
+      "geometries": 43,
+      "programs": 18,
+      "world": "transit",
+      "phase": "IDLE_OPEN",
+      "floor": 1
+    },
+    "cargo": {
+      "drawCalls": 55,
+      "triangles": 154960,
+      "textures": 20,
+      "geometries": 41,
+      "programs": 14,
+      "world": "cargo",
+      "phase": "IDLE_OPEN",
+      "floor": 1
+    }
+  },
+  "errors": [],
+  "startedAt": "2026-12-23T04:47:39.089Z",
+  "finishedAt": "2026-12-23T04:56:56.727Z",
+  "allGreen": true
+}
