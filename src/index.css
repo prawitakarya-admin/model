@@ -221,7 +221,7 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   inset: 0;
   z-index: 50;
   display: flex;
-  align-items: stretch;
+  align-items: flex-start;
   justify-content: center;
   padding: 68px 22px 24px;
   background:
@@ -469,9 +469,9 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   text-transform: uppercase;
   transition: color 0.16s ease, border-color 0.16s ease;
   text-align: left;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.3;
+  min-height: 32px;
+  overflow-wrap: break-word;
 }
 .wizard-step:hover { color: var(--ink); }
 .wizard-step.is-active { color: var(--ink); border-bottom-color: var(--crimson); font-weight: 700; }
@@ -661,7 +661,7 @@ input[type="range"].range::-moz-range-thumb {
   border-radius: 11px;
   padding: 10px 12px;
   background: #0b1116;
-  border: 1px solid rgba(120, 220, 255, 0.2);
+  border: 1px solid rgba(139, 232, 255, 0.14);
   color: #8be8ff;
   font-family: var(--font-mono);
 }
@@ -910,4 +910,10 @@ input[type="range"].range::-moz-range-thumb {
 @media (max-height: 720px) {
   .wizard-panel, .dock-panel { top: 66px; bottom: 58px; }
   .uc-overlay { padding-top: 58px; }
+}
+@media (max-height: 820px) {
+  .uc-modal { gap: 14px; padding: 20px; }
+  .uc-head { gap: 12px; }
+  .uc-title { font-size: 20px; }
+  .uc-hero { aspect-ratio: 16 / 9; }
 }

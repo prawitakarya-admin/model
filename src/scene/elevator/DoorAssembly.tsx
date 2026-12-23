@@ -1,9 +1,10 @@
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useAppStore } from '../../store/useAppStore';
 import { getCapacitySpec } from '../../data/catalog';
 import { getFinishMaterial, getPbrMaterial } from '../materials/pbrLibrary';
+import { mergeBoxes, type BoxSpec } from '../utils/batch';
 
 export function DoorAssembly({ xrayOpacity = 1 }: { xrayOpacity?: number }) {
   const config = useAppStore((s) => s.config);
@@ -31,6 +32,7 @@ export function DoorAssembly({ xrayOpacity = 1 }: { xrayOpacity?: number }) {
       yellow: getPbrMaterial('yellow'),
     };
   }, [config.doorFinish, panelOpacity]);
+  useEffect(() => () => mats.edge.dispose(), [mats]);
 
   const leftRef = useRef<THREE.Group>(null);
   const rightRef = useRef<THREE.Group>(null);
@@ -65,43 +67,66 @@ export function DoorAssembly({ xrayOpacity = 1 }: { xrayOpacity?: number }) {
   const panelW = Math.max(0.34, doorW / 2 - 0.003);
   const edgeStripW = isCargo ? 0.06 : 0.022;
 
+  // Static header/jambs/track batched per material; sliding panels keep their
+  // own groups so the open/close animation is unchanged.
+  const geos = useMemo(() => {
+    const frame = mergeBoxes([
+      { size: [doorW + 0.24, 0.13, 0.12], pos: [0, doorH + 0.065, zPos] },
+      { size: [0.09, doorH + 0.1, 0.13], pos: [-(doorW / 2 + 0.045), doorH / 2 + 0.03, zPos] },
+      { size: [0.09, doorH + 0.1, 0.13], pos: [doorW / 2 + 0.045, doorH / 2 + 0.03, zPos] },
+    ]);
+    const dark = mergeBoxes([
+      { size: [doorW + 0.06, 0.04, 0.06], pos: [0, doorH + 0.02, zPos + 0.01] },
+      { size: [0.012, doorH - 0.02, 0.03], pos: [-(doorW / 2 + 0.004), doorH / 2 + 0.03, zPos + 0.025] },
+      { size: [0.012, doorH - 0.02, 0.03], pos: [doorW / 2 + 0.004, doorH / 2 + 0.03, zPos + 0.025] },
+      { size: [doorW, 0.006, 0.035], pos: [0, 0.038, zPos + 0.02] },
+    ]);
+    return { frame, dark };
+  }, [doorW, doorH, zPos]);
+  useEffect(
+    () => () => {
+      geos.frame.dispose();
+      geos.dark.dispose();
+    },
+    [geos],
+  );
+
+  const trimGeos = useMemo(() => {
+    if (isObservation) return { left: null, right: null };
+    const leftBoxes: BoxSpec[] = [{ size: [0.022, doorH - 0.03, 0.012], pos: [-panelW / 2 + 0.018, 0, 0.023] }];
+    const rightBoxes: BoxSpec[] = [{ size: [0.022, doorH - 0.03, 0.012], pos: [panelW / 2 - 0.018, 0, 0.023] }];
+    if (!isCargo) {
+      leftBoxes.push({ size: [0.016, doorH - 0.04, 0.012], pos: [panelW / 2 - 0.055, 0, 0.023] });
+      rightBoxes.push({ size: [0.016, doorH - 0.04, 0.012], pos: [-panelW / 2 + 0.055, 0, 0.023] });
+    }
+    return { left: mergeBoxes(leftBoxes), right: mergeBoxes(rightBoxes) };
+  }, [isObservation, isCargo, panelW, doorH]);
+  useEffect(
+    () => () => {
+      trimGeos.left?.dispose();
+      trimGeos.right?.dispose();
+    },
+    [trimGeos],
+  );
+
   return (
     <group>
-      {/* header, jambs, and track */}
-      <mesh position={[0, doorH + 0.065, zPos]} material={mats.frame} castShadow>
-        <boxGeometry args={[doorW + 0.24, 0.13, 0.12]} />
-      </mesh>
-      <mesh position={[0, doorH + 0.02, zPos + 0.01]} material={mats.dark}>
-        <boxGeometry args={[doorW + 0.06, 0.04, 0.06]} />
-      </mesh>
-      {[-1, 1].map((s) => (
-        <group key={`jamb-${s}`}>
-          <mesh position={[s * (doorW / 2 + 0.045), doorH / 2 + 0.03, zPos]} material={mats.frame} castShadow>
-            <boxGeometry args={[0.09, doorH + 0.1, 0.13]} />
-          </mesh>
-          <mesh position={[s * (doorW / 2 + 0.004), doorH / 2 + 0.03, zPos + 0.025]} material={mats.dark}>
-            <boxGeometry args={[0.012, doorH - 0.02, 0.03]} />
-          </mesh>
-        </group>
-      ))}
+      {/* header, jambs, track and shadow gaps — merged statics */}
+      <mesh geometry={geos.frame} material={mats.frame} castShadow />
+      <mesh geometry={geos.dark} material={mats.dark} />
       {/* sill and floor track */}
       <mesh position={[0, 0.018, zPos + 0.02]} receiveShadow material={mats.sill}>
         <boxGeometry args={[doorW + 0.2, 0.036, 0.26]} />
-      </mesh>
-      <mesh position={[0, 0.038, zPos + 0.02]} material={mats.dark}>
-        <boxGeometry args={[doorW, 0.006, 0.035]} />
       </mesh>
       {/* header light strip */}
       <mesh position={[0, doorH + 0.125, zPos + 0.07]} material={getPbrMaterial('led')}>
         <boxGeometry args={[doorW * 0.65, 0.012, 0.012]} />
       </mesh>
-      {/* cargo / observation safety edge guards */}
+      {/* cargo safety edge guard */}
       {isCargo ? (
-        <>
-          <mesh position={[0, 0.12, zPos + 0.02]} material={mats.yellow}>
-            <boxGeometry args={[doorW + 0.08, 0.1, 0.12]} />
-          </mesh>
-        </>
+        <mesh position={[0, 0.12, zPos + 0.02]} material={mats.yellow}>
+          <boxGeometry args={[doorW + 0.08, 0.1, 0.12]} />
+        </mesh>
       ) : null}
 
       {/* sliding panels */}
@@ -114,14 +139,7 @@ export function DoorAssembly({ xrayOpacity = 1 }: { xrayOpacity?: number }) {
             <mesh position={[panelW / 2 - edgeStripW / 2, 0, 0.023]} material={mats.edge}>
               <boxGeometry args={[edgeStripW, doorH - 0.03, 0.014]} />
             </mesh>
-            <mesh position={[-panelW / 2 + 0.018, 0, 0.023]} material={mats.trim}>
-              <boxGeometry args={[0.022, doorH - 0.03, 0.012]} />
-            </mesh>
-            {!isCargo ? (
-              <mesh position={[panelW / 2 - 0.055, 0, 0.023]} material={mats.trim}>
-                <boxGeometry args={[0.016, doorH - 0.04, 0.012]} />
-              </mesh>
-            ) : null}
+            {trimGeos.left ? <mesh geometry={trimGeos.left} material={mats.trim} /> : null}
           </group>
           <group ref={rightRef} position={[baseRight, doorH / 2 + 0.03, zPos + 0.022]}>
             <mesh material={mats.door} castShadow receiveShadow={false}>
@@ -130,14 +148,7 @@ export function DoorAssembly({ xrayOpacity = 1 }: { xrayOpacity?: number }) {
             <mesh position={[-panelW / 2 + edgeStripW / 2, 0, 0.023]} material={mats.edge}>
               <boxGeometry args={[edgeStripW, doorH - 0.03, 0.014]} />
             </mesh>
-            <mesh position={[panelW / 2 - 0.018, 0, 0.023]} material={mats.trim}>
-              <boxGeometry args={[0.022, doorH - 0.03, 0.012]} />
-            </mesh>
-            {!isCargo ? (
-              <mesh position={[-panelW / 2 + 0.055, 0, 0.023]} material={mats.trim}>
-                <boxGeometry args={[0.016, doorH - 0.04, 0.012]} />
-              </mesh>
-            ) : null}
+            {trimGeos.right ? <mesh geometry={trimGeos.right} material={mats.trim} /> : null}
           </group>
         </>
       ) : (

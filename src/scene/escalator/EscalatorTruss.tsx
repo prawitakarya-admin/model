@@ -1,29 +1,46 @@
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { getPbrMaterial } from '../materials/pbrLibrary';
+import { boxGeo, mergeBoxes, mergeGeometriesList } from '../utils/batch';
 import type { EscalatorLayout } from './escalatorMath';
 
-function Strut({
-  from,
-  to,
-  radius = 0.028,
-  material,
-}: {
-  from: [number, number, number];
-  to: [number, number, number];
-  radius?: number;
-  material: THREE.Material;
-}) {
-  const mid: [number, number, number] = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, (from[2] + to[2]) / 2];
+const tempObj = new THREE.Object3D();
+const UP = new THREE.Vector3(0, 1, 0);
+
+/** Oriented cylinder strut baked into a geometry (for merging). */
+function strutGeo(from: [number, number, number], to: [number, number, number], radius: number): THREE.BufferGeometry {
   const dir = new THREE.Vector3(to[0] - from[0], to[1] - from[1], to[2] - from[2]);
-  const len = dir.length();
-  const quat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
-  return (
-    <mesh position={mid} quaternion={quat} material={material} castShadow>
-      <cylinderGeometry args={[radius, radius, len, 6]} />
-    </mesh>
-  );
+  const len = Math.max(0.001, dir.length());
+  const g = new THREE.CylinderGeometry(radius, radius, len, 6);
+  tempObj.position.set((from[0] + to[0]) / 2, (from[1] + to[1]) / 2, (from[2] + to[2]) / 2);
+  tempObj.quaternion.setFromUnitVectors(UP, dir.normalize());
+  tempObj.scale.set(1, 1, 1);
+  tempObj.updateMatrix();
+  return g.applyMatrix4(tempObj.matrix);
+}
+
+function cylGeo(
+  radius: number,
+  height: number,
+  segments: number,
+  pos: [number, number, number],
+  rot?: [number, number, number],
+): THREE.BufferGeometry {
+  const g = new THREE.CylinderGeometry(radius, radius, height, segments);
+  tempObj.position.set(pos[0], pos[1], pos[2]);
+  tempObj.rotation.set(rot?.[0] ?? 0, rot?.[1] ?? 0, rot?.[2] ?? 0);
+  tempObj.quaternion.setFromEuler(tempObj.rotation);
+  tempObj.scale.set(1, 1, 1);
+  tempObj.updateMatrix();
+  return g.applyMatrix4(tempObj.matrix);
+}
+
+function mergeOrNull(list: THREE.BufferGeometry[]): THREE.BufferGeometry | null {
+  if (list.length === 0) return null;
+  const merged = mergeGeometriesList(list);
+  list.forEach((g) => g.dispose());
+  return merged;
 }
 
 export function EscalatorTruss({ layout, xrayMode }: { layout: EscalatorLayout; xrayMode: boolean }) {
@@ -40,6 +57,14 @@ export function EscalatorTruss({ layout, xrayMode }: { layout: EscalatorLayout; 
     [],
   );
 
+  useEffect(
+    () => () => {
+      mats.steel.dispose();
+      mats.red.dispose();
+    },
+    [mats],
+  );
+
   const isWalk = layout.isHorizontalWalk;
   const topY = layout.baseDeckY + layout.riseM - 0.12;
   const bottomDrop = isWalk ? 0.55 : 1.02;
@@ -50,22 +75,120 @@ export function EscalatorTruss({ layout, xrayMode }: { layout: EscalatorLayout; 
   const zBottomIncline = layout.inclineBottomZ;
   const zTopIncline = layout.inclineTopZ;
   const trussX = Math.max(0.26, layout.outerWidthM / 2 - 0.14);
+  const driveY = layout.baseDeckY + layout.riseM - 0.52;
+  const driveZ = zTopIncline - 0.42;
 
-  const topChord = useMemo(
-    () => [
-      { y1: layout.baseDeckY - 0.12, y2: layout.baseDeckY - 0.12, z1: zLower, z2: zBottomIncline },
-      { y1: layout.baseDeckY - 0.12, y2: topY, z1: zBottomIncline, z2: zTopIncline },
-      { y1: topY, y2: topY, z1: zTopIncline, z2: zUpper },
-    ],
-    [layout, zLower, zUpper, zBottomIncline, zTopIncline, topY],
+  // Closed-mode support legs: 4 boxes -> 1 merged mesh.
+  const legsGeo = useMemo(
+    () =>
+      mergeBoxes(
+        [-1, 1].flatMap((side) =>
+          [zLower - 0.4, zUpper + 0.4].map((z) => ({
+            size: [0.12, 0.18, 0.5] as [number, number, number],
+            pos: [side * trussX, 0.09, z] as [number, number, number],
+          })),
+        ),
+      ),
+    [trussX, zLower, zUpper],
   );
-  const bottomChord = useMemo(
-    () => [
-      { y1: bottomYLower, y2: bottomYLower, z1: zLower, z2: zBottomIncline },
-      { y1: bottomYLower, y2: bottomYTop, z1: zBottomIncline, z2: zTopIncline },
-      { y1: bottomYTop, y2: bottomYTop, z1: zTopIncline, z2: zUpper },
-    ],
-    [zLower, zUpper, zBottomIncline, zTopIncline, bottomYLower, bottomYTop],
+
+  // X-ray truss + drive: everything static merged per material; only the rotating
+  // shaft/sprockets/drum stay as separate meshes inside the animated group.
+  const built = useMemo(() => {
+    const mirror: THREE.BufferGeometry[] = [];
+    const steel: THREE.BufferGeometry[] = [];
+    const red: THREE.BufferGeometry[] = [];
+    const yellow: THREE.BufferGeometry[] = [];
+
+    for (const side of [-1, 1]) {
+      const x = side * trussX;
+      // top chords (mirror)
+      mirror.push(strutGeo([x, layout.baseDeckY - 0.12, zLower], [x, layout.baseDeckY - 0.12, zBottomIncline], 0.052));
+      mirror.push(strutGeo([x, layout.baseDeckY - 0.12, zBottomIncline], [x, topY, zTopIncline], 0.052));
+      mirror.push(strutGeo([x, topY, zTopIncline], [x, topY, zUpper], 0.052));
+      // bottom chords (steel)
+      steel.push(strutGeo([x, bottomYLower, zLower], [x, bottomYLower, zBottomIncline], 0.055));
+      steel.push(strutGeo([x, bottomYLower, zBottomIncline], [x, bottomYTop, zTopIncline], 0.055));
+      steel.push(strutGeo([x, bottomYTop, zTopIncline], [x, bottomYTop, zUpper], 0.055));
+      // vertical posts
+      const verts: Array<[number, number, number]> = [
+        [zLower, bottomYLower, layout.baseDeckY - 0.12],
+        [zBottomIncline, bottomYLower, layout.baseDeckY - 0.12],
+        [(zBottomIncline + zTopIncline) / 2, (bottomYLower + bottomYTop) / 2, (layout.baseDeckY - 0.12 + topY) / 2],
+        [zTopIncline, bottomYTop, topY],
+        [zUpper, bottomYTop, topY],
+      ];
+      for (const [z, by, ty] of verts) steel.push(strutGeo([x, by, z], [x, ty, z], 0.035));
+      // diagonals
+      const diags: Array<[[number, number, number], [number, number, number]]> = [
+        [[x, bottomYLower, zLower], [x, layout.baseDeckY - 0.12, zBottomIncline]],
+        [[x, bottomYLower, zBottomIncline], [x, layout.baseDeckY - 0.12, (zBottomIncline + zTopIncline) / 2]],
+        [[x, (bottomYLower + bottomYTop) / 2, (zBottomIncline + zTopIncline) / 2], [x, topY, zTopIncline]],
+        [[x, bottomYTop, zUpper], [x, topY, zTopIncline]],
+      ];
+      for (const [a, b] of diags) steel.push(strutGeo(a, b, 0.028));
+    }
+
+    // cross braces across width
+    for (const z of [zLower + 0.4, zBottomIncline, zTopIncline, zUpper - 0.4]) {
+      const y = z > zTopIncline ? topY - 0.24 : z < zBottomIncline ? layout.baseDeckY - 0.45 : (layout.baseDeckY + topY) / 2 - 0.2;
+      steel.push(strutGeo([-trussX, y, z], [trussX, y, z], 0.036));
+    }
+
+    // tension carriage at lower end (static steel box + yellow springs)
+    steel.push(boxGeo([layout.widthM + 0.1, 0.12, 0.32], [0, bottomYLower + 0.08, zLower + 0.35]));
+    for (const s of [-1, 1]) {
+      yellow.push(cylGeo(0.09, 0.22, 14, [s * (layout.widthM / 2 - 0.1), bottomYLower + 0.08, zLower + 0.63], [0, 0, Math.PI / 2]));
+    }
+
+    // static brake hardware: caliper must NOT rotate with the shaft.
+    // Torus ring axis aligned with the X-axis brake drum (rotate Y, not Z).
+    const torus = new THREE.TorusGeometry(0.3, 0.045, 8, 24);
+    tempObj.position.set(0, driveY, driveZ);
+    tempObj.rotation.set(0, Math.PI / 2, 0);
+    tempObj.scale.set(1, 1, 1);
+    tempObj.updateMatrix();
+    red.push(torus.applyMatrix4(tempObj.matrix));
+    red.push(boxGeo([0.16, 0.16, 0.26], [-0.16, driveY + 0.33, driveZ]));
+    red.push(boxGeo([0.16, 0.16, 0.26], [0.16, driveY + 0.33, driveZ]));
+    // machine brake junction box / emergency stop at top
+    yellow.push(boxGeo([0.34, 0.2, 0.28], [0, topY - 0.1, zTopIncline - 0.12]));
+    red.push(cylGeo(0.055, 0.04, 18, [0, topY - 0.1, zTopIncline + 0.03]));
+    // drive snubber cylinder
+    yellow.push(cylGeo(0.05, 0.22, 16, [0, driveY + 0.44, driveZ], [Math.PI / 2, 0, 0]));
+
+    // rotating parts (local to the drive group at [0, driveY, driveZ])
+    const rotSteel = [cylGeo(0.045, layout.widthM + 0.42, 12, [0, 0, 0], [0, 0, Math.PI / 2])];
+    const rotDark: THREE.BufferGeometry[] = [];
+    const rotMirror: THREE.BufferGeometry[] = [];
+    for (const s of [-1, 1]) {
+      const sx = s * (layout.widthM / 2 + 0.12);
+      rotDark.push(cylGeo(0.25, 0.08, 20, [sx, 0, 0], [0, 0, Math.PI / 2]));
+      for (let ti = 0; ti < 12; ti++) {
+        const a = (ti / 12) * Math.PI * 2;
+        rotMirror.push(boxGeo([0.075, 0.055, 0.045], [sx, Math.cos(a) * 0.275, Math.sin(a) * 0.275], [a, 0, 0]));
+      }
+    }
+    // brake drum rotates with the shaft; merge with sprocket teeth (same material)
+    rotMirror.push(cylGeo(0.29, 0.2, 24, [0, 0, 0], [0, 0, Math.PI / 2]));
+
+    return {
+      steel: mergeOrNull(steel),
+      mirror: mergeOrNull(mirror),
+      red: mergeOrNull(red),
+      yellow: mergeOrNull(yellow),
+      rotSteel: mergeOrNull(rotSteel),
+      rotDark: mergeOrNull(rotDark),
+      rotMirror: mergeOrNull(rotMirror),
+    };
+  }, [layout, trussX, topY, bottomYLower, bottomYTop, zLower, zUpper, zBottomIncline, zTopIncline, driveY, driveZ]);
+
+  useEffect(
+    () => () => {
+      legsGeo.dispose();
+      Object.values(built).forEach((g) => g?.dispose());
+    },
+    [legsGeo, built],
   );
 
   useFrame((_, delta) => {
@@ -78,120 +201,22 @@ export function EscalatorTruss({ layout, xrayMode }: { layout: EscalatorLayout; 
 
   if (!xrayMode) {
     // subtle closed cladding-side support legs only
-    return (
-      <group>
-        {[-1, 1].map((side) => (
-          <group key={`legs-${side}`} position={[side * trussX, 0, 0]}>
-            {[zLower - 0.4, zUpper + 0.4].map((z, i) => (
-              <mesh key={`leg-${i}`} position={[0, 0.09, z]} material={mats.dark}>
-                <boxGeometry args={[0.12, 0.18, 0.5]} />
-              </mesh>
-            ))}
-          </group>
-        ))}
-      </group>
-    );
+    return <mesh geometry={legsGeo} material={mats.dark} />;
   }
-
-  const driveY = layout.baseDeckY + layout.riseM - 0.52;
-  const driveZ = zTopIncline - 0.42;
 
   return (
     <group>
-      {[-1, 1].map((side) => {
-        const x = side * trussX;
-        return (
-          <group key={`truss-${side}`}>
-            {topChord.map((s, i) => (
-              <Strut key={`top-${i}`} from={[x, s.y1, s.z1]} to={[x, s.y2, s.z2]} radius={0.052} material={mats.mirror} />
-            ))}
-            {bottomChord.map((s, i) => (
-              <Strut key={`bot-${i}`} from={[x, s.y1, s.z1]} to={[x, s.y2, s.z2]} radius={0.055} material={mats.steel} />
-            ))}
-            {/* vertical posts + diagonals */}
-            {[
-              [zLower, bottomYLower, layout.baseDeckY - 0.12],
-              [zBottomIncline, bottomYLower, layout.baseDeckY - 0.12],
-              [(zBottomIncline + zTopIncline) / 2, (bottomYLower + bottomYTop) / 2, (layout.baseDeckY - 0.12 + topY) / 2],
-              [zTopIncline, bottomYTop, topY],
-              [zUpper, bottomYTop, topY],
-            ].map(([z, by, ty], i) => (
-              <Strut key={`vert-${i}`} from={[x, by, z]} to={[x, ty, z]} radius={0.035} material={mats.steel} />
-            ))}
-            {[
-              [[x, bottomYLower, zLower], [x, layout.baseDeckY - 0.12, zBottomIncline]],
-              [[x, bottomYLower, zBottomIncline], [x, layout.baseDeckY - 0.12, (zBottomIncline + zTopIncline) / 2]],
-              [[x, (bottomYLower + bottomYTop) / 2, (zBottomIncline + zTopIncline) / 2], [x, topY, zTopIncline]],
-              [[x, bottomYTop, zUpper], [x, topY, zTopIncline]],
-            ].map(([a, b], i) => (
-              <Strut key={`diag-${i}`} from={a as [number, number, number]} to={b as [number, number, number]} radius={0.028} material={mats.steel} />
-            ))}
-          </group>
-        );
-      })}
+      {built.steel && <mesh geometry={built.steel} material={mats.steel} castShadow />}
+      {built.mirror && <mesh geometry={built.mirror} material={mats.mirror} castShadow />}
+      {built.red && <mesh geometry={built.red} material={mats.red} />}
+      {built.yellow && <mesh geometry={built.yellow} material={mats.yellow} />}
 
-      {/* cross braces across width */}
-      {[zLower + 0.4, zBottomIncline, zTopIncline, zUpper - 0.4].map((z, i) => {
-        const y = z > zTopIncline ? topY - 0.24 : z < zBottomIncline ? layout.baseDeckY - 0.45 : (layout.baseDeckY + topY) / 2 - 0.2;
-        return <Strut key={`cross-${i}`} from={[-trussX, y, z]} to={[trussX, y, z]} radius={0.036} material={mats.steel} />;
-      })}
-
-      {/* drive machine sprocket + axle + main shaft safety brake */}
+      {/* drive machine: rotating shaft + sprockets + brake drum; caliper stays static */}
       <group ref={sprocketRef} position={[0, driveY, driveZ]}>
-        <mesh rotation={[0, 0, Math.PI / 2]} material={mats.steel}>
-          <cylinderGeometry args={[0.045, 0.045, layout.widthM + 0.42, 12]} />
-        </mesh>
-        {[-1, 1].map((s) => (
-          <group key={`sprocket-${s}`} position={[s * (layout.widthM / 2 + 0.12), 0, 0]}>
-            <mesh rotation={[0, 0, Math.PI / 2]} material={mats.dark}>
-              <cylinderGeometry args={[0.25, 0.25, 0.08, 20]} />
-            </mesh>
-            {Array.from({ length: 12 }).map((_, ti) => {
-              const a = (ti / 12) * Math.PI * 2;
-              return (
-                <mesh key={`tooth-${ti}`} position={[0, Math.cos(a) * 0.275, Math.sin(a) * 0.275]} rotation={[a, 0, 0]} material={mats.mirror}>
-                  <boxGeometry args={[0.075, 0.055, 0.045]} />
-                </mesh>
-              );
-            })}
-          </group>
-        ))}
-        {/* brake drum + caliper */}
-        <mesh rotation={[0, 0, Math.PI / 2]} material={mats.mirror}>
-          <cylinderGeometry args={[0.29, 0.29, 0.2, 24]} />
-        </mesh>
-        <mesh rotation={[0, 0, Math.PI / 2]} material={mats.red}>
-          <torusGeometry args={[0.3, 0.045, 8, 24]} />
-        </mesh>
-        {[0, 1].map((i) => (
-          <mesh key={`caliper-${i}`} position={[i === 0 ? -0.16 : 0.16, 0.33, 0]} material={mats.red}>
-            <boxGeometry args={[0.16, 0.16, 0.26]} />
-          </mesh>
-        ))}
-        <mesh position={[0, 0.44, 0]} rotation={[Math.PI / 2, 0, 0]} material={mats.yellow}>
-          <cylinderGeometry args={[0.05, 0.05, 0.22, 16]} />
-        </mesh>
+        {built.rotSteel && <mesh geometry={built.rotSteel} material={mats.steel} />}
+        {built.rotDark && <mesh geometry={built.rotDark} material={mats.dark} />}
+        {built.rotMirror && <mesh geometry={built.rotMirror} material={mats.mirror} />}
       </group>
-
-      {/* tension carriage at lower end */}
-      <group position={[0, bottomYLower + 0.08, zLower + 0.35]}>
-        <mesh material={mats.steel}>
-          <boxGeometry args={[layout.widthM + 0.1, 0.12, 0.32]} />
-        </mesh>
-        {[-1, 1].map((s) => (
-          <mesh key={`spring-${s}`} position={[s * (layout.widthM / 2 - 0.1), 0, 0.28]} rotation={[0, 0, Math.PI / 2]} material={mats.yellow}>
-            <cylinderGeometry args={[0.09, 0.09, 0.22, 14]} />
-          </mesh>
-        ))}
-      </group>
-
-      {/* machine brake junction box / emergency stop at top */}
-      <mesh position={[0, topY - 0.1, zTopIncline - 0.12]} material={mats.yellow}>
-        <boxGeometry args={[0.34, 0.2, 0.28]} />
-      </mesh>
-      <mesh position={[0, topY - 0.1, zTopIncline + 0.03]} material={mats.red}>
-        <cylinderGeometry args={[0.055, 0.055, 0.04, 18]} />
-      </mesh>
     </group>
   );
 }

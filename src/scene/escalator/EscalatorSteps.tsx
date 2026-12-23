@@ -31,32 +31,42 @@ function getTreadTexture(): THREE.CanvasTexture | null {
   return tex;
 }
 
-function pathPoint(s: number, layout: EscalatorLayout): { z: number; y: number; rotX: number } {
+interface PathOut {
+  z: number;
+  y: number;
+  rotX: number;
+}
+
+/** Writes into `out` to avoid per-frame allocations (demand frameloop rule). */
+function pathPoint(s: number, layout: EscalatorLayout, out: PathOut): void {
   const { lowerLandingZ, inclineBottomZ, inclineTopZ, landingRunM, riseM, baseDeckY, isHorizontalWalk } = layout;
   const angleRad = (layout.angleDeg * Math.PI) / 180;
   if (isHorizontalWalk) {
-    const z = lowerLandingZ - Math.max(0, Math.min(layout.lengthM, s));
-    return { z, y: baseDeckY, rotX: 0 };
+    out.z = lowerLandingZ - Math.max(0, Math.min(layout.lengthM, s));
+    out.y = baseDeckY;
+    out.rotX = 0;
+    return;
   }
   const inclineRun = Math.max(0.05, inclineBottomZ - inclineTopZ);
   const incLen = Math.hypot(inclineRun, riseM);
   if (s <= landingRunM) {
-    return { z: lowerLandingZ - s, y: baseDeckY, rotX: 0 };
+    out.z = lowerLandingZ - s;
+    out.y = baseDeckY;
+    out.rotX = 0;
+    return;
   }
   if (s <= landingRunM + incLen) {
     const t = (s - landingRunM) / Math.max(0.001, incLen);
-    return {
-      z: inclineBottomZ - t * inclineRun,
-      y: baseDeckY + t * riseM,
-      rotX: layout.isConveyor ? angleRad : 0,
-    };
+    out.z = inclineBottomZ - t * inclineRun;
+    out.y = baseDeckY + t * riseM;
+    // escalator treads stay horizontal; conveyor pallets follow the slope
+    out.rotX = layout.isConveyor ? angleRad : 0;
+    return;
   }
   const t2 = s - landingRunM - incLen;
-  return {
-    z: inclineTopZ - Math.min(landingRunM, t2),
-    y: baseDeckY + riseM,
-    rotX: 0,
-  };
+  out.z = inclineTopZ - Math.min(landingRunM, t2);
+  out.y = baseDeckY + riseM;
+  out.rotX = 0;
 }
 
 function pathLength(layout: EscalatorLayout): number {
@@ -75,6 +85,7 @@ export function EscalatorSteps({ layout, running }: { layout: EscalatorLayout; r
   const count = Math.max(8, Math.min(220, Math.floor(totalPath / pitch) + 2));
   const treadW = Math.max(0.32, layout.widthM - 0.1);
   const dummy = useMemo(() => new THREE.Object3D(), []);
+  const pathOut = useMemo<PathOut>(() => ({ z: 0, y: 0, rotX: 0 }), []);
   const tex = useMemo(() => getTreadTexture(), []);
 
   const mats = useMemo(
@@ -96,7 +107,8 @@ export function EscalatorSteps({ layout, running }: { layout: EscalatorLayout; r
     if (!treads || !edges) return;
     for (let i = 0; i < count; i++) {
       const s = (i * pitch + trav) % totalPath;
-      const p = pathPoint(s, layout);
+      pathPoint(s, layout, pathOut);
+      const p = pathOut;
       dummy.position.set(0, p.y, p.z);
       dummy.rotation.set(p.rotX, 0, 0);
       dummy.scale.set(treadW, 1, 1);

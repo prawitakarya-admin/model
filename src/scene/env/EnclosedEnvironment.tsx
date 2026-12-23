@@ -1,7 +1,10 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
 import { useAppStore } from '../../store/useAppStore';
 import { computeEscalatorLengthMm, getEscalatorModel, outerWidthForStepWidth } from '../../data/catalog';
+import { mergeBoxes } from '../utils/batch';
+import type { BoxSpec } from '../utils/batch';
+import type { EscalatorConfig } from '../../types/sjec';
 
 type ThemeKey = 'office' | 'mall' | 'hospital' | 'hotel' | 'transit' | 'cargo';
 
@@ -77,24 +80,273 @@ function getFloorTexture(theme: ThemeKey): THREE.CanvasTexture | null {
   return tex;
 }
 
-function Box({
-  size,
-  position,
-  material,
-  rotation,
-  receiveShadow,
-}: {
-  size: [number, number, number];
-  position: [number, number, number];
-  material: THREE.Material;
-  rotation?: [number, number, number];
-  receiveShadow?: boolean;
-}) {
-  return (
-    <mesh position={position} rotation={rotation} castShadow receiveShadow={receiveShadow ?? true} material={material}>
-      <boxGeometry args={size} />
-    </mesh>
-  );
+// ── Static geometry batching ─────────────────────────────────────────────
+// All room architecture is static boxes; we bucket them per material and
+// merge each bucket into a single BufferGeometry (one draw call per material).
+
+type MatKey = 'wall' | 'accent' | 'floor' | 'ceiling' | 'trim' | 'metal' | 'accentPaint' | 'light' | 'cove' | 'glass' | 'dark';
+type GeoMap = Partial<Record<MatKey, THREE.BufferGeometry>>;
+type Buckets = Record<MatKey, BoxSpec[]>;
+
+function emptyBuckets(): Buckets {
+  return { wall: [], accent: [], floor: [], ceiling: [], trim: [], metal: [], accentPaint: [], light: [], cove: [], glass: [], dark: [] };
+}
+
+function add(b: Buckets, key: MatKey, size: [number, number, number], pos: [number, number, number], rot?: [number, number, number]) {
+  b[key].push({ size, pos, rot });
+}
+
+function finalize(b: Buckets): GeoMap {
+  const geos: GeoMap = {};
+  for (const key of Object.keys(b) as MatKey[]) {
+    if (b[key].length > 0) geos[key] = mergeBoxes(b[key]);
+  }
+  return geos;
+}
+
+interface BuiltRoom {
+  geos: GeoMap;
+  core: THREE.BufferGeometry | null;
+}
+
+function buildEscalatorRoom(config: EscalatorConfig): BuiltRoom {
+  const spec = getEscalatorModel(config.modelId);
+  const isWalk = spec.id === 'FEW';
+  const riseM = isWalk ? 0 : Math.max(0, config.riseMm / 1000);
+  const lengthM = isWalk ? Math.max(6, Math.min(24, config.riseMm / 1000)) : Math.max(6, computeEscalatorLengthMm(config.modelId, config.riseMm) / 1000);
+  const halfL = lengthM / 2;
+  const slabY = isWalk ? 0 : Math.max(2.2, Math.min(9.5, riseM));
+  const slabEdgeZ = -halfL;
+  const roomX = 12;
+  const roomZ = 16;
+  const ceilY = 11.6;
+  const holeHalfW = outerWidthForStepWidth(config.modelId, config.stepWidthMm) / 2000 + 0.28;
+  const holeHalfL = halfL + 1.15;
+  const pitFloorY = -1.28;
+  const hasSlab = !isWalk && slabEdgeZ > -roomZ + 0.5;
+
+  const b = emptyBuckets();
+
+  // floor built around escalator pit opening
+  add(b, 'floor', [roomX - holeHalfW, 0.04, roomZ * 2], [-(roomX + holeHalfW) / 2, -0.02, 0]);
+  add(b, 'floor', [roomX - holeHalfW, 0.04, roomZ * 2], [(roomX + holeHalfW) / 2, -0.02, 0]);
+  add(b, 'floor', [holeHalfW * 2, 0.04, roomZ - holeHalfL], [0, -0.02, (roomZ + holeHalfL) / 2]);
+  add(b, 'floor', [holeHalfW * 2, 0.04, roomZ - holeHalfL], [0, -0.02, -(roomZ + holeHalfL) / 2]);
+
+  // pit walls + pit base
+  const pitH = Math.abs(pitFloorY) - 0.04;
+  const pitMidY = (pitFloorY - 0.04) / 2;
+  add(b, 'dark', [0.12, pitH, holeHalfL * 2], [-holeHalfW, pitMidY, 0]);
+  add(b, 'dark', [0.12, pitH, holeHalfL * 2], [holeHalfW, pitMidY, 0]);
+  add(b, 'dark', [holeHalfW * 2, pitH, 0.12], [0, pitMidY, -holeHalfL]);
+  add(b, 'dark', [holeHalfW * 2, pitH, 0.12], [0, pitMidY, holeHalfL]);
+  add(b, 'accent', [holeHalfW * 2, 0.06, holeHalfL * 2], [0, pitFloorY, 0]);
+
+  // ceiling (thin slab replaces the old plane) + coffers
+  add(b, 'ceiling', [roomX * 2, 0.05, roomZ * 2], [0, ceilY, 0]);
+  for (const z of [-8, -3, 2, 7]) {
+    add(b, 'ceiling', [roomX * 1.8, 0.18, 0.28], [0, ceilY - 0.12, z]);
+    add(b, 'light', [roomX * 1.45, 0.04, 0.16], [0, ceilY - 0.23, z]);
+  }
+  for (const x of [-7, -3.5, 0, 3.5, 7]) {
+    add(b, 'accent', [0.14, 0.5, roomZ * 1.92], [x, ceilY - 0.32, 0]);
+  }
+
+  // side + end walls
+  add(b, 'wall', [0.3, ceilY, roomZ * 2], [-roomX, ceilY / 2, 0]);
+  add(b, 'wall', [0.3, ceilY, roomZ * 2], [roomX, ceilY / 2, 0]);
+  add(b, 'wall', [roomX * 2, ceilY, 0.3], [0, ceilY / 2, -roomZ]);
+  add(b, 'wall', [roomX * 2, ceilY, 0.3], [0, ceilY / 2, roomZ]);
+
+  // skirting and shadow reveals
+  add(b, 'trim', [roomX * 2, 0.16, 0.1], [0, 0.08, roomZ - 0.16]);
+  add(b, 'trim', [roomX * 2, 0.16, 0.1], [0, 0.08, -roomZ + 0.16]);
+  add(b, 'trim', [0.1, 0.16, roomZ * 2], [-roomX + 0.16, 0.08, 0]);
+  add(b, 'trim', [0.1, 0.16, roomZ * 2], [roomX - 0.16, 0.08, 0]);
+
+  // upper mezzanine slab for inclined escalators
+  if (hasSlab) {
+    add(b, 'floor', [roomX * 2, 0.26, Math.max(0.4, slabEdgeZ + roomZ)], [0, slabY - 0.13, (slabEdgeZ - roomZ) / 2]);
+    add(b, 'accent', [roomX * 2, 0.42, 0.18], [0, slabY - 0.2, slabEdgeZ]);
+    add(b, 'cove', [roomX * 2, 0.05, 0.04], [0, slabY - 0.07, slabEdgeZ + 0.1]);
+    // glass guardrails either side of escalator opening
+    for (const side of [-1, 1]) {
+      const inner = 1.45;
+      const outer = roomX - 0.1;
+      const w = outer - inner;
+      const cx = side * (inner + w / 2);
+      add(b, 'glass', [w, 1.1, 0.03], [cx, slabY + 0.55, slabEdgeZ + 0.04]);
+      add(b, 'metal', [w, 0.045, 0.05], [cx, slabY + 1.13, slabEdgeZ + 0.04]);
+      add(b, 'metal', [0.05, 1.1, 0.06], [side * inner, slabY + 0.55, slabEdgeZ + 0.04]);
+    }
+  }
+
+  // wall storefront bays / facade rhythm (glass planes → thin boxes)
+  const bayLift = slabY > 3 ? 0.6 : 0;
+  for (const z of [-10, -5, 0, 5, 10]) {
+    add(b, 'accent', [0.1, 3.6, 3.2], [-roomX + 0.26, 4.2 + bayLift, z]);
+    add(b, 'accent', [0.1, 3.6, 3.2], [roomX - 0.26, 4.2 + bayLift, z]);
+    add(b, 'glass', [0.02, 2.4, 2.6], [-roomX + 0.34, 4.7 + bayLift, z]);
+    add(b, 'glass', [0.02, 2.4, 2.6], [roomX - 0.34, 4.7 + bayLift, z]);
+  }
+
+  // end wall feature panels
+  add(b, 'accent', [10, 3.2, 0.12], [0, 2.5, -roomZ + 0.25]);
+  add(b, 'cove', [9.2, 0.08, 0.08], [0, 2.5, -roomZ + 0.34]);
+  add(b, 'accent', [12, 2.6, 0.12], [0, 1.6, roomZ - 0.25]);
+  add(b, 'accentPaint', [0.08, 2.2, 0.08], [-6, 1.6, roomZ - 0.33]);
+  add(b, 'accentPaint', [0.08, 2.2, 0.08], [6, 1.6, roomZ - 0.33]);
+
+  // corner columns
+  for (const x of [-roomX + 0.35, roomX - 0.35]) {
+    for (const z of [-roomZ + 0.35, roomZ - 0.35]) {
+      add(b, 'trim', [0.55, ceilY, 0.55], [x, ceilY / 2, z]);
+    }
+  }
+
+  return { geos: finalize(b), core: null };
+}
+
+function buildElevatorRoom(themeKey: ThemeKey): BuiltRoom {
+  const roomX = 6;
+  const roomZmin = -5;
+  const roomZmax = 9;
+  const roomY = 4.4;
+  const coreHalf = 1.62;
+  const coreDepthBack = -1.55;
+  const coreDepthFront = 1.58;
+
+  const b = emptyBuckets();
+
+  // floor + ceiling (thin slabs replace the old planes)
+  add(b, 'floor', [roomX * 2, 0.04, roomZmax - roomZmin], [0, -0.02, 2]);
+  add(b, 'ceiling', [roomX * 2, 0.04, roomZmax - roomZmin], [0, roomY, 2]);
+
+  // side walls, front wall behind camera, back wall
+  add(b, 'wall', [0.25, roomY, 14], [-roomX, roomY / 2, 2]);
+  add(b, 'wall', [0.25, roomY, 14], [roomX, roomY / 2, 2]);
+  add(b, 'wall', [roomX * 2, roomY, 0.25], [0, roomY / 2, roomZmax]);
+  add(b, 'wall', [roomX * 2, roomY, 0.25], [0, roomY / 2, roomZmin]);
+
+  // feature back wall panel behind lift core
+  add(b, 'accent', [8.8, 3.4, 0.12], [0, 2.1, roomZmin + 0.2]);
+  add(b, 'cove', [8.0, 0.07, 0.08], [0, 3.45, roomZmin + 0.28]);
+
+  // skirting
+  add(b, 'trim', [roomX * 2, 0.14, 0.08], [0, 0.07, roomZmin + 0.16]);
+  add(b, 'trim', [roomX * 2, 0.14, 0.08], [0, 0.07, roomZmax - 0.16]);
+  add(b, 'trim', [0.08, 0.14, 14], [-roomX + 0.16, 0.07, 2]);
+  add(b, 'trim', [0.08, 0.14, 14], [roomX - 0.16, 0.07, 2]);
+
+  // elevator core cladding wrap (kept separate: xray-transparent material)
+  const coreBoxes: BoxSpec[] = [
+    { size: [0.14, roomY, coreDepthFront - coreDepthBack], pos: [-coreHalf, roomY / 2, (coreDepthBack + coreDepthFront) / 2] },
+    { size: [0.14, roomY, coreDepthFront - coreDepthBack], pos: [coreHalf, roomY / 2, (coreDepthBack + coreDepthFront) / 2] },
+    { size: [coreHalf * 2 + 0.28, roomY, 0.16], pos: [0, roomY / 2, coreDepthBack] },
+    { size: [coreHalf * 2 + 0.28, roomY - 2.48, 0.18], pos: [0, (roomY + 2.48) / 2, coreDepthFront] },
+  ];
+  // vertical corner reveal trims (merged into the trim bucket)
+  add(b, 'trim', [0.035, roomY, 0.035], [-coreHalf, roomY / 2, coreDepthFront + 0.09]);
+  add(b, 'trim', [0.035, roomY, 0.035], [coreHalf, roomY / 2, coreDepthFront + 0.09]);
+
+  // scenario-specific architecture
+  if (themeKey === 'office') {
+    // linear cove ceiling
+    for (const z of [-1.2, 0.2, 1.6, 3.0, 4.4, 5.8, 7.2]) {
+      add(b, 'accent', [11.2, 0.12, 0.16], [0, roomY - 0.14, z]);
+      add(b, 'cove', [10.6, 0.035, 0.09], [0, roomY - 0.22, z]);
+    }
+    // bronze mullions
+    for (const x of [-4.8, -3.4, -2.1, 2.1, 3.4, 4.8]) {
+      add(b, 'trim', [0.07, roomY, 0.08], [x, roomY / 2, roomZmin + 0.34]);
+    }
+    // travertine wall dados
+    add(b, 'accent', [0.08, 1.1, 13.4], [-roomX + 0.2, 0.55, 2]);
+    add(b, 'accent', [0.08, 1.1, 13.4], [roomX - 0.2, 0.55, 2]);
+    // reception console silhouette
+    add(b, 'trim', [2.2, 0.95, 0.65], [-3.9, 0.48, 4.6]);
+    add(b, 'metal', [2.28, 0.08, 0.72], [-3.9, 0.99, 4.6]);
+  }
+
+  if (themeKey === 'hospital') {
+    // corridor ceiling troffers
+    for (const z of [-3.5, -1.5, 0.5, 2.5, 4.5, 6.5]) {
+      add(b, 'light', [2.6, 0.06, 0.8], [0, roomY - 0.06, z]);
+      add(b, 'metal', [2.9, 0.03, 1.06], [0, roomY - 0.02, z]);
+    }
+    // stainless crash rails both sides
+    for (const x of [-roomX + 0.26, roomX - 0.26]) {
+      add(b, 'metal', [0.06, 0.12, 12.8], [x, 1.0, 2]);
+      add(b, 'trim', [0.06, 0.06, 12.8], [x, 0.25, 2]);
+    }
+    // sanitization alcove accent
+    add(b, 'accent', [1.5, 2.2, 0.1], [4.3, 1.4, 3.6]);
+    add(b, 'metal', [1.2, 0.08, 0.12], [4.3, 2.55, 3.52]);
+  }
+
+  if (themeKey === 'hotel') {
+    // fluted walnut panels
+    for (let i = 0; i < 11; i++) {
+      add(b, 'accent', [0.16, 3.4, 0.08], [-roomX + 0.23, 2.05, -5 + i]);
+    }
+    for (const x of [-4.2, -2.8, 2.8, 4.2]) {
+      add(b, 'metal', [0.42, 0.72, 0.05], [x, 2.35, roomZmin + 0.35]);
+      add(b, 'cove', [0.24, 0.46, 0.02], [x, 2.35, roomZmin + 0.4]);
+    }
+    // brass ceiling ribbons
+    for (const z of [-1.0, 1.2, 3.4, 5.6, 7.8]) {
+      add(b, 'trim', [11.6, 0.07, 0.12], [0, roomY - 0.1, z]);
+    }
+    // stone floor inlay border
+    add(b, 'metal', [11.0, 0.012, 0.08], [0, 0.01, 3.2]);
+    add(b, 'metal', [11.0, 0.012, 0.08], [0, 0.01, 6.2]);
+  }
+
+  if (themeKey === 'mall') {
+    // retail facade bands & light coves
+    for (const z of [-3.8, -1.9, 0.0, 1.9, 3.8, 5.7, 7.6]) {
+      add(b, 'accent', [11.4, 0.14, 0.18], [0, roomY - 0.16, z]);
+      add(b, 'light', [10.8, 0.04, 0.1], [0, roomY - 0.25, z]);
+    }
+    for (const x of [-4.6, -3.5, 3.5, 4.6]) {
+      add(b, 'accent', [0.92, 2.4, 0.08], [x, 1.5, roomZmin + 0.3]);
+      add(b, 'glass', [0.72, 1.9, 0.02], [x, 1.65, roomZmin + 0.36]);
+    }
+    // planter / bench
+    add(b, 'trim', [1.9, 0.45, 0.75], [4.2, 0.23, 4.4]);
+    add(b, 'metal', [2.0, 0.07, 0.85], [4.2, 0.48, 4.4]);
+  }
+
+  if (themeKey === 'transit') {
+    for (let i = 0; i < 15; i++) {
+      add(b, 'accent', [0.13, 0.42, 13.4], [-5.1 + i * 0.73, roomY - 0.24, 2]);
+    }
+    add(b, 'light', [10.2, 0.05, 13.0], [0, roomY - 0.05, 2]);
+    // wayfinding yellow band
+    add(b, 'accentPaint', [0.06, 0.2, 13.0], [-roomX + 0.2, 2.35, 2]);
+    add(b, 'accentPaint', [0.06, 0.2, 13.0], [roomX - 0.2, 2.35, 2]);
+    add(b, 'cove', [8.2, 0.03, 0.1], [0, roomY - 0.32, 4.4]);
+  }
+
+  if (themeKey === 'cargo') {
+    for (const z of [-3.4, -1.7, 0, 1.7, 3.4, 5.1, 6.8]) {
+      add(b, 'trim', [11.8, 0.2, 0.24], [0, roomY - 0.18, z]);
+    }
+    for (const x of [-4.6, -2.2, 2.2, 4.6]) {
+      add(b, 'accentPaint', [0.22, 0.9, 0.22], [x, 0.45, 4.8]);
+      add(b, 'dark', [0.26, 0.1, 0.26], [x, 0.92, 4.8]);
+    }
+    // high-bay lanterns
+    for (const x of [-2.2, 2.2]) {
+      add(b, 'dark', [0.5, 0.14, 0.5], [x, roomY - 0.45, 2.2]);
+      add(b, 'light', [0.36, 0.03, 0.36], [x, roomY - 0.54, 2.2]);
+    }
+    // yellow floor safety stripes
+    add(b, 'accentPaint', [10.4, 0.012, 0.12], [0, 0.01, 2.6]);
+    add(b, 'dark', [10.4, 0.012, 0.12], [0, 0.01, 2.85]);
+  }
+
+  return { geos: finalize(b), core: mergeBoxes(coreBoxes) };
 }
 
 export function EnclosedEnvironment() {
@@ -137,313 +389,44 @@ export function EnclosedEnvironment() {
       }),
     [theme, xrayMode],
   );
-  const coreTrim = useMemo(
-    () => new THREE.MeshStandardMaterial({ color: theme.trim, roughness: 0.35, metalness: 0.62 }),
-    [theme],
+
+  const built = useMemo<BuiltRoom>(
+    () => (productMode === 'escalator' ? buildEscalatorRoom(config) : buildElevatorRoom(themeKey)),
+    [productMode, config, themeKey],
   );
 
-  if (productMode === 'escalator') {
-    const spec = getEscalatorModel(config.modelId);
-    const isWalk = spec.id === 'FEW';
-    const riseM = isWalk ? 0 : Math.max(0, config.riseMm / 1000);
-    const lengthM = isWalk ? Math.max(6, Math.min(24, config.riseMm / 1000)) : Math.max(6, computeEscalatorLengthMm(config.modelId, config.riseMm) / 1000);
-    const halfL = lengthM / 2;
-    const slabY = isWalk ? 0 : Math.max(2.2, Math.min(9.5, riseM));
-    const slabEdgeZ = -halfL;
-    const roomX = 12;
-    const roomZ = 16;
-    const ceilY = 11.6;
-    const holeHalfW = outerWidthForStepWidth(config.modelId, config.stepWidthMm) / 2000 + 0.28;
-    const holeHalfL = halfL + 1.15;
-    const pitFloorY = -1.28;
-    return (
-      <group>
-        {/* floor built around escalator pit opening */}
-        <mesh position={[-(roomX + holeHalfW) / 2, -0.02, 0]} receiveShadow material={mats.floor}>
-          <boxGeometry args={[roomX - holeHalfW, 0.04, roomZ * 2]} />
-        </mesh>
-        <mesh position={[(roomX + holeHalfW) / 2, -0.02, 0]} receiveShadow material={mats.floor}>
-          <boxGeometry args={[roomX - holeHalfW, 0.04, roomZ * 2]} />
-        </mesh>
-        <mesh position={[0, -0.02, (roomZ + holeHalfL) / 2]} receiveShadow material={mats.floor}>
-          <boxGeometry args={[holeHalfW * 2, 0.04, roomZ - holeHalfL]} />
-        </mesh>
-        <mesh position={[0, -0.02, -(roomZ + holeHalfL) / 2]} receiveShadow material={mats.floor}>
-          <boxGeometry args={[holeHalfW * 2, 0.04, roomZ - holeHalfL]} />
-        </mesh>
-        {/* pit walls + pit base */}
-        <mesh position={[-holeHalfW, (pitFloorY - 0.04) / 2, 0]} material={mats.dark}>
-          <boxGeometry args={[0.12, Math.abs(pitFloorY) - 0.04, holeHalfL * 2]} />
-        </mesh>
-        <mesh position={[holeHalfW, (pitFloorY - 0.04) / 2, 0]} material={mats.dark}>
-          <boxGeometry args={[0.12, Math.abs(pitFloorY) - 0.04, holeHalfL * 2]} />
-        </mesh>
-        <mesh position={[0, (pitFloorY - 0.04) / 2, -holeHalfL]} material={mats.dark}>
-          <boxGeometry args={[holeHalfW * 2, Math.abs(pitFloorY) - 0.04, 0.12]} />
-        </mesh>
-        <mesh position={[0, (pitFloorY - 0.04) / 2, holeHalfL]} material={mats.dark}>
-          <boxGeometry args={[holeHalfW * 2, Math.abs(pitFloorY) - 0.04, 0.12]} />
-        </mesh>
-        <mesh position={[0, pitFloorY, 0]} material={mats.accent}>
-          <boxGeometry args={[holeHalfW * 2, 0.06, holeHalfL * 2]} />
-        </mesh>
-        {/* ceiling */}
-        <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, ceilY, 0]} material={mats.ceiling}>
-          <planeGeometry args={[roomX * 2, roomZ * 2]} />
-        </mesh>
-        {/* side walls */}
-        <Box size={[0.3, ceilY, roomZ * 2]} position={[-roomX, ceilY / 2, 0]} material={mats.wall} />
-        <Box size={[0.3, ceilY, roomZ * 2]} position={[roomX, ceilY / 2, 0]} material={mats.wall} />
-        {/* end walls */}
-        <Box size={[roomX * 2, ceilY, 0.3]} position={[0, ceilY / 2, -roomZ]} material={mats.wall} />
-        <Box size={[roomX * 2, ceilY, 0.3]} position={[0, ceilY / 2, roomZ]} material={mats.wall} />
-
-        {/* skirting and shadow reveals */}
-        <Box size={[roomX * 2, 0.16, 0.1]} position={[0, 0.08, roomZ - 0.16]} material={mats.trim} />
-        <Box size={[roomX * 2, 0.16, 0.1]} position={[0, 0.08, -roomZ + 0.16]} material={mats.trim} />
-        <Box size={[0.1, 0.16, roomZ * 2]} position={[-roomX + 0.16, 0.08, 0]} material={mats.trim} />
-        <Box size={[0.1, 0.16, roomZ * 2]} position={[roomX - 0.16, 0.08, 0]} material={mats.trim} />
-
-        {/* ceiling coffers + luminous strips */}
-        {[-8, -3, 2, 7].map((z) => (
-          <group key={`coffer-${z}`}>
-            <Box size={[roomX * 1.8, 0.18, 0.28]} position={[0, ceilY - 0.12, z]} material={mats.ceiling} />
-            <Box size={[roomX * 1.45, 0.04, 0.16]} position={[0, ceilY - 0.23, z]} material={mats.light} />
-          </group>
-        ))}
-        {[-7, -3.5, 0, 3.5, 7].map((x) => (
-          <Box key={`ribx-${x}`} size={[0.14, 0.5, roomZ * 1.92]} position={[x, ceilY - 0.32, 0]} material={mats.accent} />
-        ))}
-
-        {/* upper mezzanine slab for inclined escalators */}
-        {!isWalk && slabEdgeZ > -roomZ + 0.5 ? (
-          <group>
-            <Box size={[roomX * 2, 0.26, Math.max(0.4, slabEdgeZ + roomZ)]} position={[0, slabY - 0.13, (slabEdgeZ - roomZ) / 2]} material={mats.floor} />
-            <Box size={[roomX * 2, 0.42, 0.18]} position={[0, slabY - 0.2, slabEdgeZ]} material={mats.accent} />
-            {/* mezzanine fascia light */}
-            <Box size={[roomX * 2, 0.05, 0.04]} position={[0, slabY - 0.07, slabEdgeZ + 0.1]} material={mats.cove} />
-            {/* glass guardrails either side of escalator opening */}
-            {[-1, 1].map((side) => {
-              const inner = 1.45;
-              const outer = roomX - 0.1;
-              const w = outer - inner;
-              const cx = side * (inner + w / 2);
-              return (
-                <group key={`guard-${side}`}>
-                  <mesh position={[cx, slabY + 0.55, slabEdgeZ + 0.04]} material={mats.glass}>
-                    <boxGeometry args={[w, 1.1, 0.03]} />
-                  </mesh>
-                  <Box size={[w, 0.045, 0.05]} position={[cx, slabY + 1.13, slabEdgeZ + 0.04]} material={mats.metal} />
-                  <Box size={[0.05, 1.1, 0.06]} position={[side * inner, slabY + 0.55, slabEdgeZ + 0.04]} material={mats.metal} />
-                </group>
-              );
-            })}
-          </group>
-        ) : null}
-
-        {/* wall storefront bays / facade rhythm */}
-        {[-10, -5, 0, 5, 10].map((z) => (
-          <group key={`bay-${z}`}>
-            <Box size={[0.1, 3.6, 3.2]} position={[-roomX + 0.26, 4.2 + (slabY > 3 ? 0.6 : 0), z]} material={mats.accent} />
-            <Box size={[0.1, 3.6, 3.2]} position={[roomX - 0.26, 4.2 + (slabY > 3 ? 0.6 : 0), z]} material={mats.accent} />
-            <mesh position={[-roomX + 0.34, 4.7 + (slabY > 3 ? 0.6 : 0), z]} rotation={[0, Math.PI / 2, 0]} material={mats.glass}>
-              <planeGeometry args={[2.6, 2.4]} />
-            </mesh>
-            <mesh position={[roomX - 0.34, 4.7 + (slabY > 3 ? 0.6 : 0), z]} rotation={[0, -Math.PI / 2, 0]} material={mats.glass}>
-              <planeGeometry args={[2.6, 2.4]} />
-            </mesh>
-          </group>
-        ))}
-
-        {/* end wall feature panels */}
-        <Box size={[10, 3.2, 0.12]} position={[0, 2.5, -roomZ + 0.25]} material={mats.accent} />
-        <Box size={[9.2, 0.08, 0.08]} position={[0, 2.5, -roomZ + 0.34]} material={mats.cove} />
-        <Box size={[12, 2.6, 0.12]} position={[0, 1.6, roomZ - 0.25]} material={mats.accent} />
-        <Box size={[0.08, 2.2, 0.08]} position={[-6, 1.6, roomZ - 0.33]} material={mats.accentPaint} />
-        <Box size={[0.08, 2.2, 0.08]} position={[6, 1.6, roomZ - 0.33]} material={mats.accentPaint} />
-
-        {/* corner columns */}
-        {[-roomX + 0.35, roomX - 0.35].map((x) => [-roomZ + 0.35, roomZ - 0.35].map((z) => (
-          <Box key={`col-${x}-${z}`} size={[0.55, ceilY, 0.55]} position={[x, ceilY / 2, z]} material={mats.trim} />
-        )))}
-      </group>
-    );
-  }
-
-  // ── Elevator lobby / architectural room ──
-  const roomX = 6;
-  const roomZmin = -5;
-  const roomZmax = 9;
-  const roomY = 4.4;
-  const coreHalf = 1.62;
-  const coreDepthBack = -1.55;
-  const coreDepthFront = 1.58;
+  // Dispose merged geometries / materials when they are rebuilt or unmounted.
+  useEffect(() => {
+    return () => {
+      for (const g of Object.values(built.geos)) g?.dispose();
+      built.core?.dispose();
+    };
+  }, [built]);
+  useEffect(() => {
+    return () => {
+      for (const m of Object.values(mats)) m.dispose();
+    };
+  }, [mats]);
+  useEffect(() => () => coreMat.dispose(), [coreMat]);
 
   return (
     <group>
-      {/* floor */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 2]} receiveShadow material={mats.floor}>
-        <planeGeometry args={[roomX * 2, roomZmax - roomZmin]} />
-      </mesh>
-      {/* ceiling */}
-      <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, roomY, 2]} material={mats.ceiling}>
-        <planeGeometry args={[roomX * 2, roomZmax - roomZmin]} />
-      </mesh>
-      {/* side walls */}
-      <Box size={[0.25, roomY, 14]} position={[-roomX, roomY / 2, 2]} material={mats.wall} />
-      <Box size={[0.25, roomY, 14]} position={[roomX, roomY / 2, 2]} material={mats.wall} />
-      {/* front wall behind camera */}
-      <Box size={[roomX * 2, roomY, 0.25]} position={[0, roomY / 2, roomZmax]} material={mats.wall} />
-      {/* back wall */}
-      <Box size={[roomX * 2, roomY, 0.25]} position={[0, roomY / 2, roomZmin]} material={mats.wall} />
-      {/* feature back wall panel behind lift core */}
-      <Box size={[8.8, 3.4, 0.12]} position={[0, 2.1, roomZmin + 0.2]} material={mats.accent} />
-      <Box size={[8.0, 0.07, 0.08]} position={[0, 3.45, roomZmin + 0.28]} material={mats.cove} />
-
-      {/* skirting */}
-      <Box size={[roomX * 2, 0.14, 0.08]} position={[0, 0.07, roomZmin + 0.16]} material={mats.trim} />
-      <Box size={[roomX * 2, 0.14, 0.08]} position={[0, 0.07, roomZmax - 0.16]} material={mats.trim} />
-      <Box size={[0.08, 0.14, 14]} position={[-roomX + 0.16, 0.07, 2]} material={mats.trim} />
-      <Box size={[0.08, 0.14, 14]} position={[roomX - 0.16, 0.07, 2]} material={mats.trim} />
-
-      {/* elevator core cladding wrap */}
-      <Box size={[0.14, roomY, coreDepthFront - coreDepthBack]} position={[-coreHalf, roomY / 2, (coreDepthBack + coreDepthFront) / 2]} material={coreMat} />
-      <Box size={[0.14, roomY, coreDepthFront - coreDepthBack]} position={[coreHalf, roomY / 2, (coreDepthBack + coreDepthFront) / 2]} material={coreMat} />
-      <Box size={[coreHalf * 2 + 0.28, roomY, 0.16]} position={[0, roomY / 2, coreDepthBack]} material={coreMat} />
-      {/* core header above portal */}
-      <Box size={[coreHalf * 2 + 0.28, roomY - 2.48, 0.18]} position={[0, (roomY + 2.48) / 2, coreDepthFront]} material={coreMat} />
-      {/* vertical corner reveal trims */}
-      {[-coreHalf, coreHalf].map((x) => (
-        <Box key={`coretrim-${x}`} size={[0.035, roomY, 0.035]} position={[x, roomY / 2, coreDepthFront + 0.09]} material={coreTrim} />
-      ))}
-
-      {/* scenario-specific architecture */}
-      {themeKey === 'office' ? (
-        <group>
-          {/* linear cove ceiling */}
-          {[-1.2, 0.2, 1.6, 3.0, 4.4, 5.8, 7.2].map((z) => (
-            <group key={`cove-${z}`}>
-              <Box size={[11.2, 0.12, 0.16]} position={[0, roomY - 0.14, z]} material={mats.accent} />
-              <Box size={[10.6, 0.035, 0.09]} position={[0, roomY - 0.22, z]} material={mats.cove} />
-            </group>
-          ))}
-          {/* bronze mullions */}
-          {[-4.8, -3.4, -2.1, 2.1, 3.4, 4.8].map((x) => (
-            <Box key={`mull-${x}`} size={[0.07, roomY, 0.08]} position={[x, roomY / 2, roomZmin + 0.34]} material={mats.trim} />
-          ))}
-          {/* travertine wall dados */}
-          <Box size={[0.08, 1.1, 13.4]} position={[-roomX + 0.2, 0.55, 2]} material={mats.accent} />
-          <Box size={[0.08, 1.1, 13.4]} position={[roomX - 0.2, 0.55, 2]} material={mats.accent} />
-          {/* reception console silhouette */}
-          <Box size={[2.2, 0.95, 0.65]} position={[-3.9, 0.48, 4.6]} material={mats.trim} />
-          <Box size={[2.28, 0.08, 0.72]} position={[-3.9, 0.99, 4.6]} material={mats.metal} />
-        </group>
-      ) : null}
-
-      {themeKey === 'hospital' ? (
-        <group>
-          {/* corridor ceiling troffers */}
-          {[-3.5, -1.5, 0.5, 2.5, 4.5, 6.5].map((z) => (
-            <group key={`troff-${z}`}>
-              <Box size={[2.6, 0.06, 0.8]} position={[0, roomY - 0.06, z]} material={mats.light} />
-              <Box size={[2.9, 0.03, 1.06]} position={[0, roomY - 0.02, z]} material={mats.metal} />
-            </group>
-          ))}
-          {/* stainless crash rails both sides */}
-          {[-roomX + 0.26, roomX - 0.26].map((x) => (
-            <group key={`rail-${x}`}>
-              <Box size={[0.06, 0.12, 12.8]} position={[x, 1.0, 2]} material={mats.metal} />
-              <Box size={[0.06, 0.06, 12.8]} position={[x, 0.25, 2]} material={mats.trim} />
-            </group>
-          ))}
-          {/* sanitization alcove accent */}
-          <Box size={[1.5, 2.2, 0.1]} position={[4.3, 1.4, 3.6]} material={mats.accent} />
-          <Box size={[1.2, 0.08, 0.12]} position={[4.3, 2.55, 3.52]} material={mats.metal} />
-        </group>
-      ) : null}
-
-      {themeKey === 'hotel' ? (
-        <group>
-          {/* fluted walnut panels */}
-          {Array.from({ length: 11 }).map((_, i) => {
-            const x = -5 + i;
-            return <Box key={`flute-l-${i}`} size={[0.16, 3.4, 0.08]} position={[-roomX + 0.23, 2.05, x]} material={mats.accent} />;
-          })}
-          {[-4.2, -2.8, 2.8, 4.2].map((x) => (
-            <group key={`sconce-${x}`}>
-              <Box size={[0.42, 0.72, 0.05]} position={[x, 2.35, roomZmin + 0.35]} material={mats.metal} />
-              <Box size={[0.24, 0.46, 0.02]} position={[x, 2.35, roomZmin + 0.4]} material={mats.cove} />
-            </group>
-          ))}
-          {/* brass ceiling ribbons */}
-          {[-1.0, 1.2, 3.4, 5.6, 7.8].map((z) => (
-            <Box key={`ribbon-${z}`} size={[11.6, 0.07, 0.12]} position={[0, roomY - 0.1, z]} material={mats.trim} />
-          ))}
-          {/* stone floor inlay border */}
-          <Box size={[11.0, 0.012, 0.08]} position={[0, 0.01, 3.2]} material={mats.metal} />
-          <Box size={[11.0, 0.012, 0.08]} position={[0, 0.01, 6.2]} material={mats.metal} />
-        </group>
-      ) : null}
-
-      {themeKey === 'mall' ? (
-        <group>
-          {/* retail facade bands & light coves */}
-          {[-3.8, -1.9, 0.0, 1.9, 3.8, 5.7, 7.6].map((z) => (
-            <group key={`mall-cove-${z}`}>
-              <Box size={[11.4, 0.14, 0.18]} position={[0, roomY - 0.16, z]} material={mats.accent} />
-              <Box size={[10.8, 0.04, 0.1]} position={[0, roomY - 0.25, z]} material={mats.light} />
-            </group>
-          ))}
-          {[-4.6, -3.5, 3.5, 4.6].map((x) => (
-            <group key={`store-${x}`}>
-              <Box size={[0.92, 2.4, 0.08]} position={[x, 1.5, roomZmin + 0.3]} material={mats.accent} />
-              <mesh position={[x, 1.65, roomZmin + 0.36]} material={mats.glass}>
-                <planeGeometry args={[0.72, 1.9]} />
-              </mesh>
-            </group>
-          ))}
-          {/* planter / bench */}
-          <Box size={[1.9, 0.45, 0.75]} position={[4.2, 0.23, 4.4]} material={mats.trim} />
-          <Box size={[2.0, 0.07, 0.85]} position={[4.2, 0.48, 4.4]} material={mats.metal} />
-        </group>
-      ) : null}
-
-      {themeKey === 'transit' ? (
-        <group>
-          {Array.from({ length: 15 }).map((_, i) => (
-            <Box key={`baffle-${i}`} size={[0.13, 0.42, 13.4]} position={[-5.1 + i * 0.73, roomY - 0.24, 2]} material={mats.accent} />
-          ))}
-          <Box size={[10.2, 0.05, 13.0]} position={[0, roomY - 0.05, 2]} material={mats.light} />
-          {/* wayfinding yellow band */}
-          <Box size={[0.06, 0.2, 13.0]} position={[-roomX + 0.2, 2.35, 2]} material={mats.accentPaint} />
-          <Box size={[0.06, 0.2, 13.0]} position={[roomX - 0.2, 2.35, 2]} material={mats.accentPaint} />
-          <Box size={[8.2, 0.03, 0.1]} position={[0, roomY - 0.32, 4.4]} material={mats.cove} />
-        </group>
-      ) : null}
-
-      {themeKey === 'cargo' ? (
-        <group>
-          {[-3.4, -1.7, 0, 1.7, 3.4, 5.1, 6.8].map((z) => (
-            <Box key={`cargo-beam-${z}`} size={[11.8, 0.2, 0.24]} position={[0, roomY - 0.18, z]} material={mats.trim} />
-          ))}
-          {[-4.6, -2.2, 2.2, 4.6].map((x) => (
-            <group key={`bay-${x}`}>
-              <Box size={[0.22, 0.9, 0.22]} position={[x, 0.45, 4.8]} material={mats.accentPaint} />
-              <Box size={[0.26, 0.1, 0.26]} position={[x, 0.92, 4.8]} material={mats.dark} />
-            </group>
-          ))}
-          {/* high-bay lanterns */}
-          {[-2.2, 2.2].map((x) => (
-            <group key={`baylight-${x}`}>
-              <Box size={[0.5, 0.14, 0.5]} position={[x, roomY - 0.45, 2.2]} material={mats.dark} />
-              <Box size={[0.36, 0.03, 0.36]} position={[x, roomY - 0.54, 2.2]} material={mats.light} />
-            </group>
-          ))}
-          {/* yellow floor safety stripes */}
-          <Box size={[10.4, 0.012, 0.12]} position={[0, 0.01, 2.6]} material={mats.accentPaint} />
-          <Box size={[10.4, 0.012, 0.12]} position={[0, 0.01, 2.85]} material={mats.dark} />
-        </group>
-      ) : null}
+      {(Object.keys(built.geos) as MatKey[]).map((key) => {
+        const geo = built.geos[key];
+        if (!geo) return null;
+        const noShadow = key === 'glass';
+        const cast = !noShadow && key !== 'floor' && key !== 'ceiling';
+        return (
+          <mesh
+            key={key}
+            geometry={geo}
+            material={mats[key]}
+            castShadow={cast}
+            receiveShadow={!noShadow}
+          />
+        );
+      })}
+      {built.core ? <mesh geometry={built.core} material={coreMat} castShadow receiveShadow /> : null}
     </group>
   );
 }

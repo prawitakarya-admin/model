@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { USE_CASE_IDS, USE_CASE_PRESETS } from '../data/catalog';
 import { localized, useT } from '../i18n/translations';
 import { useAppStore } from '../store/useAppStore';
@@ -34,6 +34,17 @@ export function UseCaseOverlay() {
   const skipToEngineer = useAppStore((s) => s.skipToEngineer);
   const dismissUseCasePicker = useAppStore((s) => s.dismissUseCasePicker);
   const [failed, setFailed] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      const el = e.target as HTMLElement | null;
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)) return;
+      dismissUseCasePicker();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [dismissUseCasePicker]);
 
   return (
     <div
