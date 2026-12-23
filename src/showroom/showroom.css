@@ -77,8 +77,8 @@ body { overflow: hidden; }
   .hud-panel-toggle { display: block; position: absolute; right: 8px; bottom: 12px; background: var(--bg) !important; font: 600 12px var(--mono); }
   .hud-panel { top: auto; bottom: 58px; left: 8px; right: 8px; width: auto; max-height: 52%; display: none; }
   .hud-panel.open { display: block; }
-  .hud-hint { left: 8px; right: 64px; transform: none; white-space: normal; bottom: 12px; }
+  .hud-hint { left: 8px; right: 100px; transform: none; white-space: normal; bottom: 12px; }
 }
 
 .scene-label { position: absolute; left: 16px; bottom: 16px; margin: 0; padding: 6px 10px; font: 500 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); background: rgba(248, 247, 244, 0.82); border: 1px solid var(--hair); pointer-events: none; z-index: 2; }
-@media (max-width: 767px) { .scene-label { bottom: auto; top: 64px; left: 8px; } }
+@media (max-width: 767px) { .scene-label { bottom: 70px; left: 8px; font-size: 9px; } }

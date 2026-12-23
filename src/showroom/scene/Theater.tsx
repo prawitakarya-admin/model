@@ -230,6 +230,15 @@ function Exposure() {
   const gl = useThree((s) => s.gl);
   const world = useShowroom((s) => s.world);
   useEffect(() => { gl.toneMappingExposure = WORLDS[world].exposure; }, [gl, world]);
+  // portrait phones: widen the vertical FOV so the lobby still reads (40° at desktop, up to 72° at 390×844)
+  const { camera, size, invalidate } = useThree();
+  useEffect(() => {
+    const cam = camera as THREE.PerspectiveCamera;
+    const aspect = size.width / Math.max(1, size.height);
+    cam.fov = aspect >= 1.2 ? 40 : Math.min(72, 40 + (1.2 - aspect) * 45);
+    cam.updateProjectionMatrix();
+    invalidate();
+  }, [camera, size, invalidate]);
   return null;
 }
 

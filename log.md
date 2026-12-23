@@ -18,3 +18,13 @@
 - `tools/capture-world-stills.mjs` drives the real `/showroom?capture=1` (HUD hidden, crowd loaded) at 1280×800 @2x = 2560×1600, then sharp → 1600×1000 webp.
 - hero 64 KB · office 64 · hospital 37 · hotel 67 · mall 99 · transit 70 · cargo 41 · og-card.jpg 58 KB (1200×630, title strip). All visually checked. 0 console errors.
 - Added a persistent "Architectural Reference Concept" label to every showroom view (also in stills and kiosk).
+
+## Task 3 — landing + HUD audit ✅
+Audited at 1440×900 and 390×844 in headless Chromium; fixed:
+1. Hero headline filled the whole first screen and pushed the proof ribbon below the fold → 2-col 1fr/1fr, smaller clamp, hero + ribbon now fit 1440×900.
+2. Sticky header was 92% translucent; ribbon numerals showed through → solid alabaster.
+3. Footer kiosk link printed the raw `(?kiosk=1)` query → plain label.
+4. Mobile header wrapped to two rows (95 px) → lockup collapses to the PK mark ≤480 px, one row.
+5. Showroom on 390×844 showed only one door (fixed 40° FOV) → FOV widens with portrait aspect (up to 72°).
+6. Mobile scene label covered the Walk/Orbit row; hint covered the Panel button → moved/narrowed.
+No horizontal overflow at 390 px. `/` initial JS ≈ 76 KB gz (index + vendor-react), zero canvases.
