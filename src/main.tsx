@@ -1,3 +1,4 @@
+import './styles/base.css';
 import { StrictMode, Suspense, lazy } from 'react';
 import { createRoot } from 'react-dom/client';
 import { resolveRoute, prefetchShowroom } from './router';

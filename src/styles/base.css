@@ -1,0 +1,26 @@
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/jetbrains-mono";
+
+:root {
+  --alabaster: #f8f7f4;
+  --paper: #ffffff;
+  --ink: #141518;
+  --ink-2: #4a4d55;
+  --ink-3: #7b7e86;
+  --hair: rgba(20, 21, 24, 0.14);
+  --hair-strong: rgba(20, 21, 24, 0.28);
+  --crimson: #c8102e;
+  --crimson-ink: #9e0c24;
+  --display: "Archivo Variable", "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Archivo Variable", "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-lift: cubic-bezier(0.65, 0, 0.35, 1);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--alabaster); color: var(--ink); font-family: var(--body); font-variation-settings: "wdth" 100; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.mono, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--crimson); outline-offset: 2px; }
+.boot { position: fixed; inset: 0; display: grid; place-content: center; font: 500 13px var(--mono); color: var(--ink-2); background: var(--alabaster); }

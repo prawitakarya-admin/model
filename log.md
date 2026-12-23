@@ -5,3 +5,11 @@
 - `src/main.tsx` → `/` Landing (eager, zero three) | `/showroom` lazy `src/showroom/Showroom.tsx`.
 - `public/_redirects` = `/* /index.html 200`.
 - Build: `/` JS = index 1.8 KB gz + vendor-react 67.9 KB gz; three is lazy only.
+
+## Task 1 — showroom rewrite ✅
+- New `src/showroom/scene/`: merged-geometry Builder, procedural 1024 textures, 6 worlds (lobby.ts, atrium.ts), AO vertex strips, PMREM bake, soft PCF 2048 shadows.
+- Elevator: one kinematic sim (IDLE_OPEN→DOOR_CLOSING→ACCEL→CRUISE→DECEL→LEVELING→DOOR_OPENING), N-curve, sheave ω=2v/r, rope scroll, counterweight, regen pulse, standby dimming, digits on COP/FOB340/DZD-1 from one atlas.
+- Escalator: arc-length spline (R1 1.5 m, R2 2.7 m), horizontal treads, comb dive, handrail 0.5 m/s; moving walk FEW in transit.
+- Crowd: manifest-driven, Meshopt local decoder, 1 draw per character, props merged, yield + hide rules.
+- Camera: orbit (multi-ray guard, hit−0.30), walk (WASD/arrows/drag/tap, 1.68 m, 2.4 m/s, r 0.35), tour; `window.__SJEC_DEBUG__`.
+- Stories verified headless: ride (car floor 1→8, COP ↑2 lit), ARD (1.35 m → floor 1, doors open), seismic (stops floor 2 at 3.5 m, opens, shakes). Budgets 46–64 draws, 20–23 textures, 0 errors.
