@@ -23,6 +23,7 @@ export default defineConfig({
           ) {
             return 'vendor-three';
           }
+          if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'vendor-react';
           return undefined;
         },
       },
