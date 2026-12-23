@@ -13,3 +13,8 @@
 - Crowd: manifest-driven, Meshopt local decoder, 1 draw per character, props merged, yield + hide rules.
 - Camera: orbit (multi-ray guard, hit−0.30), walk (WASD/arrows/drag/tap, 1.68 m, 2.4 m/s, r 0.35), tour; `window.__SJEC_DEBUG__`.
 - Stories verified headless: ride (car floor 1→8, COP ↑2 lit), ARD (1.35 m → floor 1, doors open), seismic (stops floor 2 at 3.5 m, opens, shakes). Budgets 46–64 draws, 20–23 textures, 0 errors.
+
+## Task 2 — world stills ✅
+- `tools/capture-world-stills.mjs` drives the real `/showroom?capture=1` (HUD hidden, crowd loaded) at 1280×800 @2x = 2560×1600, then sharp → 1600×1000 webp.
+- hero 64 KB · office 64 · hospital 37 · hotel 67 · mall 99 · transit 70 · cargo 41 · og-card.jpg 58 KB (1200×630, title strip). All visually checked. 0 console errors.
+- Added a persistent "Architectural Reference Concept" label to every showroom view (also in stills and kiosk).

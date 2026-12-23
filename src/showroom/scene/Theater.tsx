@@ -9,7 +9,7 @@ import { buildLobby } from './arch/lobby';
 import { buildAtrium } from './arch/atrium';
 import { clearColliders, setColliders, setRoom } from './camera/collision';
 import { CameraSystem, cameraApi, cameraState } from './camera/CameraSystem';
-import { Elevator } from './elevator/Elevator';
+import { CAR_FRONT, Elevator, copAnchor } from './elevator/Elevator';
 import { elevatorSim } from './elevator/sim';
 import { Escalators } from './escalator/Escalator';
 import { Crowd, preloadCrowd } from './crowd/Crowd';
@@ -177,6 +177,16 @@ function Bridge() {
         return { drawCalls: gl.info.render.calls, triangles: gl.info.render.triangles, textures: gl.info.memory.textures, geometries: gl.info.memory.geometries, programs: gl.info.programs?.length ?? 0, world: st().world, phase: elevatorSim.phase, floor: elevatorSim.floor };
       },
       sim: elevatorSim,
+      /** QA: place the walk camera (software GL walks ~0.1 m/s, so rigs start next to the target) */
+      setWalk: (x: number, z: number, yaw: number) => { const w = cameraApi.walk; w.pos.set(x, 1.68, z); w.yaw = yaw; w.pitch = -0.05; w.vel.set(0, 0, 0); w.glide = null; invalidate(); },
+      /** QA: stand inside the car and face the COP */
+      faceCop: () => {
+        const wd = WORLDS[st().world]; if (!wd.elevator) return;
+        const w = cameraApi.walk, cop = copAnchor(wd), c = wd.elevator.car;
+        w.pos.set(-c.w * 0.15, 1.68, CAR_FRONT - c.d * 0.7);
+        const dx = cop.pos.x - w.pos.x, dz = cop.pos.z - w.pos.z;
+        w.yaw = Math.atan2(-dx, -dz); w.pitch = Math.atan2(cop.pos.y - 1.68, Math.hypot(dx, dz)); w.vel.set(0, 0, 0); w.glide = null; invalidate();
+      },
       /** fast-forward animation mixers (software-GL capture rigs render ~2 fps) */
       advance: (sec: number) => { scene.traverse((o) => { const m = o.userData?.mixer as THREE.AnimationMixer | undefined; if (m) for (let t = 0; t < sec; t += 0.05) m.update(0.05); }); invalidate(); },
       scene,
